@@ -231,6 +231,20 @@
       "note": "祝你＝あなたに〜を願う。新一年＝新しい一年。開開心心＝楽しく幸せに。誕生日の挨拶と合わせて「生日快樂！祝你新一年開開心心！」と伝えられる。",
       "addedAt": "2026-11-30T19:34:00+09:00",
       "updatedAt": "2026-11-30T19:34:00+09:00"
+    },
+    {
+      "id": "my-000023",
+      "text": "早唞呀",
+      "jyutping": "zou2 tau2 aa3",
+      "meaning": "おやすみね！",
+      "category": "挨拶",
+      "note": "寝る前や夜の別れ際の挨拶。呀（aa3）を付けると親しみのある表現になる。",
+      "addedAt": "2026-12-01T08:18:00+09:00",
+      "updatedAt": "2026-12-01T08:18:00+09:00",
+      "variants": [
+        "早唞",
+        "早抖呀"
+      ]
     }
   ],
   "supplement": {
@@ -321,6 +335,10 @@
     "年": {
       "cangjie": "OQ",
       "source": "https://ecj.hk/zh/character/%E5%B9%B4/"
+    },
+    "唞": {
+      "cangjie": "RQYJ",
+      "source": "https://www.hkcards.com/cj/cj-char-%E5%94%9E.html"
     }
   }
 }

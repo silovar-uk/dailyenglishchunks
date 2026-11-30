@@ -21,7 +21,7 @@ function update(q,answer,helped){
  if(q.example)seen.add(q.example.han);
  p.seen=[...seen];p.attempts=(p.attempts||0)+1;p.wins=(p.wins||0)+Number(good);
  p.confusion={...(p.confusion||{})};
- if(!good){p.confusion[answer]=(p.confusion[answer]||0)+1;p.level=Math.min(p.level||0,1);p.due=day}
+ if(!good){const mistaken=q.type==="reverse"?byId.get(answer)?.key:answer;if(mistaken)p.confusion[mistaken]=(p.confusion[mistaken]||0)+1;p.level=Math.min(p.level||0,1);p.due=day}
  else if(helped){p.level=Math.max(1,p.level||0);p.due=day}
  else{
   if(q.type==="recognize"||q.type==="reverse")p.direct=true;
@@ -91,6 +91,7 @@ function open(){if(!dialog.open){opener=document.activeElement;dialog.showModal(
 dialog.addEventListener("close",()=>{if(session?.micro){session=suspended;suspended=null}opener?.focus?.({preventScroll:true})});
 function makeQ(shape,type="recognize",example=null){
  if(type==="apply"&&!example)type="recognize";
+ if(type!=="apply")example=null;
  if(type==="reverse"){
    const pool=random(shapes.filter(x=>x.key!==shape.key));const near=pool.filter(x=>shape.confusable.includes(x.key));
    const others=[...near,...pool.filter(x=>!near.includes(x))].slice(0,3);
@@ -99,7 +100,7 @@ function makeQ(shape,type="recognize",example=null){
  let keys=[...new Set([shape.key,...shape.confusable,...random(rootKeys)])].slice(0,4);
  return {shape,type,example,correct:shape.key,options:random(keys)};
 }
-function exampleFor(s,avoid=""){const p=get(s.id);return random(s.examples.filter(x=>x.han!==avoid)).sort((a,b)=>Number((p.seen||[]).includes(a.han))-Number((p.seen||[]).includes(b.han)))[0]||s.examples[0]}
+function exampleFor(s,avoid=""){const p=get(s.id);return random(s.examples.filter(x=>x.han!==avoid)).sort((a,b)=>Number((p.seen||[]).includes(a.han))-Number((p.seen||[]).includes(b.han)))[0]||(!avoid?s.examples[0]:null)}
 function startDaily(kind="daily"){
  const available=selected?shapes.filter(s=>s.key===selected):shapes;
  const chosen=[],add=(pool,n)=>{for(const s of random(pool)){if(chosen.length>=10||n<=0)break;if(chosen.includes(s))continue;chosen.push(s);n--}};
@@ -107,7 +108,7 @@ function startDaily(kind="daily"){
  else{add(available.filter(due),4);add(available.filter(newShape),3);add(available.filter(s=>!due(s)&&!newShape(s)),2);add(available.filter(s=>s.examples.length),1)}
  add(available,10);
  const questions=chosen.map((s,i)=>makeQ(s,i===chosen.length-1&&s.examples.length?"apply":i%3===1?"reverse":"recognize",exampleFor(s)));
- if(selected&&questions.length<3){const s=available[0];if(s)questions.push(makeQ(s,"reverse"),makeQ(s,"apply",exampleFor(s)))}
+ if(selected&&questions.length<3){const s=available[0];if(s&&questions.length<3)questions.push(makeQ(s,"reverse"));if(s&&questions.length<3)questions.push(makeQ(s,"apply",exampleFor(s)))}
  start(questions.slice(0,10),false);
 }
 function start(questions,micro){if(!questions.length){home();return}session={questions,index:0,correct:0,answer:null,helped:false,micro};renderQuestion()}
@@ -139,7 +140,7 @@ function renderQuestion(){
  else panel.append(glyph(s),text(s.id==="v-tail"?"補助字形の模式図":"漢字の部品として判断"));
  body.append(panel);
  const grid=el("div","sl-grid");
- q.options.forEach((val,i)=>{const b=button("",()=>answer(val),"sl-option");if(q.type==="reverse"){const option=byId.get(val);b.append(glyph(option,true));b.setAttribute("aria-label",(i+1)+"番 "+option.label)}else{b.append(document.createTextNode(ROOTS[val]),el("small","",val+" · "+(i+1)));b.setAttribute("aria-label",ROOTS[val]+" "+val)}
+ q.options.forEach((val,i)=>{const b=button("",()=>answer(val),"sl-option");if(q.type==="reverse"){const option=byId.get(val);b.append(glyph(option,true),el("small","",String(i+1)));b.setAttribute("aria-label",(i+1)+"番 "+option.label)}else{b.append(document.createTextNode(ROOTS[val]),el("small","",val+" · "+(i+1)));b.setAttribute("aria-label",ROOTS[val]+" "+val)}
  if(answered){b.disabled=true;if(val===q.correct)b.classList.add("sl-correct");else if(val===se.answer)b.classList.add("sl-wrong")}grid.append(b)});body.append(grid);
  const feedback=el("div","sl-feedback");feedback.setAttribute("role","status");feedback.setAttribute("aria-live","polite");
  if(answered){append(feedback,el("h3","sl-status",(se.answer===q.correct?"✓ 正解":"× 正しい字根")+"： "+ROOTS[s.key]+" "+s.key),text(s.note),el("div","sl-example",s.examples.map(x=>x.han).join("　")||"例字準備中"),source(q.example?q.example.source:s.source,"分解・字形の出典"));if(q.example)feedback.append(text("倉頡 "+q.example.code+" → 速成 "+q.example.code[0]+q.example.code.slice(-1)))}
@@ -149,10 +150,10 @@ function renderQuestion(){
  const controls=el("div","sl-controls");const back=button("中断",()=>{if(se.micro){dialog.close()}else{session=null;home()}});const action=button(answered?(se.index+1===se.questions.length?"結果を見る":"次の問題 →"):"ヒント",()=>{if(answered)next();else{se.helped=true;renderQuestion()}},"sl-primary");controls.append(back,action);body.append(controls);if(!storageOK)body.append(text("保存できませんでした。今回の練習は続けられます。"));
  if(answered)action.focus({preventScroll:true});
 }
-function answer(val){const se=session;if(!se||se.answer!==null||view!=="quiz")return;const q=se.questions[se.index];if(!q.options.includes(val))return;se.answer=val;if(update(q,val,se.helped))se.correct++;renderQuestion()}
+function answer(val){const se=session;if(!se||se.answer!==null||view!=="quiz")return;const q=se.questions[se.index];if(!q.options.includes(val))return;se.answer=val;const good=update(q,val,se.helped);if(good)se.correct++;window.QuickShapeLabSound?.(good);renderQuestion()}
 function next(){if(!session||session.answer===null)return;session.index++;session.answer=null;session.helped=false;renderQuestion()}
 function finish(){view="finish";const se=session;base("トレーニング結果");const c=el("div","sl-card");append(c,el("h2","",se.correct+" / "+se.questions.length+" 正解"),text("字形ごとの記録を更新しました。別の漢字でも判断できるか、次の復習で確認しよう。"));body.append(c);
- const ids=[...new Set(se.questions.map(q=>q.shape.id))];for(const id of ids){const s=byId.get(id),p=get(id),r=el("div","sl-card");append(r,el("h3","",ROOTS[s.key]+" "+s.key+" · "+s.label),text("Lv."+p.level+" / 4　"+p.wins+"/"+p.attempts+" 正解"),button("この字形を確認",()=>{session=null;catalog(s.key)}));body.append(r)}
+ const ids=[...new Set(se.questions.map(q=>q.shape.id))];for(const id of ids){const s=byId.get(id),p=get(id),r=el("div","sl-card");append(r,el("h3","",ROOTS[s.key]+" "+s.key+" · "+s.label),text("Lv."+p.level+" / 4　"+p.wins+"/"+p.attempts+" 正解"),...(se.micro?[]:[button("この字形を確認",()=>{session=null;catalog(s.key)})]));body.append(r)}
  body.append(button(se.micro?"元の速成問題へ戻る":"字形ラボへ戻る",()=>{if(se.micro){dialog.close()}else{session=null;home()}},"sl-primary"));
 }
 dialog.addEventListener("cancel",e=>{e.preventDefault();dialog.close()});

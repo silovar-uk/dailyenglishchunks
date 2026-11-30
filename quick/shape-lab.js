@@ -18,13 +18,13 @@ function update(q,answer,helped){
  const s=q.shape,p={...get(s.id)},good=answer===q.correct,day=localDay(),priorDay=p.lastDay,priorDue=p.due;
  const seen=new Set(Array.isArray(p.seen)?p.seen:[]);
  const fresh=q.example&&!seen.has(q.example.han);
- if(q.example)seen.add(q.example.han);
+ if(q.example&&q.type==="apply")seen.add(q.example.han);
  p.seen=[...seen];p.attempts=(p.attempts||0)+1;p.wins=(p.wins||0)+Number(good);
  p.confusion={...(p.confusion||{})};
  if(!good){const mistaken=q.type==="reverse"?byId.get(answer)?.key:answer;if(mistaken)p.confusion[mistaken]=(p.confusion[mistaken]||0)+1;p.level=Math.min(p.level||0,1);p.due=day}
  else if(helped){p.level=Math.max(1,p.level||0);p.due=day}
  else{
-  if(q.type==="recognize"||q.type==="reverse")p.direct=true;
+  if(q.type==="recognize"||q.type==="reverse"||q.type==="context")p.direct=true;
   if(q.type==="apply"&&fresh)p.applied=true;
   let l=p.direct?2:1;
   if(p.direct&&p.applied)l=3;
@@ -86,12 +86,18 @@ const source=(url,label)=>{const a=el("a","",label);a.href=url;a.target="_blank"
 function glyph(s,mini=false){const n=el("div","sl-glyph"+(mini?" sl-mini":""));n.lang="zh-HK";
  if(s.id==="v-tail"){const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 100 100");svg.setAttribute("role","img");svg.setAttribute("aria-label","縦提、撇、捺の三画を示す模式図");const p=document.createElementNS(ns,"path");p.setAttribute("d","M19 12 L19 80 L38 68 M75 22 Q65 35 52 43 M44 17 Q53 58 90 83");p.setAttribute("fill","none");p.setAttribute("stroke","currentColor");p.setAttribute("stroke-width","6");p.setAttribute("stroke-linecap","round");p.setAttribute("stroke-linejoin","round");svg.append(p);n.append(svg)}
  else n.textContent=s.glyph;return n}
+const mainSvg=new Set("海:first 河:first 港:first 沒:first 酒:first 清:first 熱:last 魚:last 馬:last 嗎:last 你:first 什:first 個:first 住:first 打:first 抱:first 拍:first 茶:first 菜:first".split(" "));
+const extraSvg=new Set("情:first 快:first 慢:first".split(" "));
+function assetFor(s,ex){if(!ex||!["e-water","f-dots","o-person","q-hand","p-heart","t-grass"].includes(s.id))return null;const k=ex.han+":"+ex.side;const file=mainSvg.has(k)?"stroke-parts.svg?v=2":extraSvg.has(k)?"stroke-parts-extra.svg?v=1":null;return file?"./"+file+"#s"+ex.han.codePointAt(0).toString(16)+"-"+ex.side:null}
+function contextualGlyph(s,ex){const url=assetFor(s,ex);if(!url)return glyph({glyph:ex.han});const n=el("div","sl-glyph"),ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg"),use=document.createElementNS(ns,"use");svg.setAttribute("viewBox","0 0 1024 1024");svg.setAttribute("role","img");svg.setAttribute("aria-label",ex.han+"の"+(ex.side==="first"?"字首":"字末")+"を強調");use.setAttribute("href",url);svg.append(use);n.append(svg);return n}
+function contextFor(s){return random(s.examples.filter(x=>assetFor(s,x)))[0]||null}
 function base(title){header.replaceChildren(el("h2","sl-title",title),button(session?.micro?"元の問題へ":"閉じる",()=>dialog.close()));body.replaceChildren();dialog.scrollTop=0}
 function open(){if(!dialog.open){opener=document.activeElement;dialog.showModal()}if(session)renderQuestion();else home()}
 dialog.addEventListener("close",()=>{if(session?.micro){session=suspended;suspended=null}opener?.focus?.({preventScroll:true})});
 function makeQ(shape,type="recognize",example=null){
  if(type==="apply"&&!example)type="recognize";
- if(type!=="apply")example=null;
+ if(type!=="apply"&&type!=="context")example=null;
+ if(type==="context"&&!assetFor(shape,example)){type="recognize";example=null;}
  if(type==="reverse"){
    const pool=random(shapes.filter(x=>x.key!==shape.key));const near=pool.filter(x=>shape.confusable.includes(x.key));
    const others=[...near,...pool.filter(x=>!near.includes(x))].slice(0,3);
@@ -107,7 +113,7 @@ function startDaily(kind="daily"){
  if(kind==="review"){add(available.filter(due),10);add(available.filter(s=>get(s.id).attempts&&get(s.id).level<3),10);if(!chosen.length){body.append(text("復習対象はまだありません。今日の練習から始めよう。"));return}}
  else{add(available.filter(due),4);add(available.filter(newShape),3);add(available.filter(s=>!due(s)&&!newShape(s)),2);add(available.filter(s=>s.examples.length),1)}
  add(available,10);
- const questions=chosen.map((s,i)=>makeQ(s,s.examples.length&&(i===chosen.length-1||(get(s.id).direct&&i%2===0))?"apply":i%3===1?"reverse":"recognize",exampleFor(s)));
+ const questions=chosen.map((s,i)=>{const ex=exampleFor(s),ctx=contextFor(s);if(ex&&(i===chosen.length-1||(get(s.id).direct&&i%2===0)))return makeQ(s,"apply",ex);if(i%3===1)return makeQ(s,"reverse");if(ctx&&i%3===2)return makeQ(s,"context",ctx);return makeQ(s)});
  if(selected&&questions.length<3){const s=available[0];if(s&&questions.length<3)questions.push(makeQ(s,"reverse"));if(s&&questions.length<3)questions.push(makeQ(s,"apply",exampleFor(s)))}
  start(questions.slice(0,10),false);
 }
@@ -126,17 +132,18 @@ function catalog(key){view="catalog";selected=key;base(ROOTS[key]+" "+key+" / �
  body.append(button("この字根を練習",()=>startDaily(),"sl-primary"));
  for(const s of group){const p=get(s.id),c=el("div","sl-card"),r=el("div","sl-row");
  append(r,glyph(s,true),el("h3","",s.label),el("span","sl-label","Lv."+p.level));
- append(c,r,text(s.note),el("div","sl-example",s.examples.map(x=>x.han).join("　")||"例字準備中"),text(p.attempts+"回 / "+p.wins+"正解"+(p.due?" · 復習 "+p.due:"")),source(s.source,"形の出典"),button("この形だけ3問",()=>micro(s.id)));body.append(c)}
+ append(c,r,text(s.note),el("div","sl-example",s.examples.map(x=>x.han).join("　")||"例字準備中"),text(p.attempts+"回 / "+p.wins+"正解"+(p.due?" · 復習 "+p.due:"")),text(Object.entries(p.confusion||{}).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([k,n])=>"混同："+(ROOTS[k]||k)+" "+n+"回").join(" ／ ")),source(s.source,"形の出典"),button("この形だけ3問",()=>micro(s.id)));body.append(c)}
 }
 function renderQuestion(){
  view="quiz";const se=session;if(!se){home();return}if(se.index>=se.questions.length){finish();return}
  const q=se.questions[se.index],s=q.shape,answered=se.answer!==null;
  base(se.micro?"3問ミニレッスン":"字形トレーニング");
  const line=el("div","sl-row");append(line,el("span","sl-label",(se.index+1)+" / "+se.questions.length),el("span","sl-muted","正解 "+se.correct+"問"));const bar=el("div","sl-bar"),fill=el("b");fill.style.width=(se.index/se.questions.length*100)+"%";bar.append(fill);body.append(line,bar);
- const panel=el("div","sl-card sl-question");const prompt=q.type==="reverse"?"この字根に属する形は？":q.type==="apply"?"この漢字の"+(q.example.side==="first"?"字首":"字末")+"は？":"この部品はどの字根？";
+ const panel=el("div","sl-card sl-question");const prompt=q.type==="reverse"?"この字根に属する形は？":(q.type==="apply"||q.type==="context")?"この漢字の"+(q.example.side==="first"?"字首":"字末")+"は？":"この部品はどの字根？";
  panel.append(el("h3","",prompt));
  if(q.type==="reverse")panel.append(glyph({glyph:ROOTS[s.key]}),text(s.key+" キー"));
  else if(q.type==="apply")panel.append(glyph({glyph:q.example.han}),text("強調なしで考えよう"));
+ else if(q.type==="context")panel.append(contextualGlyph(s,q.example),text("金色の筆画を字根に分類"));
  else panel.append(glyph(s),text(s.id==="v-tail"?"補助字形の模式図":"漢字の部品として判断"));
  body.append(panel);
  const grid=el("div","sl-grid");

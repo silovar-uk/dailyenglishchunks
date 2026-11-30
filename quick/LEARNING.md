@@ -120,3 +120,16 @@
 - [Cifu](https://github.com/gwinterstein/Cifu)・[PyCantonese](https://docs.pycantonese.org/v4.3.0/_modules/pycantonese/stop_words.html)を参考にした150候補は**厳密な順位付き頻出150語ではない**。
 - [Rime 倉頡第5代](https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml)
 - [Rime 広東語粤拼](https://github.com/rime/rime-cantonese/blob/main/jyut6ping3.chars.dict.yaml)
+
+
+## 字形ラボ（2026-12-01 初期版）
+
+- 速成入力ページの上部に「字形ラボ」を追加。独立したモーダルで学習し、閉じると既存の問題・入力状態へ復帰する。
+- 補助字形・基本筆画の学習パターン29種、漢字と字首・字末の対応85件。24字母を図鑑に表示し、未収録グループは準備中と明記。
+- 教材は `shape-lab.js` の字形ID、字根キー、表示用字形、解説、対応例、典拠に分離。既存教材のコードと照合し、振・表は別の辞典で確認した例字。コードの一致だけでは筆画境界を証明しない。
+- 晨の末尾のVは形の模式図を表示。厳密な筆画抽出とは区別。漢字内の強調問題は既存の照合済みSVG（さんずい、四点、にんべん、てへん、りっしんべん、草冠の対象例）を再利用。
+- 字形→字根、字根→字形、漢字内の強調箇所→字根、強調なしの字首・字末の4形式。既存の誤答位置が字形IDに対応する場合は3問ミニレッスンを表示。未対応の漢字は一般的な図鑑へ誘導。
+- 学習履歴は `quick-lab-shapes-v1` に分離し、既存の `quick-lab-v1` は変更しない。回答、誤答時の混同キー、復習期限、異なる漢字への応用を記録。Lv.0〜4は暫定学習設計であり、実証済みの能力測定ではない。
+- 物理キー（候補の字根キーまたは1〜4）、Enter、Escに対応。既存効果音の設定を共用。モーダル内のキー操作を既存クイズから隔離する。
+- `tests/shape-lab.test.cjs` は依存なしのDOM模擬テスト。日次練習、二重採点防止、晨の誤答からのミニレッスン、元の問題への復帰、履歴分離を検証。ブラウザ実機、IME差異、全字形の厳密な筆画校閲、学習効果の実測は未実施。
+- 参考：[輔助字形の基礎](https://www.hkcards.com/b1/qk-radical0)、[女の輔助字形](https://www.xn--0vqu8au0tro7d.com/keyboard/%E5%A5%B3)、[字根表](https://www.cangjieworkbook.com/ja/reference/radicals)。既存SVGの出典と利用条件は `ARPHICPL.TXT` を参照。

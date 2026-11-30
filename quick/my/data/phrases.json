@@ -258,6 +258,84 @@
       "variants": [
         "好肚餓呀"
       ]
+    },
+    {
+      "id": "my-000025",
+      "text": "我好眼瞓呀",
+      "jyutping": "ngo5 hou2 ngaan5 fan3 aa3",
+      "meaning": "眠いー！",
+      "category": "日常",
+      "note": "我好＋状態＋呀：自分の状態をカジュアルに伝える表現。",
+      "addedAt": "2026-12-01T08:20:00+09:00",
+      "updatedAt": "2026-12-01T08:20:00+09:00",
+      "variants": [
+        "好眼瞓呀"
+      ]
+    },
+    {
+      "id": "my-000026",
+      "text": "我好攰呀",
+      "jyutping": "ngo5 hou2 gui6 aa3",
+      "meaning": "疲れたー！",
+      "category": "日常",
+      "note": "我好＋状態＋呀：自分の状態をカジュアルに伝える表現。",
+      "addedAt": "2026-12-01T08:20:00+09:00",
+      "updatedAt": "2026-12-01T08:20:00+09:00",
+      "variants": [
+        "好攰呀"
+      ]
+    },
+    {
+      "id": "my-000027",
+      "text": "我好口渴呀",
+      "jyutping": "ngo5 hou2 hau2 hot3 aa3",
+      "meaning": "喉かわいたー！",
+      "category": "日常",
+      "note": "我好＋状態＋呀：自分の状態をカジュアルに伝える表現。",
+      "addedAt": "2026-12-01T08:20:00+09:00",
+      "updatedAt": "2026-12-01T08:20:00+09:00",
+      "variants": [
+        "好口渴呀"
+      ]
+    },
+    {
+      "id": "my-000028",
+      "text": "我好飽呀",
+      "jyutping": "ngo5 hou2 baau2 aa3",
+      "meaning": "おなかいっぱい！",
+      "category": "日常",
+      "note": "我好＋状態＋呀：自分の状態をカジュアルに伝える表現。",
+      "addedAt": "2026-12-01T08:20:00+09:00",
+      "updatedAt": "2026-12-01T08:20:00+09:00",
+      "variants": [
+        "好飽呀"
+      ]
+    },
+    {
+      "id": "my-000029",
+      "text": "我好凍呀",
+      "jyutping": "ngo5 hou2 dung3 aa3",
+      "meaning": "寒いー！",
+      "category": "日常",
+      "note": "我好＋状態＋呀：自分の状態をカジュアルに伝える表現。",
+      "addedAt": "2026-12-01T08:20:00+09:00",
+      "updatedAt": "2026-12-01T08:20:00+09:00",
+      "variants": [
+        "好凍呀"
+      ]
+    },
+    {
+      "id": "my-000030",
+      "text": "我好熱呀",
+      "jyutping": "ngo5 hou2 jit6 aa3",
+      "meaning": "暑いー！",
+      "category": "日常",
+      "note": "我好＋状態＋呀：自分の状態をカジュアルに伝える表現。",
+      "addedAt": "2026-12-01T08:20:00+09:00",
+      "updatedAt": "2026-12-01T08:20:00+09:00",
+      "variants": [
+        "好熱呀"
+      ]
     }
   ],
   "supplement": {
@@ -356,6 +434,10 @@
     "肚": {
       "cangjie": "BG",
       "source": "https://www.hkcards.com/cj/cj-char-%E8%82%9A.html"
+    },
+    "瞓": {
+      "cangjie": "BUYRL",
+      "source": "https://www.ccli.gov.hk/doc/cl032006.pdf#page=9"
     }
   }
 }

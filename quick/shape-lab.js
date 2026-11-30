@@ -104,10 +104,10 @@ function exampleFor(s,avoid=""){const p=get(s.id);return random(s.examples.filte
 function startDaily(kind="daily"){
  const available=selected?shapes.filter(s=>s.key===selected):shapes;
  const chosen=[],add=(pool,n)=>{for(const s of random(pool)){if(chosen.length>=10||n<=0)break;if(chosen.includes(s))continue;chosen.push(s);n--}};
- if(kind==="review"){add(available.filter(due),10);add(available.filter(s=>get(s.id).attempts&&get(s.id).level<3),10)}
+ if(kind==="review"){add(available.filter(due),10);add(available.filter(s=>get(s.id).attempts&&get(s.id).level<3),10);if(!chosen.length){body.append(text("復習対象はまだありません。今日の練習から始めよう。"));return}}
  else{add(available.filter(due),4);add(available.filter(newShape),3);add(available.filter(s=>!due(s)&&!newShape(s)),2);add(available.filter(s=>s.examples.length),1)}
  add(available,10);
- const questions=chosen.map((s,i)=>makeQ(s,i===chosen.length-1&&s.examples.length?"apply":i%3===1?"reverse":"recognize",exampleFor(s)));
+ const questions=chosen.map((s,i)=>makeQ(s,s.examples.length&&(i===chosen.length-1||(get(s.id).direct&&i%2===0))?"apply":i%3===1?"reverse":"recognize",exampleFor(s)));
  if(selected&&questions.length<3){const s=available[0];if(s&&questions.length<3)questions.push(makeQ(s,"reverse"));if(s&&questions.length<3)questions.push(makeQ(s,"apply",exampleFor(s)))}
  start(questions.slice(0,10),false);
 }
@@ -157,6 +157,7 @@ function finish(){view="finish";const se=session;base("トレーニング結果"
  body.append(button(se.micro?"元の速成問題へ戻る":"字形ラボへ戻る",()=>{if(se.micro){dialog.close()}else{session=null;home()}},"sl-primary"));
 }
 dialog.addEventListener("cancel",e=>{e.preventDefault();dialog.close()});
+dialog.addEventListener("keydown",e=>e.stopPropagation());
 document.addEventListener("keydown",e=>{if(!dialog.open||e.isComposing||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==="Tab"||e.key==="Escape")return;
  if(view==="quiz"&&session){const q=session.questions[session.index],k=e.key.toUpperCase();if(e.key==="Enter"&&session.answer!==null){e.preventDefault();e.stopImmediatePropagation();next();return}
  if(session.answer===null&&q){const val=/^[1-4]$/.test(k)?q.options[Number(k)-1]:q.type!=="reverse"&&q.options.includes(k)?k:null;if(val){e.preventDefault();e.stopImmediatePropagation();answer(val);return}}}

@@ -1,0 +1,1115 @@
+// Quick Lab shape training v1 — curated component associations; schematic V glyph, not a stroke extraction.
+(function installShapeLab(shapes,ROOTS){
+"use strict";
+const KEY="quick-lab-shapes-v1", byId=new Map(shapes.map(s=>[s.id,s])), rootKeys=Object.keys(ROOTS);
+const el=(tag,cls,content)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(content!==undefined)n.textContent=content;return n};
+const button=(label,fn,cls="")=>{const n=el("button",cls,label);n.type="button";n.addEventListener("click",fn);return n};
+const append=(parent,...nodes)=>{parent.append(...nodes);return parent};
+const random=(a)=>{const b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const localDay=(offset=0)=>{let d=new Date();d.setDate(d.getDate()+offset);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let progress={},storageOK=true;
+try{const parsed=JSON.parse(localStorage.getItem(KEY)||"{}");if(parsed&&parsed.version===1&&parsed.items&&typeof parsed.items==="object")for(const [id,p] of Object.entries(parsed.items)){if(byId.has(id)&&p&&typeof p==="object")progress[id]=p}}catch{storageOK=false}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({version:1,items:progress}));storageOK=true}catch{storageOK=false}};
+const get=id=>progress[id]||{attempts:0,wins:0,level:0,seen:[],confusion:{},due:"",direct:false,applied:false};
+const due=s=>{let p=get(s.id);return p.attempts>0&&p.due<=localDay()};
+const newShape=s=>!get(s.id).attempts;
+const studied=()=>shapes.filter(s=>get(s.id).attempts>0).length;
+function update(q,answer,helped){
+ const s=q.shape,p={...get(s.id)},good=answer===q.correct,day=localDay(),priorDay=p.lastDay,priorDue=p.due;
+ const seen=new Set(Array.isArray(p.seen)?p.seen:[]);
+ const fresh=q.example&&!seen.has(q.example.han);
+ if(q.example)seen.add(q.example.han);
+ p.seen=[...seen];p.attempts=(p.attempts||0)+1;p.wins=(p.wins||0)+Number(good);
+ p.confusion={...(p.confusion||{})};
+ if(!good){p.confusion[answer]=(p.confusion[answer]||0)+1;p.level=Math.min(p.level||0,1);p.due=day}
+ else if(helped){p.level=Math.max(1,p.level||0);p.due=day}
+ else{
+  if(q.type==="recognize"||q.type==="reverse")p.direct=true;
+  if(q.type==="apply"&&fresh)p.applied=true;
+  let l=p.direct?2:1;
+  if(p.direct&&p.applied)l=3;
+  if(l===3&&q.type==="apply"&&fresh&&priorDay&&priorDay<day&&priorDue<=day)l=4;
+  p.level=Math.max(p.level||0,l);p.due=localDay([0,0,1,3,7][p.level]||0);
+ }
+ p.lastDay=day;progress[s.id]=p;save();return good;
+}
+const css=el("style");css.textContent=`
+#shapeLabEntry,#shapeLabMistake button{width:100%;min-height:44px;border:1px solid #55cfc7;background:#113d47;color:#b8fff4;border-radius:12px;font-weight:800;margin:7px 0;padding:8px 10px;line-height:1.4}
+#shapeLabEntry small{display:block;font-weight:500;color:#a6c4d3}
+#shapeLabMistake[hidden]{display:none!important}
+#shapeLabDialog{position:fixed;inset:0;margin:auto;width:min(540px,100%);max-width:100%;max-height:100dvh;height: min(850px,100dvh);padding:0;border:1px solid #31526e;border-radius:16px;background:#080e21;color:#f0f5ff;overflow:auto;overscroll-behavior:contain;font-family:system-ui,-apple-system,sans-serif;box-sizing:border-box}
+#shapeLabDialog::backdrop{background:#020613b8}
+#shapeLabDialog *{box-sizing:border-box}
+#shapeLabDialog button,#shapeLabDialog a{touch-action:manipulation}
+#shapeLabDialog button{min-height:44px;border:1px solid #405776;border-radius:10px;background:#17243b;color:#eff6ff;font:inherit;font-weight:700;padding:10px;cursor:pointer;white-space:normal;line-height:1.3;box-shadow:none;text-shadow:none}
+#shapeLabDialog button:focus-visible,#shapeLabDialog a:focus-visible{outline:3px solid #ffce69;outline-offset:2px}
+#shapeLabDialog button:disabled{cursor:default;opacity:.8}
+#shapeLabDialog button.sl-primary{background:#5eead4;color:#082c33;border-color:#5eead4;width:100%}
+#shapeLabDialog button.sl-correct{background:#134e4a;border:2px solid #5eead4}
+#shapeLabDialog button.sl-wrong{background:#581c36;border:2px solid #fb7185}
+#shapeLabDialog .sl-header{position:sticky;top:0;z-index:2;background:#0b172b;border-bottom:1px solid #314965;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px}
+#shapeLabDialog .sl-title{font-size:18px;color:#80f4df;font-weight:800;margin:0}
+#shapeLabDialog .sl-body{padding:14px 14px max(18px,env(safe-area-inset-bottom));display:grid;gap:10px}
+#shapeLabDialog .sl-muted{font-size:12px;line-height:1.5;color:#adc1d7;margin:0}
+#shapeLabDialog h2,#shapeLabDialog h3,#shapeLabDialog p{margin:0}
+#shapeLabDialog h2{font-size:19px;color:#f1f5ff}
+#shapeLabDialog h3{font-size:15px;color:#e4efff}
+#shapeLabDialog .sl-card{border:1px solid #334961;border-radius:14px;background:#101d31;padding:12px;display:grid;gap:8px;min-width:0}
+#shapeLabDialog .sl-row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#shapeLabDialog .sl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#shapeLabDialog .sl-roots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+#shapeLabDialog .sl-roots button{padding:5px 1px;font-size:22px}
+#shapeLabDialog .sl-roots small,#shapeLabDialog .sl-option small{display:block;font-size:11px;color:#b5c8dc}
+#shapeLabDialog .sl-glyph{height:100px;display:flex;align-items:center;justify-content:center;font-family:"PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;font-size:80px;line-height:1;color:#f5f8ff}
+#shapeLabDialog .sl-glyph svg{width:88px;height:88px;display:block}
+#shapeLabDialog .sl-mini{height:48px;font-size:38px}
+#shapeLabDialog .sl-mini svg{width:45px;height:45px}
+#shapeLabDialog .sl-question{text-align:center;min-height:155px}
+#shapeLabDialog .sl-option{min-height:62px;font-size:24px}
+#shapeLabDialog .sl-feedback{min-height:112px;border-top:1px solid #3a506b;padding-top:8px;display:grid;gap:6px}
+#shapeLabDialog .sl-feedback[hidden]{visibility:hidden;display:grid!important}
+#shapeLabDialog .sl-example{font-size:22px;color:#ffce69;font-family:"PingFang TC","Noto Sans CJK TC",sans-serif}
+#shapeLabDialog .sl-bar{height:5px;background:#2d4057;border-radius:9px;overflow:hidden}
+#shapeLabDialog .sl-bar b{display:block;height:100%;background:#5eead4}
+#shapeLabDialog a{color:#9cddff;font-size:12px;text-decoration:underline;overflow-wrap:anywhere}
+#shapeLabDialog .sl-label{color:#ffce69;font-size:12px;font-weight:700}
+#shapeLabDialog .sl-status{color:#83f3df;font-size:13px}
+#shapeLabDialog .sl-controls{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+@media(max-width:600px){#shapeLabDialog{border-radius:0;height:100dvh;width:100%;border:0}}
+@media(prefers-reduced-motion:reduce){#shapeLabDialog *{animation:none!important;transition:none!important}}
+`;document.head.append(css);
+const dialog=el("dialog");dialog.id="shapeLabDialog";dialog.setAttribute("aria-label","字形ラボ");
+const header=el("div","sl-header"),body=el("div","sl-body");dialog.append(header,body);document.body.append(dialog);
+let session=null, suspended=null, view="home", opener=null, selected=null;
+const text=(content)=>el("p","sl-muted",content);
+const source=(url,label)=>{const a=el("a","",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a};
+function glyph(s,mini=false){const n=el("div","sl-glyph"+(mini?" sl-mini":""));n.lang="zh-HK";
+ if(s.id==="v-tail"){const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 100 100");svg.setAttribute("role","img");svg.setAttribute("aria-label","縦提、撇、捺の三画を示す模式図");const p=document.createElementNS(ns,"path");p.setAttribute("d","M19 12 L19 80 L38 68 M75 22 Q65 35 52 43 M44 17 Q53 58 90 83");p.setAttribute("fill","none");p.setAttribute("stroke","currentColor");p.setAttribute("stroke-width","6");p.setAttribute("stroke-linecap","round");p.setAttribute("stroke-linejoin","round");svg.append(p);n.append(svg)}
+ else n.textContent=s.glyph;return n}
+function base(title){header.replaceChildren(el("h2","sl-title",title),button(session?.micro?"元の問題へ":"閉じる",()=>dialog.close()));body.replaceChildren();dialog.scrollTop=0}
+function open(){if(!dialog.open){opener=document.activeElement;dialog.showModal()}if(session)renderQuestion();else home()}
+dialog.addEventListener("close",()=>{if(session?.micro){session=suspended;suspended=null}opener?.focus?.({preventScroll:true})});
+function makeQ(shape,type="recognize",example=null){
+ if(type==="apply"&&!example)type="recognize";
+ if(type==="reverse"){
+   const pool=random(shapes.filter(x=>x.key!==shape.key));const near=pool.filter(x=>shape.confusable.includes(x.key));
+   const others=[...near,...pool.filter(x=>!near.includes(x))].slice(0,3);
+   return {shape,type,correct:shape.id,options:random([shape,...others]).map(x=>x.id)};
+ }
+ let keys=[...new Set([shape.key,...shape.confusable,...random(rootKeys)])].slice(0,4);
+ return {shape,type,example,correct:shape.key,options:random(keys)};
+}
+function exampleFor(s,avoid=""){const p=get(s.id);return random(s.examples.filter(x=>x.han!==avoid)).sort((a,b)=>Number((p.seen||[]).includes(a.han))-Number((p.seen||[]).includes(b.han)))[0]||s.examples[0]}
+function startDaily(kind="daily"){
+ const available=selected?shapes.filter(s=>s.key===selected):shapes;
+ const chosen=[],add=(pool,n)=>{for(const s of random(pool)){if(chosen.length>=10||n<=0)break;if(chosen.includes(s))continue;chosen.push(s);n--}};
+ if(kind==="review"){add(available.filter(due),10);add(available.filter(s=>get(s.id).attempts&&get(s.id).level<3),10)}
+ else{add(available.filter(due),4);add(available.filter(newShape),3);add(available.filter(s=>!due(s)&&!newShape(s)),2);add(available.filter(s=>s.examples.length),1)}
+ add(available,10);
+ const questions=chosen.map((s,i)=>makeQ(s,i===chosen.length-1&&s.examples.length?"apply":i%3===1?"reverse":"recognize",exampleFor(s)));
+ if(selected&&questions.length<3){const s=available[0];if(s)questions.push(makeQ(s,"reverse"),makeQ(s,"apply",exampleFor(s)))}
+ start(questions.slice(0,10),false);
+}
+function start(questions,micro){if(!questions.length){home();return}session={questions,index:0,correct:0,answer:null,helped:false,micro};renderQuestion()}
+function micro(id,avoid=""){const s=byId.get(id);if(!s)return;if(!dialog.open){opener=document.activeElement;dialog.showModal()}if(session&&!session.micro)suspended=session;start([makeQ(s),makeQ(s,"reverse"),makeQ(s,"apply",exampleFor(s,avoid))],true)}
+function home(){view="home";selected=null;base("字形ラボ / SHAPE LAB");
+ const intro=el("div","sl-card");append(intro,el("h2","","形が見えると、漢字が打てる。"),text("補助字形を見て字根を選ぶ。速成の土台を鍛える。"),el("div","sl-status",studied()+" / "+shapes.length+" 字形を学習済み　・　復習 "+shapes.filter(due).length+" 件"),button("今日の10問を始める",()=>startDaily(),"sl-primary"),button("苦手・期限到来の復習",()=>startDaily("review")));body.append(intro);
+ if(!storageOK)body.append(text("学習記録を保存できません。今回の練習は続けられます。"));
+ const card=el("div","sl-card");card.append(el("h3","","補助字形図鑑"),text("字根を選ぶと、収録した字形と練習状況を確認できます。未収録のグループも表示します。"));
+ const grid=el("div","sl-roots");for(const [key,name] of Object.entries(ROOTS)){const group=shapes.filter(s=>s.key===key);const b=button(name,()=>catalog(key));b.append(el("small","",key+" · "+group.filter(s=>get(s.id).level>=3).length+"/"+group.length));grid.append(b)}card.append(grid);body.append(card);
+ body.append(text("倉頡第5代を基準にした学習用教材。部品としての字根と、その形を単独の漢字として入力するコードは異なる場合があります。"),source("https://www.hkcards.com/b1/qk-radical0","補助字形の基礎"),source("https://www.cangjieworkbook.com/ja/reference/radicals","字根表"),button("字形ラボの記録を消去",()=>{if(confirm("字形ラボの記録だけを消去しますか？")){progress={};save();home()}}));
+}
+function catalog(key){view="catalog";selected=key;base(ROOTS[key]+" "+key+" / 字形図鑑");body.append(button("← 図鑑へ",home));
+ const group=shapes.filter(s=>s.key===key);
+ if(!group.length){body.append(text("この字根の補助字形は準備中です。"),source("https://www.cangjieworkbook.com/ja/reference/radical/"+key.toLowerCase(),"字根表で確認"));return}
+ body.append(button("この字根を練習",()=>startDaily(),"sl-primary"));
+ for(const s of group){const p=get(s.id),c=el("div","sl-card"),r=el("div","sl-row");
+ append(r,glyph(s,true),el("h3","",s.label),el("span","sl-label","Lv."+p.level));
+ append(c,r,text(s.note),el("div","sl-example",s.examples.map(x=>x.han).join("　")||"例字準備中"),text(p.attempts+"回 / "+p.wins+"正解"+(p.due?" · 復習 "+p.due:"")),source(s.source,"形の出典"),button("この形だけ3問",()=>micro(s.id)));body.append(c)}
+}
+function renderQuestion(){
+ view="quiz";const se=session;if(!se){home();return}if(se.index>=se.questions.length){finish();return}
+ const q=se.questions[se.index],s=q.shape,answered=se.answer!==null;
+ base(se.micro?"3問ミニレッスン":"字形トレーニング");
+ const line=el("div","sl-row");append(line,el("span","sl-label",(se.index+1)+" / "+se.questions.length),el("span","sl-muted","正解 "+se.correct+"問"));const bar=el("div","sl-bar"),fill=el("b");fill.style.width=(se.index/se.questions.length*100)+"%";bar.append(fill);body.append(line,bar);
+ const panel=el("div","sl-card sl-question");const prompt=q.type==="reverse"?"この字根に属する形は？":q.type==="apply"?"この漢字の"+(q.example.side==="first"?"字首":"字末")+"は？":"この部品はどの字根？";
+ panel.append(el("h3","",prompt));
+ if(q.type==="reverse")panel.append(glyph({glyph:ROOTS[s.key]}),text(s.key+" キー"));
+ else if(q.type==="apply")panel.append(glyph({glyph:q.example.han}),text("強調なしで考えよう"));
+ else panel.append(glyph(s),text(s.id==="v-tail"?"補助字形の模式図":"漢字の部品として判断"));
+ body.append(panel);
+ const grid=el("div","sl-grid");
+ q.options.forEach((val,i)=>{const b=button("",()=>answer(val),"sl-option");if(q.type==="reverse"){const option=byId.get(val);b.append(glyph(option,true));b.setAttribute("aria-label",(i+1)+"番 "+option.label)}else{b.append(document.createTextNode(ROOTS[val]),el("small","",val+" · "+(i+1)));b.setAttribute("aria-label",ROOTS[val]+" "+val)}
+ if(answered){b.disabled=true;if(val===q.correct)b.classList.add("sl-correct");else if(val===se.answer)b.classList.add("sl-wrong")}grid.append(b)});body.append(grid);
+ const feedback=el("div","sl-feedback");feedback.setAttribute("role","status");feedback.setAttribute("aria-live","polite");
+ if(answered){append(feedback,el("h3","sl-status",(se.answer===q.correct?"✓ 正解":"× 正しい字根")+"： "+ROOTS[s.key]+" "+s.key),text(s.note),el("div","sl-example",s.examples.map(x=>x.han).join("　")||"例字準備中"),source(q.example?q.example.source:s.source,"分解・字形の出典"));if(q.example)feedback.append(text("倉頡 "+q.example.code+" → 速成 "+q.example.code[0]+q.example.code.slice(-1)))}
+ else if(se.helped){append(feedback,el("h3","sl-label","ヒント： "+ROOTS[s.key]+" "+s.key),text(s.note))}
+ else{feedback.hidden=true;feedback.append(text("ここに解説が表示されます"))}
+ body.append(feedback);
+ const controls=el("div","sl-controls");const back=button("中断",()=>{if(se.micro){dialog.close()}else{session=null;home()}});const action=button(answered?(se.index+1===se.questions.length?"結果を見る":"次の問題 →"):"ヒント",()=>{if(answered)next();else{se.helped=true;renderQuestion()}},"sl-primary");controls.append(back,action);body.append(controls);if(!storageOK)body.append(text("保存できませんでした。今回の練習は続けられます。"));
+ if(answered)action.focus({preventScroll:true});
+}
+function answer(val){const se=session;if(!se||se.answer!==null||view!=="quiz")return;const q=se.questions[se.index];if(!q.options.includes(val))return;se.answer=val;if(update(q,val,se.helped))se.correct++;renderQuestion()}
+function next(){if(!session||session.answer===null)return;session.index++;session.answer=null;session.helped=false;renderQuestion()}
+function finish(){view="finish";const se=session;base("トレーニング結果");const c=el("div","sl-card");append(c,el("h2","",se.correct+" / "+se.questions.length+" 正解"),text("字形ごとの記録を更新しました。別の漢字でも判断できるか、次の復習で確認しよう。"));body.append(c);
+ const ids=[...new Set(se.questions.map(q=>q.shape.id))];for(const id of ids){const s=byId.get(id),p=get(id),r=el("div","sl-card");append(r,el("h3","",ROOTS[s.key]+" "+s.key+" · "+s.label),text("Lv."+p.level+" / 4　"+p.wins+"/"+p.attempts+" 正解"),button("この字形を確認",()=>{session=null;catalog(s.key)}));body.append(r)}
+ body.append(button(se.micro?"元の速成問題へ戻る":"字形ラボへ戻る",()=>{if(se.micro){dialog.close()}else{session=null;home()}},"sl-primary"));
+}
+dialog.addEventListener("cancel",e=>{e.preventDefault();dialog.close()});
+document.addEventListener("keydown",e=>{if(!dialog.open||e.isComposing||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==="Tab"||e.key==="Escape")return;
+ if(view==="quiz"&&session){const q=session.questions[session.index],k=e.key.toUpperCase();if(e.key==="Enter"&&session.answer!==null){e.preventDefault();e.stopImmediatePropagation();next();return}
+ if(session.answer===null&&q){const val=/^[1-4]$/.test(k)?q.options[Number(k)-1]:q.type!=="reverse"&&q.options.includes(k)?k:null;if(val){e.preventDefault();e.stopImmediatePropagation();answer(val);return}}}
+ if(/^[a-z0-9]$/i.test(e.key)||e.key==="Backspace"){e.stopImmediatePropagation()}},true);
+const entry=button("✦ 字形ラボ",open);entry.id="shapeLabEntry";entry.append(el("small","","補助字形クイズ・図鑑・苦手攻略"));const nav=document.getElementById("quickLearningNav");nav?.after(entry);
+const bridge=el("div");bridge.id="shapeLabMistake";bridge.hidden=true;document.getElementById("next")?.before(bridge);
+function clearMistake(){bridge.hidden=true;bridge.replaceChildren()}
+function showMistake(q,input){clearMistake();if(!q||q.code.length!==2)return;const matches=[];for(const [i,side] of [[0,"first"],[1,"last"]])if(input[i]!==q.code[i])for(const s of shapes)if(s.key===q.code[i]&&s.examples.some(x=>x.han===q.han&&x.side===side))matches.push(s);
+ for(const s of [...new Set(matches)])bridge.append(button("✦ "+ROOTS[s.key]+"の「"+s.label+"」だけ3問練習",()=>micro(s.id,q.han)));
+ if(!matches.length){bridge.append(button("✦ 字形ラボで補助字形を確認",open))}
+ bridge.hidden=false;
+}
+window.QuickShapeLab={open,showMistake,clearMistake,version:1};
+})([
+  {
+    "id": "v-tail",
+    "key": "V",
+    "label": "辰・艮などに現れる末尾形",
+    "glyph": null,
+    "note": "縦提と、その右の撇・捺を組み合わせた女系の形。図は形の模式図。",
+    "examples": [
+      {
+        "han": "晨",
+        "side": "last",
+        "code": "AMMV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%99%A8.html"
+      },
+      {
+        "han": "振",
+        "side": "last",
+        "code": "QMMV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%8C%AF.html"
+      },
+      {
+        "han": "表",
+        "side": "last",
+        "code": "QMV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%A1%A8.html"
+      },
+      {
+        "han": "食",
+        "side": "last",
+        "code": "OIAV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%A3%9F.html"
+      }
+    ],
+    "confusable": [
+      "K",
+      "O",
+      "U"
+    ],
+    "source": "https://www.xn--0vqu8au0tro7d.com/keyboard/%E5%A5%B3"
+  },
+  {
+    "id": "v-fold",
+    "key": "V",
+    "label": "糸偏の先頭の撇折",
+    "glyph": "𠃋",
+    "note": "糸偏の最初の折れ形。糸偏全体ではない。",
+    "examples": [
+      {
+        "han": "給",
+        "side": "first",
+        "code": "VFOMR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%B5%A6.html"
+      },
+      {
+        "han": "結",
+        "side": "first",
+        "code": "VFGR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%B5%90.html"
+      }
+    ],
+    "confusable": [
+      "U",
+      "L",
+      "I"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/v"
+  },
+  {
+    "id": "e-water",
+    "key": "E",
+    "label": "さんずい",
+    "glyph": "氵",
+    "note": "水を左の偏にした形。",
+    "examples": [
+      {
+        "han": "海",
+        "side": "first",
+        "code": "EOWY",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B5%B7.html"
+      },
+      {
+        "han": "河",
+        "side": "first",
+        "code": "EMNR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B2%B3.html"
+      },
+      {
+        "han": "港",
+        "side": "first",
+        "code": "ETCU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B8%AF.html"
+      },
+      {
+        "han": "沒",
+        "side": "first",
+        "code": "ENE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B2%92.html"
+      },
+      {
+        "han": "酒",
+        "side": "first",
+        "code": "EMCW",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%85%92.html"
+      },
+      {
+        "han": "清",
+        "side": "first",
+        "code": "EQMB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B8%85.html"
+      }
+    ],
+    "confusable": [
+      "I",
+      "Y",
+      "F"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/e"
+  },
+  {
+    "id": "e-again",
+    "key": "E",
+    "label": "又",
+    "glyph": "又",
+    "note": "又を部品として取ると水。又の単独入力はNK。",
+    "examples": [
+      {
+        "han": "友",
+        "side": "last",
+        "code": "KE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8F%8B.html"
+      },
+      {
+        "han": "飯",
+        "side": "last",
+        "code": "OIHE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%A3%AF.html"
+      },
+      {
+        "han": "沒",
+        "side": "last",
+        "code": "ENE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B2%92.html"
+      }
+    ],
+    "confusable": [
+      "K",
+      "N",
+      "H"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/e"
+  },
+  {
+    "id": "f-dots",
+    "key": "F",
+    "label": "四点",
+    "glyph": "灬",
+    "note": "火の下部形。",
+    "examples": [
+      {
+        "han": "熱",
+        "side": "last",
+        "code": "GIF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%86%B1.html"
+      },
+      {
+        "han": "魚",
+        "side": "last",
+        "code": "NWF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%AD%9A.html"
+      },
+      {
+        "han": "馬",
+        "side": "last",
+        "code": "SQSF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%A6%AC.html"
+      },
+      {
+        "han": "嗎",
+        "side": "last",
+        "code": "RSQF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%97%8E.html"
+      },
+      {
+        "han": "寫",
+        "side": "last",
+        "code": "JHXF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%AF%AB.html"
+      },
+      {
+        "han": "然",
+        "side": "last",
+        "code": "BKF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%84%B6.html"
+      }
+    ],
+    "confusable": [
+      "E",
+      "C",
+      "P"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/f"
+  },
+  {
+    "id": "b-frame",
+    "key": "B",
+    "label": "外枠",
+    "glyph": "冂",
+    "note": "月の外枠に対応する形。",
+    "examples": [
+      {
+        "han": "同",
+        "side": "first",
+        "code": "BMR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%90%8C.html"
+      },
+      {
+        "han": "再",
+        "side": "last",
+        "code": "MGB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%86%8D.html"
+      },
+      {
+        "han": "市",
+        "side": "last",
+        "code": "YLB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%B8%82.html"
+      }
+    ],
+    "confusable": [
+      "W",
+      "R",
+      "J"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/b"
+  },
+  {
+    "id": "b-cover",
+    "key": "B",
+    "label": "わかんむり",
+    "glyph": "冖",
+    "note": "上に点のない覆い形。宀とは別。",
+    "examples": [],
+    "confusable": [
+      "J",
+      "N",
+      "I"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/b"
+  },
+  {
+    "id": "g-earth",
+    "key": "G",
+    "label": "士",
+    "glyph": "士",
+    "note": "部品の士は土系。単独の士はJM。",
+    "examples": [],
+    "confusable": [
+      "J",
+      "M",
+      "Q"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/g"
+  },
+  {
+    "id": "h-bamboo",
+    "key": "H",
+    "label": "竹かんむり",
+    "glyph": "⺮",
+    "note": "竹の偏旁形。",
+    "examples": [
+      {
+        "han": "筷",
+        "side": "first",
+        "code": "HPDK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%AD%B7.html"
+      },
+      {
+        "han": "答",
+        "side": "first",
+        "code": "HOMR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%AD%94.html"
+      }
+    ],
+    "confusable": [
+      "T",
+      "O",
+      "Q"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/h"
+  },
+  {
+    "id": "h-slash",
+    "key": "H",
+    "label": "左払い",
+    "glyph": "丿",
+    "note": "独立した左払いは竹。",
+    "examples": [
+      {
+        "han": "香",
+        "side": "first",
+        "code": "HDA",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%A6%99.html"
+      },
+      {
+        "han": "得",
+        "side": "first",
+        "code": "HOAMI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BE%97.html"
+      },
+      {
+        "han": "白",
+        "side": "first",
+        "code": "HA",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%99%BD.html"
+      },
+      {
+        "han": "看",
+        "side": "first",
+        "code": "HQBU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%9C%8B.html"
+      }
+    ],
+    "confusable": [
+      "L",
+      "I",
+      "M"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/h"
+  },
+  {
+    "id": "i-dot",
+    "key": "I",
+    "label": "点",
+    "glyph": "丶",
+    "note": "独立した点は戈。",
+    "examples": [
+      {
+        "han": "時",
+        "side": "last",
+        "code": "AGDI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%99%82.html"
+      },
+      {
+        "han": "謝",
+        "side": "last",
+        "code": "YRHHI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%AC%9D.html"
+      },
+      {
+        "han": "多",
+        "side": "last",
+        "code": "NINI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%A4%9A.html"
+      }
+    ],
+    "confusable": [
+      "Y",
+      "H",
+      "N"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/i"
+  },
+  {
+    "id": "i-private",
+    "key": "I",
+    "label": "むの形",
+    "glyph": "厶",
+    "note": "去の下の折れと点は戈系。",
+    "examples": [
+      {
+        "han": "去",
+        "side": "last",
+        "code": "GI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8E%BB.html"
+      }
+    ],
+    "confusable": [
+      "V",
+      "E",
+      "P"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/i"
+  },
+  {
+    "id": "i-roof",
+    "key": "I",
+    "label": "まだれ",
+    "glyph": "广",
+    "note": "上に点がある屋根形。厂と区別する。",
+    "examples": [
+      {
+        "han": "度",
+        "side": "first",
+        "code": "ITE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BA%A6.html"
+      },
+      {
+        "han": "麼",
+        "side": "first",
+        "code": "ICVI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%BA%BC.html"
+      }
+    ],
+    "confusable": [
+      "M",
+      "J",
+      "Y"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/i"
+  },
+  {
+    "id": "j-roof",
+    "key": "J",
+    "label": "うかんむり",
+    "glyph": "宀",
+    "note": "上に点がある覆い形。冖とは別。",
+    "examples": [
+      {
+        "han": "家",
+        "side": "first",
+        "code": "JMSO",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%AE%B6.html"
+      },
+      {
+        "han": "寫",
+        "side": "first",
+        "code": "JHXF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%AF%AB.html"
+      },
+      {
+        "han": "客",
+        "side": "first",
+        "code": "JHER",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%AE%A2.html"
+      }
+    ],
+    "confusable": [
+      "B",
+      "I",
+      "Y"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/j"
+  },
+  {
+    "id": "k-cross",
+    "key": "K",
+    "label": "交差形",
+    "glyph": "乂",
+    "note": "大に属する交差形。",
+    "examples": [
+      {
+        "han": "校",
+        "side": "last",
+        "code": "DYCK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%A0%A1.html"
+      },
+      {
+        "han": "做",
+        "side": "last",
+        "code": "OJRK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%81%9A.html"
+      },
+      {
+        "han": "教",
+        "side": "last",
+        "code": "JDOK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%95%99.html"
+      }
+    ],
+    "confusable": [
+      "O",
+      "H",
+      "E"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/k"
+  },
+  {
+    "id": "k-left",
+    "key": "K",
+    "label": "横線と左払い",
+    "glyph": "𠂇",
+    "note": "大の一部に対応する形。",
+    "examples": [
+      {
+        "han": "有",
+        "side": "first",
+        "code": "KB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%9C%89.html"
+      },
+      {
+        "han": "左",
+        "side": "first",
+        "code": "KM",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%B7%A6.html"
+      },
+      {
+        "han": "右",
+        "side": "first",
+        "code": "KR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8F%B3.html"
+      },
+      {
+        "han": "友",
+        "side": "first",
+        "code": "KE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8F%8B.html"
+      },
+      {
+        "han": "在",
+        "side": "first",
+        "code": "KLG",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%9C%A8.html"
+      }
+    ],
+    "confusable": [
+      "M",
+      "H",
+      "J"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/k"
+  },
+  {
+    "id": "l-vertical",
+    "key": "L",
+    "label": "縦画",
+    "glyph": "丨",
+    "note": "独立した縦画は中。",
+    "examples": [
+      {
+        "han": "叫",
+        "side": "last",
+        "code": "RVL",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8F%AB.html"
+      },
+      {
+        "han": "都",
+        "side": "last",
+        "code": "JANL",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%83%BD.html"
+      },
+      {
+        "han": "那",
+        "side": "last",
+        "code": "SQNL",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%82%A3.html"
+      }
+    ],
+    "confusable": [
+      "H",
+      "N",
+      "I"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/l"
+  },
+  {
+    "id": "m-line",
+    "key": "M",
+    "label": "横画",
+    "glyph": "一",
+    "note": "横画を一として取る。",
+    "examples": [
+      {
+        "han": "天",
+        "side": "first",
+        "code": "MK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%A4%A9.html"
+      },
+      {
+        "han": "本",
+        "side": "last",
+        "code": "DM",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%9C%AC.html"
+      },
+      {
+        "han": "上",
+        "side": "last",
+        "code": "YM",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%B8%8A.html"
+      }
+    ],
+    "confusable": [
+      "J",
+      "H",
+      "Y"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/m"
+  },
+  {
+    "id": "n-hook",
+    "key": "N",
+    "label": "縦鉤",
+    "glyph": "亅",
+    "note": "鉤を含む筆画は弓系。",
+    "examples": [
+      {
+        "han": "打",
+        "side": "last",
+        "code": "QMN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%89%93.html"
+      },
+      {
+        "han": "利",
+        "side": "last",
+        "code": "HDLN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%88%A9.html"
+      },
+      {
+        "han": "到",
+        "side": "last",
+        "code": "MGLN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%88%B0.html"
+      }
+    ],
+    "confusable": [
+      "L",
+      "U",
+      "V"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/n"
+  },
+  {
+    "id": "o-person",
+    "key": "O",
+    "label": "にんべん",
+    "glyph": "亻",
+    "note": "人の左偏形。",
+    "examples": [
+      {
+        "han": "你",
+        "side": "first",
+        "code": "ONF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BD%A0.html"
+      },
+      {
+        "han": "他",
+        "side": "first",
+        "code": "OPD",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BB%96.html"
+      },
+      {
+        "han": "佢",
+        "side": "first",
+        "code": "OSS",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BD%A2.html"
+      },
+      {
+        "han": "什",
+        "side": "first",
+        "code": "OJ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BB%80.html"
+      },
+      {
+        "han": "個",
+        "side": "first",
+        "code": "OWJR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%80%8B.html"
+      },
+      {
+        "han": "住",
+        "side": "first",
+        "code": "OYG",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BD%8F.html"
+      }
+    ],
+    "confusable": [
+      "H",
+      "K",
+      "L"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/o"
+  },
+  {
+    "id": "p-heart",
+    "key": "P",
+    "label": "りっしんべん",
+    "glyph": "忄",
+    "note": "心の左偏形。",
+    "examples": [
+      {
+        "han": "情",
+        "side": "first",
+        "code": "PQMB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%83%85.html"
+      },
+      {
+        "han": "快",
+        "side": "first",
+        "code": "PDK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BF%AB.html"
+      },
+      {
+        "han": "慢",
+        "side": "first",
+        "code": "PAWE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%85%A2.html"
+      }
+    ],
+    "confusable": [
+      "I",
+      "F",
+      "E"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/p"
+  },
+  {
+    "id": "p-spoon",
+    "key": "P",
+    "label": "匕",
+    "glyph": "匕",
+    "note": "部品としての匕系の形は心。単独の匕はUH。",
+    "examples": [
+      {
+        "han": "呢",
+        "side": "last",
+        "code": "RSP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%91%A2.html"
+      },
+      {
+        "han": "比",
+        "side": "last",
+        "code": "PP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%AF%94.html"
+      }
+    ],
+    "confusable": [
+      "U",
+      "V",
+      "H"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/p"
+  },
+  {
+    "id": "q-hand",
+    "key": "Q",
+    "label": "てへん",
+    "glyph": "扌",
+    "note": "手の左偏形。",
+    "examples": [
+      {
+        "han": "打",
+        "side": "first",
+        "code": "QMN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%89%93.html"
+      },
+      {
+        "han": "抱",
+        "side": "first",
+        "code": "QPRU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%8A%B1.html"
+      },
+      {
+        "han": "拍",
+        "side": "first",
+        "code": "QHA",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%8B%8D.html"
+      }
+    ],
+    "confusable": [
+      "J",
+      "H",
+      "K"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/q"
+  },
+  {
+    "id": "t-grass",
+    "key": "T",
+    "label": "草かんむり",
+    "glyph": "艹",
+    "note": "草冠に対応する廿系の形。",
+    "examples": [
+      {
+        "han": "茶",
+        "side": "first",
+        "code": "TOD",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%8C%B6.html"
+      },
+      {
+        "han": "菜",
+        "side": "first",
+        "code": "TBD",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%8F%9C.html"
+      }
+    ],
+    "confusable": [
+      "H",
+      "J",
+      "Q"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/t"
+  },
+  {
+    "id": "w-box",
+    "key": "W",
+    "label": "囲み",
+    "glyph": "囗",
+    "note": "内部に別の筆画を含む囲み。空の口とは区別。",
+    "examples": [],
+    "confusable": [
+      "R",
+      "B",
+      "A"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/w"
+  },
+  {
+    "id": "y-top",
+    "key": "Y",
+    "label": "点と横線",
+    "glyph": "亠",
+    "note": "言などの上に現れる点・横の形。",
+    "examples": [
+      {
+        "han": "話",
+        "side": "first",
+        "code": "YRHJR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%A9%B1.html"
+      },
+      {
+        "han": "請",
+        "side": "first",
+        "code": "YRQMB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%AB%8B.html"
+      },
+      {
+        "han": "讀",
+        "side": "first",
+        "code": "YRGWC",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%AE%80.html"
+      },
+      {
+        "han": "謝",
+        "side": "first",
+        "code": "YRHHI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%AC%9D.html"
+      },
+      {
+        "han": "市",
+        "side": "first",
+        "code": "YLB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%B8%82.html"
+      }
+    ],
+    "confusable": [
+      "I",
+      "M",
+      "J"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/y"
+  },
+  {
+    "id": "y-road",
+    "key": "Y",
+    "label": "しんにょう",
+    "glyph": "辶",
+    "note": "外側を先に処理する形。",
+    "examples": [
+      {
+        "han": "這",
+        "side": "first",
+        "code": "YYMR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%80%99.html"
+      },
+      {
+        "han": "過",
+        "side": "first",
+        "code": "YBBR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%81%8E.html"
+      },
+      {
+        "han": "道",
+        "side": "first",
+        "code": "YTHU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%81%93.html"
+      },
+      {
+        "han": "返",
+        "side": "first",
+        "code": "YHE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%BF%94.html"
+      }
+    ],
+    "confusable": [
+      "E",
+      "N",
+      "H"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/y"
+  },
+  {
+    "id": "c-eight",
+    "key": "C",
+    "label": "八",
+    "glyph": "八",
+    "note": "八状の部品を金として取る。",
+    "examples": [
+      {
+        "han": "公",
+        "side": "first",
+        "code": "CI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%85%AC.html"
+      },
+      {
+        "han": "買",
+        "side": "last",
+        "code": "WLBUC",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%B2%B7.html"
+      },
+      {
+        "han": "賣",
+        "side": "last",
+        "code": "GWLC",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%B3%A3.html"
+      }
+    ],
+    "confusable": [
+      "O",
+      "F",
+      "H"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/c"
+  },
+  {
+    "id": "a-say",
+    "key": "A",
+    "label": "曰",
+    "glyph": "曰",
+    "note": "日と同系統の囲み形。",
+    "examples": [
+      {
+        "han": "會",
+        "side": "last",
+        "code": "OMWA",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%9C%83.html"
+      }
+    ],
+    "confusable": [
+      "W",
+      "B",
+      "R"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/a"
+  }
+],{"A":"日","B":"月","C":"金","D":"木","E":"水","F":"火","G":"土","H":"竹","I":"戈","J":"十","K":"大","L":"中","M":"一","N":"弓","O":"人","P":"心","Q":"手","R":"口","S":"尸","T":"廿","U":"山","V":"女","W":"田","Y":"卜"});

@@ -286,6 +286,47 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
 #quickSfxToggle{font-size:11px;min-height:32px;padding:4px 9px;white-space:nowrap;border-radius:999px;background:#123143;color:#a9fff0;border:1px solid #398e96}
 #quickSfxToggle[aria-pressed=false]{background:#182337;color:#9caac1;border-color:#53677e}
 #quickSfxToggle:focus-visible{outline:2px solid #83ecf2;outline-offset:2px}
+
+/* Dynamic Spotlight: gold = next action, cyan = selection.
+   Static contrast remains sufficient; motion is an optional, one-shot cue. */
+#quickQuiz{--spot-gold:#ffe384;--spot-cyan:#83ecf2;--spot-muted:#aabbd0}
+#quickQuiz .slots{gap:9px;margin:8px 0 5px}
+#quickQuiz .slots .slot{width:clamp(88px,25vw,118px);height:63px;min-height:63px;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;align-items:center;padding:4px 6px;border:2px solid #465b75;background:#152238;color:#b7c7d9;box-shadow:none;line-height:1.05}
+#quickQuiz .slot .slot-label{font-size:11px;font-weight:800;letter-spacing:.07em;color:inherit}
+#quickQuiz .slot .slot-value{font-size:24px;font-weight:900}
+#quickQuiz .slot .slot-state{font-size:9px;font-weight:700;color:inherit;white-space:nowrap}
+#quickQuiz .slot[data-state=selected]{background:#19404b;border-color:var(--spot-cyan);color:#c0fff8}
+#quickQuiz .slot[data-state=current]{background:#403824;border-color:var(--spot-gold);color:var(--spot-gold);box-shadow:0 0 0 1px #ffe38444,0 0 12px #ffe38444;animation:spot-arrive .38s ease-out}
+#quickQuiz .slot[data-state=correct]{background:#153d35;color:#a9ffcc;border-color:#63e6a4}
+#quickQuiz .slot[data-state=wrong]{background:#482d39;color:#ffd2d7;border-color:#ff9ca8}
+#quickQuiz .slot[data-state=waiting] .slot-value{color:#8497af}
+#quickQuiz #inputKeyboard>p{color:#becde1;font-weight:700}
+#quickQuiz:is([data-stage=first],[data-stage=last],[data-stage=basic]) #inputKeyboard>p{color:var(--spot-gold)}
+#quickQuiz #keyboard button{position:relative}
+#quickQuiz #keyboard button[data-input-order]{background:#19434e;border:2px solid var(--spot-cyan);color:#c2fff8;box-shadow:inset 0 1px #ffffff26,0 0 7px #83ecf233}
+#quickQuiz #keyboard button[data-input-order]::after{content:attr(data-input-order);position:absolute;right:3px;top:2px;padding:1px 3px;min-width:12px;border-radius:3px;background:#83ecf2;color:#102b35;font:800 9px/1.2 system-ui}
+#quickQuiz #keyboard button:active{background:#285d69;border-color:var(--spot-cyan)}
+#quickQuiz #check:disabled{background:#1b293c;border-color:#52637a;color:#9aacc2;opacity:1;box-shadow:none}
+#quickQuiz #check:not(:disabled),#quickQuiz #next:not(.hidden){background:var(--spot-gold);border:2px solid #fff1bd;color:#342709;box-shadow:0 2px 0 #9f782f,0 0 14px #ffe38444;font-weight:900;min-height:45px;animation:spot-arrive .38s ease-out}
+#quickQuiz #next:not(.hidden){font-size:16px;letter-spacing:.04em;min-height:50px}
+#quickQuiz #check:not(:disabled):active,#quickQuiz #next:not(.hidden):active{transform:translateY(2px);box-shadow:0 0 6px #ffe38444}
+#quickQuiz #inputActions button:not(#check){background:#1b2a40;border-color:#50627c;color:#c3d1e3;box-shadow:none}
+#quickQuiz .topline .shuffle-question{background:#1b2a40;border-color:#60748e;box-shadow:none}
+#quickQuiz .shuffle-die{background:#273b54;border-color:#7791ad;color:#d4e4f6;box-shadow:none}
+#quickQuiz #status{font-weight:700}
+#quickQuiz:is([data-stage=first],[data-stage=last],[data-stage=basic],[data-stage=check]) #status{color:var(--spot-gold)}
+#quickQuiz .result-workspace .result-tabs button,#quickQuiz #quickAnatomy .qa-options button{background:#1b2d41;color:#bdcfdf;border:2px solid #506980;box-shadow:none;font-weight:700;min-height:44px}
+#quickQuiz .result-workspace .result-tabs button[aria-pressed=true],#quickQuiz #quickAnatomy .qa-options button[aria-pressed=true]{background:#194951;color:#c2fff8;border-color:var(--spot-cyan);outline:none;box-shadow:inset 0 0 0 1px #83ecf233;font-weight:900}
+#quickQuiz .result-workspace .result-tabs button::before,#quickQuiz #quickAnatomy .qa-options button::before{content:"○ ";font-weight:900}
+#quickQuiz .result-workspace .result-tabs button[aria-pressed=true]::before,#quickQuiz #quickAnatomy .qa-options button[aria-pressed=true]::before{content:"✓ "}
+#quickQuiz #quickAnatomy .qa-detail[data-side]{border:2px solid #83ecf2;background:#16343f}
+#quickQuiz #quickAnatomy .qa-current-side{font-size:11px;color:#b9fff7;font-weight:800;margin:0 0 6px}
+#routeDrawer .tabs button[aria-pressed=true],#quickLearningNav .learning-mode.current{background:#194951;color:#c2fff8;border:2px solid #83ecf2;box-shadow:none}
+#routeDrawer .tabs button[aria-pressed=true]::before,#quickLearningNav .learning-mode.current strong::before{content:"✓ "}
+#quickQuiz button:focus-visible,#quickQuiz #quickAnatomy button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes spot-arrive{0%{box-shadow:0 0 0 4px #ffe38477}100%{box-shadow:0 0 12px #ffe38444}}
+@media(prefers-reduced-motion:reduce){#quickQuiz .slot[data-state=current],#quickQuiz #check:not(:disabled),#quickQuiz #next:not(.hidden){animation:none!important;transition:none!important}}
+
 </style></head><body><main>
 <header><a href="../">← Daily English Chunks</a><button type="button" id="quickSfxToggle" aria-label="ゲーム効果音" aria-pressed="true">♪ SE ON</button></header>
 <h1>霓虹漢字 <span class="device-version">NEON HANZI / QUICK LAB</span></h1>
@@ -297,11 +338,11 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
 <details class="route-drawer" id="routeDrawer"><summary>🚉 路線・コースを変更 <span class="route-hint">いつでも切替</span></summary><div class="route-controls"><div class="course-picker"><label for="course">出題コース</label><select id="course" aria-label="出題コース"><option value="hk">★ 香港で使う漢字</option><option value="phrase">挨拶・日常表現</option><option value="rare">日本では見慣れない字</option><option value="starter">入門54字</option><option value="basic100">基本100字</option><option value="daily150">香港日常150字</option><option value="scene200">生活場面200字</option><option value="roots250">字根比較250字</option><option value="anatomy">字根の解剖室・全323字</option><option value="all" selected>すべて</option></select></div><div id="scenePicker" class="course-picker hidden"><label for="scene">学習する場面</label><select id="scene" aria-label="学習する場面"><option value="all">すべて</option><option value="food">食事・カフェ</option><option value="shopping">買い物</option><option value="travel">移動・外出</option></select></div><div class="tabs" role="group" aria-label="学習モード"><button id="modeAll" aria-pressed="true">今日の10問</button><button id="modeReview" aria-pressed="false">苦手を復習</button></div>
 </div></details>
 <div class="stats" aria-label="学習記録"><span>PLAY <b id="attempts">0</b></span><span>HIT <b id="accuracy">—</b></span><span>REVIEW <b id="due">0</b></span></div>
-<section class="panel" aria-label="速成クイズ"><div class="topline"><span id="counter">1 / 10</span><span id="status" role="status" aria-live="polite">1〜2キーで答える</span><button id="shuffleQuestion" class="shuffle-question" type="button" aria-label="今のコースから別の漢字をランダムに表示。回答記録は変更しません" title="採点せずに別の漢字へ。コース・復習条件はそのまま"><span class="shuffle-die" aria-hidden="true">✦</span><span class="shuffle-copy"><span class="shuffle-title">ランダム</span><span class="shuffle-subtitle" aria-hidden="true">別の漢字 ↻</span></span></button></div><div class="progress" role="progressbar" aria-label="単字クイズの進捗" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><div id="bar"></div></div>
+<section class="panel" id="quickQuiz" tabindex="-1" aria-label="速成クイズ"><div class="topline"><span id="counter">1 / 10</span><span id="status" role="status" aria-live="polite">1〜2キーで答える</span><button id="shuffleQuestion" class="shuffle-question" type="button" aria-label="今のコースから別の漢字をランダムに表示。回答記録は変更しません" title="採点せずに別の漢字へ。コース・復習条件はそのまま"><span class="shuffle-die" aria-hidden="true">✦</span><span class="shuffle-copy"><span class="shuffle-title">ランダム</span><span class="shuffle-subtitle" aria-hidden="true">別の漢字 ↻</span></span></button></div><div class="progress" role="progressbar" aria-label="単字クイズの進捗" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><div id="bar"></div></div>
 <div class="lcd" id="lcd" aria-label="学習画面"><div class="lcd-main"><div class="signboard-caption">香港夜行 <span>街角の一文字</span></div><div id="successStatus" class="success-status hidden" aria-hidden="true"><span class="success-led">✓</span> 正解！看板が点灯した</div><div class="glyph" id="glyph" lang="zh-HK">早</div><p class="subtitle" id="meaning">早い</p><div id="successSurprise" class="success-surprise hidden">✦ 好嘢！ · すごい！</div><div id="batchSummary" class="batch-summary hidden" aria-label="今回の学習結果"></div><div class="phrase-context hidden" id="phraseContext" aria-label="この漢字を使う表現"></div><div class="extra-bar"><span class="reading" id="reading"></span><button id="playChar" type="button" aria-label="広東語の発音を聞く">▶ 発音</button></div><div class="sound-message" id="soundMessage" role="status" aria-live="polite"></div>
-</div><div id="answerBrief" class="answer-brief hidden" aria-label="字根の回答結果"></div><div id="hintBox" class="feedback hidden" aria-live="polite"></div><div id="resultTabs" class="result-tabs hidden" role="group" aria-label="解説の種類"><button id="tabRoots" type="button" aria-pressed="false">字根の解剖室</button><button id="tabWords" type="button" aria-pressed="false">一緒に覚える表現</button></div><div id="feedback" class="feedback hidden" aria-live="polite"></div><div id="compounds" class="feedback hidden" aria-label="関連する熟語・表現"></div></div><div class="slots" aria-label="入力したコード" role="group"><div class="slot" id="slot0"><span class="slot-value">·</span><span class="slot-halo" aria-hidden="true"></span></div><div class="slot" id="slot1"><span class="slot-value">·</span><span class="slot-halo" aria-hidden="true"></span></div></div>
+</div><div id="answerBrief" class="answer-brief hidden" aria-label="字根の回答結果"></div><div id="hintBox" class="feedback hidden" aria-live="polite"></div><div id="resultTabs" class="result-tabs hidden" role="group" aria-label="解説の種類"><button id="tabRoots" type="button" aria-pressed="false">字根の解剖室</button><button id="tabWords" type="button" aria-pressed="false">一緒に覚える表現</button></div><div id="feedback" class="feedback hidden" aria-live="polite"></div><div id="compounds" class="feedback hidden" aria-label="関連する熟語・表現"></div></div><div class="slots" aria-label="入力したコード" role="group"><div class="slot" id="slot0"><span class="slot-label">字首</span><span class="slot-value">·</span><span class="slot-state">待機中</span><span class="slot-halo" aria-hidden="true"></span></div><div class="slot" id="slot1"><span class="slot-label">字末</span><span class="slot-value">·</span><span class="slot-state">待機中</span><span class="slot-halo" aria-hidden="true"></span></div></div>
 <div class="desktop"><label for="typeInput" class="muted">キーボードから入力（Enterで判定）</label><input id="typeInput" type="text" maxlength="2" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="latin"></div>
-<div class="mobile" id="inputKeyboard"><p class="muted" style="text-align:center">字根を選ぶ</p><div class="keyboard" id="keyboard"></div></div><button id="next" type="button" class="primary hidden" style="width:100%;margin-top:14px">次の漢字 →</button><section id="resultWorkspace" class="result-workspace hidden" aria-label="回答後の字根・ことば解説"><div id="resultWorkspaceHeading" class="result-workspace-heading">✦ NEON LAB / 字根のひみつ</div><div class="result-audio-bar"><button id="playAnsweredChar" class="result-play-char" type="button" aria-label="回答した漢字の広東語発音を聞く"><span aria-hidden="true">▶</span> 漢字を聞く</button><span id="answeredReading" class="result-reading" aria-label="漢字の粤拼"></span></div><div id="resultSoundMessage" class="result-audio-message" role="status" aria-live="polite"></div></section>
+<div class="mobile" id="inputKeyboard"><p id="quickInputCue" class="muted" style="text-align:center">字根を選ぶ</p><div class="keyboard" id="keyboard"></div></div><button id="next" type="button" class="primary hidden" style="width:100%;margin-top:14px">次の漢字 →</button><section id="resultWorkspace" class="result-workspace hidden" aria-label="回答後の字根・ことば解説"><div id="resultWorkspaceHeading" class="result-workspace-heading">✦ NEON LAB / 字根のひみつ</div><div class="result-audio-bar"><button id="playAnsweredChar" class="result-play-char" type="button" aria-label="回答した漢字の広東語発音を聞く"><span aria-hidden="true">▶</span> 漢字を聞く</button><span id="answeredReading" class="result-reading" aria-label="漢字の粤拼"></span></div><div id="resultSoundMessage" class="result-audio-message" role="status" aria-live="polite"></div></section>
 <div class="actions" id="inputActions"><button id="backspace" type="button" aria-label="1文字消す">⌫ 消す</button><button id="hint" type="button">ヒント</button><button class="primary" id="check" type="button" disabled>答える</button></div>
 
 </section>
@@ -420,7 +461,7 @@ function mount(host,q,side="last"){
   const root=el("span","",roots[k]);
   root.lang="zh-HK";
   chain.append(root,el("span","","→"),el("strong","",k));
-  info.replaceChildren(chain);
+  info.replaceChildren(el("p","qa-current-side","✓ "+label[value]+"の解説を表示中"),chain);
   info.dataset.side=value;
   if(r){
    info.append(el("div","qa-location",r[offset]),el("p","qa-explain",r[offset+2]));
@@ -585,7 +626,15 @@ function updateShuffleButton(q){
 }
 function totals(){let all=Object.values(stats),attempts=all.reduce((n,s)=>n+(s.attempts||0),0),wins=all.reduce((n,s)=>n+(s.wins||0),0);$("attempts").textContent=attempts;$("accuracy").textContent=attempts?Math.round(wins/attempts*100)+"%":"—";$("due").textContent=DATA.filter(x=>inCourse(x)).filter(due).length}
 function slots(animateChange=true){
-  const length=current()?.code.length||2;
+  const q=current(),length=q?.code.length||2;
+  const stage=!q?"complete":done?"result":typed.length===length?"check":length===1?"basic":typed.length===0?"first":"last";
+  $("quickQuiz").dataset.stage=stage;
+  $("slot0").parentElement.classList.toggle("hidden",!q);
+  const prompt={first:"字首を選んでください",last:"字末を選んでください",basic:"基本字根を選んでください",check:"入力完了 · 答える →"};
+  if(prompt[stage]){
+    $("quickInputCue").textContent=prompt[stage];
+    $("status").textContent=prompt[stage];
+  }
   for(let i=0;i<2;i++){
     const el=$("slot"+i);
     const value=el.querySelector(".slot-value");
@@ -594,16 +643,29 @@ function slots(animateChange=true){
     if(value)value.textContent=after;else el.textContent=after;
     el.classList.toggle("filled",!!typed[i]);
     el.classList.toggle("hidden",i>=length);
+    const state=!q||i>=length?"waiting":done?(typed[i]===q.code[i]?"correct":"wrong"):typed[i]?"selected":i===typed.length?"current":"waiting";
+    const label=length===1?"基本字根":i===0?"字首":"字末";
+    const status={current:"▼ 選択する",selected:"✓ 入力済み",waiting:"待機中",correct:"✓ 正解",wrong:"× 要確認"}[state];
+    el.dataset.state=state;
+    el.querySelector(".slot-label").textContent=label;
+    el.querySelector(".slot-state").textContent=status;
+    el.setAttribute("aria-label",label+" "+(typed[i]||"未入力")+" "+status);
     if(animateChange&&i<length&&before!==after){
       if(after==="·")window.QuickMotion?.clearSlot(i);
       else window.QuickMotion?.fillSlot(i);
     }
   }
-  $("check").disabled=typed.length!==length||done;
+  for(const button of $("keyboard").querySelectorAll("[data-key]")){
+    const positions=!done&&q?[...typed].flatMap((key,i)=>key===button.dataset.key?[i+1]:[]):[];
+    if(positions.length)button.dataset.inputOrder=positions.join("·");
+    else delete button.dataset.inputOrder;
+  }
+  $("check").disabled=!q||typed.length!==length||done;
+  $("check").textContent=stage==="check"?"答える →":"答える";
   $("backspace").disabled=done||!typed.length;
   $("typeInput").value=typed;
 }
-function render(){clearVictory();stopSpeech();window.QuickSuccess?.cancel?.();window.QuickMotion?.cancelAll();setResultMode(false);$("lcd").classList.remove("answered","is-correct","is-wrong","is-complete");for(const id of ["successStatus","successSurprise","batchSummary"])$(id).classList.add("hidden");$("answerBrief").classList.add("hidden");$("answerBrief").classList.remove("result--correct","result--wrong");totals();let q=current();$("modeAll").setAttribute("aria-pressed",String(!review));$("modeReview").setAttribute("aria-pressed",String(review));if(!q){$("inputKeyboard").classList.add("hidden");$("inputActions").classList.add("hidden");$("phraseContext").classList.add("hidden");$("glyph").textContent="✓";$("meaning").textContent=review?"復習待ちの漢字はありません":"今日の問題は終了！";$("counter").textContent="完了";$("bar").style.width="100%";$("progressTrack").setAttribute("aria-valuenow","100");$("status").textContent="おつかれさま";$("check").disabled=true;$("hint").disabled=true;$("backspace").disabled=true;$("next").textContent=review?"通常学習に戻る":"次の10問";$("next").classList.remove("hidden");$("lcd").classList.remove("answered");$("resultTabs").classList.add("hidden");$("feedback").classList.add("hidden");$("lcd").classList.remove("answered");$("resultTabs").classList.add("hidden");$("compounds").classList.add("hidden");$("hintBox").classList.add("hidden");$("reading").textContent="";$("playChar").disabled=true;$("playAnsweredChar").disabled=true;if(batchAnswered){$("lcd").classList.add("is-complete");$("batchSummary").textContent="✦ このセット "+batchCorrect+" / "+batchAnswered+" 正解 · 好嘢！";$("batchSummary").classList.remove("hidden")}updateShuffleButton(null);return}
+function render(){clearVictory();stopSpeech();window.QuickSuccess?.cancel?.();window.QuickMotion?.cancelAll();setResultMode(false);$("lcd").classList.remove("answered","is-correct","is-wrong","is-complete");for(const id of ["successStatus","successSurprise","batchSummary"])$(id).classList.add("hidden");$("answerBrief").classList.add("hidden");$("answerBrief").classList.remove("result--correct","result--wrong");totals();let q=current();$("modeAll").setAttribute("aria-pressed",String(!review));$("modeReview").setAttribute("aria-pressed",String(review));if(!q){$("inputKeyboard").classList.add("hidden");$("inputActions").classList.add("hidden");$("phraseContext").classList.add("hidden");$("glyph").textContent="✓";$("meaning").textContent=review?"復習待ちの漢字はありません":"今日の問題は終了！";$("counter").textContent="完了";$("bar").style.width="100%";$("progressTrack").setAttribute("aria-valuenow","100");$("status").textContent="おつかれさま";$("check").disabled=true;$("hint").disabled=true;$("backspace").disabled=true;$("next").textContent=review?"通常学習に戻る":"次の10問";$("next").classList.remove("hidden");$("lcd").classList.remove("answered");$("resultTabs").classList.add("hidden");$("feedback").classList.add("hidden");$("lcd").classList.remove("answered");$("resultTabs").classList.add("hidden");$("compounds").classList.add("hidden");$("hintBox").classList.add("hidden");$("reading").textContent="";$("playChar").disabled=true;$("playAnsweredChar").disabled=true;if(batchAnswered){$("lcd").classList.add("is-complete");$("batchSummary").textContent="✦ このセット "+batchCorrect+" / "+batchAnswered+" 正解 · 好嘢！";$("batchSummary").classList.remove("hidden")}updateShuffleButton(null);typed="";done=false;slots(false);$("backspace").disabled=true;return}
 typed="";done=false;helped=false;const context=$("phraseContext");const phrase=course==="phrase"?phraseFor(q):null;context.replaceChildren();context.classList.toggle("hidden",!phrase);if(phrase){const word=document.createElement("b");word.textContent=phrase[0];const desc=document.createElement("small");desc.textContent=phrase[2]+" · "+phrase[1];context.append(word,desc)}$("glyph").textContent=q.han;$("meaning").textContent=q.meaning;$("reading").textContent=EXTRAS[q.han]?.jyut||"";$("playChar").disabled=!EXTRAS[q.han]?.jyut;$("soundMessage").textContent="";$("resultSoundMessage").textContent="";$("counter").textContent=(pos+1)+" / "+queue.length;$("bar").style.width=(pos/queue.length*100)+"%";$("progressTrack").setAttribute("aria-valuenow",String(Math.round(pos/queue.length*100)));$("status").textContent=q.code.length+"キーで答える";$("feedback").classList.add("hidden");$("resultTabs").classList.add("hidden");$("compounds").classList.add("hidden");$("hintBox").classList.add("hidden");$("next").classList.add("hidden");$("hint").disabled=false;slots(false);updateShuffleButton(q)}
 
 // Original arcade sound effects. Independent of pronunciation and learning records.
@@ -804,7 +866,12 @@ function check(){let q=current();if(!q||done||typed.length!==q.code.length)retur
  if(fact)showTrivia(fact,"この漢字の豆知識");
  if(good)scheduleVictory(q.han,combo);
 }
-function next(){if(pos>=queue.length){if(review){review=false;savePrefs()}build();quickSfx.play("next");return}pos++;render();quickSfx.play(pos>=queue.length?"finish":"next")}
+function next(){
+ const restoreFocus=document.activeElement===$("next");
+ if(pos>=queue.length){if(review){review=false;savePrefs()}build();quickSfx.play("next")}
+ else{pos++;render();quickSfx.play(pos>=queue.length?"finish":"next")}
+ if(restoreFocus){const target=$("next").classList.contains("hidden")?$("quickQuiz"):$("next");target.focus({preventScroll:true})}
+}
 
 // Reuse the space formerly occupied by the on-screen keyboard after answering.
 const resultWorkspace=$("resultWorkspace");

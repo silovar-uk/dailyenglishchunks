@@ -211,6 +211,26 @@
       "note": "焦らず進めるよう促す表現。",
       "addedAt": "2026-11-27T20:02:00+09:00",
       "updatedAt": "2026-11-27T20:02:00+09:00"
+    },
+    {
+      "id": "my-000021",
+      "text": "生日快樂",
+      "jyutping": "saang1 jat6 faai3 lok6",
+      "meaning": "お誕生日おめでとう！",
+      "category": "お祝い",
+      "note": "誕生日の定番の挨拶。Happy birthday!",
+      "addedAt": "2026-11-30T19:34:00+09:00",
+      "updatedAt": "2026-11-30T19:34:00+09:00"
+    },
+    {
+      "id": "my-000022",
+      "text": "祝你新一年開開心心",
+      "jyutping": "zuk1 nei5 san1 jat1 nin4 hoi1 hoi1 sam1 sam1",
+      "meaning": "新しい一年も楽しく幸せに過ごせますように！",
+      "category": "お祝い",
+      "note": "祝你＝あなたに〜を願う。新一年＝新しい一年。開開心心＝楽しく幸せに。誕生日の挨拶と合わせて「生日快樂！祝你新一年開開心心！」と伝えられる。",
+      "addedAt": "2026-11-30T19:34:00+09:00",
+      "updatedAt": "2026-11-30T19:34:00+09:00"
     }
   ],
   "supplement": {
@@ -281,6 +301,26 @@
     "迎": {
       "cangjie": "YHVL",
       "source": "https://jyut.net/query?q=%E8%BF%8E"
+    },
+    "生": {
+      "cangjie": "HQM",
+      "source": "https://www.hkcards.com/cj/cj-char-%E7%94%9F.html"
+    },
+    "樂": {
+      "cangjie": "VID",
+      "source": "https://www.chinesecj.com/cjdict/index.php?detail=y&stype=Word&sword=%E6%A8%82"
+    },
+    "祝": {
+      "cangjie": "IFRHU",
+      "source": "https://www.hkcards.com/cj/cj-char-%E7%A5%9D.html"
+    },
+    "新": {
+      "cangjie": "YDHML",
+      "source": "https://www.hkcards.com/cj/cj-char-%E6%96%B0.html"
+    },
+    "年": {
+      "cangjie": "OQ",
+      "source": "https://ecj.hk/zh/character/%E5%B9%B4/"
     }
   }
 }

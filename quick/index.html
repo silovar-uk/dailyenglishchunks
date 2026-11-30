@@ -283,8 +283,11 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
 #quickLearningNav a:active{background:#29445b}
 #quickFxPreference{font:inherit;max-width:100%;min-height:44px;margin:5px 0;padding:6px 10px;background:#18273c;border:1px solid #647e99;border-radius:8px;color:#f0f6ff}
 #quickFxPreference:focus-visible{outline:3px solid #83ecf2;outline-offset:2px}
+#quickSfxToggle{font-size:11px;min-height:32px;padding:4px 9px;white-space:nowrap;border-radius:999px;background:#123143;color:#a9fff0;border:1px solid #398e96}
+#quickSfxToggle[aria-pressed=false]{background:#182337;color:#9caac1;border-color:#53677e}
+#quickSfxToggle:focus-visible{outline:2px solid #83ecf2;outline-offset:2px}
 </style></head><body><main>
-<header><a href="../">← Daily English Chunks</a></header>
+<header><a href="../">← Daily English Chunks</a><button type="button" id="quickSfxToggle" aria-label="ゲーム効果音" aria-pressed="true">♪ SE ON</button></header>
 <h1>霓虹漢字 <span class="device-version">NEON HANZI / QUICK LAB</span></h1>
 <nav id="quickLearningNav" aria-label="広東語の学習モード">
   <span class="learning-mode current" aria-current="page"><strong>基礎編</strong><small>単字・字根</small></span>
@@ -570,7 +573,7 @@ function shuffleQuestion(){
   // Drops unfinished input and hints, but does not modify any learning history.
   render();
   $("status").textContent="✦ 街角チェンジ · "+current().code.length+"キー";
-  window.QuickMotion?.shuffleSign?.();
+  window.QuickMotion?.shuffleSign?.();quickSfx.play("shuffle");
 }
 function updateShuffleButton(q){
   const button=$("shuffleQuestion");
@@ -602,8 +605,69 @@ function slots(animateChange=true){
 }
 function render(){clearVictory();stopSpeech();window.QuickSuccess?.cancel?.();window.QuickMotion?.cancelAll();setResultMode(false);$("lcd").classList.remove("answered","is-correct","is-wrong","is-complete");for(const id of ["successStatus","successSurprise","batchSummary"])$(id).classList.add("hidden");$("answerBrief").classList.add("hidden");$("answerBrief").classList.remove("result--correct","result--wrong");totals();let q=current();$("modeAll").setAttribute("aria-pressed",String(!review));$("modeReview").setAttribute("aria-pressed",String(review));if(!q){$("inputKeyboard").classList.add("hidden");$("inputActions").classList.add("hidden");$("phraseContext").classList.add("hidden");$("glyph").textContent="✓";$("meaning").textContent=review?"復習待ちの漢字はありません":"今日の問題は終了！";$("counter").textContent="完了";$("bar").style.width="100%";$("progressTrack").setAttribute("aria-valuenow","100");$("status").textContent="おつかれさま";$("check").disabled=true;$("hint").disabled=true;$("backspace").disabled=true;$("next").textContent=review?"通常学習に戻る":"次の10問";$("next").classList.remove("hidden");$("lcd").classList.remove("answered");$("resultTabs").classList.add("hidden");$("feedback").classList.add("hidden");$("lcd").classList.remove("answered");$("resultTabs").classList.add("hidden");$("compounds").classList.add("hidden");$("hintBox").classList.add("hidden");$("reading").textContent="";$("playChar").disabled=true;$("playAnsweredChar").disabled=true;if(batchAnswered){$("lcd").classList.add("is-complete");$("batchSummary").textContent="✦ このセット "+batchCorrect+" / "+batchAnswered+" 正解 · 好嘢！";$("batchSummary").classList.remove("hidden")}updateShuffleButton(null);return}
 typed="";done=false;helped=false;const context=$("phraseContext");const phrase=course==="phrase"?phraseFor(q):null;context.replaceChildren();context.classList.toggle("hidden",!phrase);if(phrase){const word=document.createElement("b");word.textContent=phrase[0];const desc=document.createElement("small");desc.textContent=phrase[2]+" · "+phrase[1];context.append(word,desc)}$("glyph").textContent=q.han;$("meaning").textContent=q.meaning;$("reading").textContent=EXTRAS[q.han]?.jyut||"";$("playChar").disabled=!EXTRAS[q.han]?.jyut;$("soundMessage").textContent="";$("resultSoundMessage").textContent="";$("counter").textContent=(pos+1)+" / "+queue.length;$("bar").style.width=(pos/queue.length*100)+"%";$("progressTrack").setAttribute("aria-valuenow",String(Math.round(pos/queue.length*100)));$("status").textContent=q.code.length+"キーで答える";$("feedback").classList.add("hidden");$("resultTabs").classList.add("hidden");$("compounds").classList.add("hidden");$("hintBox").classList.add("hidden");$("next").classList.add("hidden");$("hint").disabled=false;slots(false);updateShuffleButton(q)}
-function append(letter){if(done||!current()||typed.length>=current().code.length)return;typed+=letter;slots();window.QuickMotion?.tapKey(letter)}
-function erase(){if(!done){typed=typed.slice(0,-1);slots()}}
+
+// Original arcade sound effects. Independent of pronunciation and learning records.
+const quickSfx=(()=>{
+ const key="quick-lab-sfx-v1",toggle=document.getElementById("quickSfxToggle");
+ let enabled=true,ctx=null,serial=0;
+ const active=new Set();
+ try{enabled=localStorage.getItem(key)!=="off"}catch{}
+ const patterns={
+  tap:[[660,0,.055,.035,"triangle"]],
+  second:[[880,0,.065,.042,"triangle"]],
+  erase:[[350,0,.06,.035,"triangle"]],
+  correct:[[523.25,0,.095,.070,"triangle"],[659.25,.085,.095,.070,"triangle"],[1046.5,.17,.19,.065,"triangle"]],
+  wrong:[[392,0,.095,.045,"triangle"],[293.66,.10,.12,.035,"triangle"]],
+  combo3:[[523.25,0,.075,.055,"square"],[659.25,.075,.075,.055,"triangle"],[783.99,.15,.075,.055,"triangle"],[1046.5,.225,.20,.065,"triangle"]],
+  combo5:[[659.25,0,.075,.055,"triangle"],[783.99,.075,.075,.055,"triangle"],[987.77,.15,.075,.055,"triangle"],[1318.51,.225,.22,.065,"triangle"]],
+  combo10:[[523.25,0,.07,.055,"triangle"],[659.25,.07,.07,.055,"triangle"],[783.99,.14,.07,.055,"triangle"],[1046.5,.21,.07,.055,"triangle"],[1318.51,.28,.07,.055,"triangle"],[1567.98,.35,.28,.065,"triangle"]],
+  next:[[440,0,.055,.035,"triangle"],[660,.06,.075,.035,"triangle"]],
+  shuffle:[[659.25,0,.045,.035,"triangle"],[493.88,.05,.045,.035,"triangle"],[880,.10,.08,.04,"triangle"]],
+  finish:[[523.25,0,.1,.055,"triangle"],[783.99,.11,.1,.055,"triangle"],[1046.5,.22,.24,.065,"triangle"]]
+ };
+ function stop(){
+  serial++;
+  for(const node of active){try{node.stop()}catch{}}
+  active.clear();
+ }
+ function play(name){
+  stop();
+  if(!enabled||document.hidden||window.speechSynthesis?.speaking)return;
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  if(!Audio||!patterns[name])return;
+  const ticket=serial;
+  try{
+   ctx=ctx||new Audio();
+   const sound=()=>{
+    if(ticket!==serial||!enabled||document.hidden||ctx.state!=="running"||window.speechSynthesis?.speaking)return;
+    const start=ctx.currentTime+.008;
+    for(const [hz,offset,duration,volume,type] of patterns[name]){
+     const t=start+offset,o=ctx.createOscillator(),g=ctx.createGain();
+     o.type=type;o.frequency.value=hz;
+     g.gain.setValueAtTime(.0001,t);
+     g.gain.exponentialRampToValueAtTime(volume,t+.008);
+     g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+     o.connect(g);g.connect(ctx.destination);active.add(o);
+     o.onended=()=>{active.delete(o);o.disconnect();g.disconnect()};
+     o.start(t);o.stop(t+duration+.008);
+    }
+   };
+   if(ctx.state==="running")sound();
+   else Promise.resolve(ctx.resume()).then(sound).catch(()=>{});
+  }catch{}
+ }
+ function sync(){toggle.setAttribute("aria-pressed",String(enabled));toggle.textContent=enabled?"♪ SE ON":"♪ SE OFF";toggle.title=enabled?"効果音を消す":"効果音を鳴らす"}
+ toggle.addEventListener("click",()=>{
+  enabled=!enabled;try{localStorage.setItem(key,enabled?"on":"off")}catch{}
+  sync();if(enabled)play("correct");else stop();
+ });
+ sync();
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+ return {play,stop,answer(good,combo){play(!good?"wrong":[3,5,10].includes(combo)?"combo"+combo:"correct")}};
+})();
+
+function append(letter){if(done||!current()||typed.length>=current().code.length)return;typed+=letter;slots();window.QuickMotion?.tapKey(letter);quickSfx.play(typed.length===2?"second":"tap")}
+function erase(){if(!done&&typed.length){typed=typed.slice(0,-1);slots();quickSfx.play("erase")}}
 function addDays(n){let d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}
 
 // Trivia is independent of Quick Lab progress and never modifies the existing history key.
@@ -649,7 +713,7 @@ function showTrivia(item,label){
 function answerTrivia(choice){
  if(!activeTrivia||triviaSolved)return;
  triviaSolved=true;
- const t=activeTrivia;
+ const t=activeTrivia;quickSfx.answer(choice===t.answer,0);
  const buttons=$("triviaChoices").children;
  for(let i=0;i<buttons.length;i++){const original=Number(buttons[i].dataset.original);buttons[i].disabled=true;if(original===t.answer)buttons[i].classList.add("correct");else if(original===choice)buttons[i].classList.add("wrong")}
  $("triviaAnswer").textContent=(choice===t.answer?"✓ 正解！ ":"正解は「"+t.options[t.answer]+"」。 ")+t.detail+(t.objective?"\n\n【今回確認した知識】"+t.objective:"");
@@ -711,7 +775,7 @@ function setupVictoryPreference(){
 }
 document.addEventListener("visibilitychange",()=>{if(document.hidden)clearVictory()});
 document.addEventListener("DOMContentLoaded",setupVictoryPreference,{once:true});
-function check(){let q=current();if(!q||done||typed.length!==q.code.length)return;const shouldFocusNext=document.activeElement===$("check");window.QuickMotion?.cancelAll();done=true;updateShuffleButton(current());let good=typed===q.code;const combo=window.QuickSuccess?.recordAnswer?.(good)??0;batchAnswered++;if(good)batchCorrect++;let s=stats[q.han]||{attempts:0,wins:0,level:0};s.attempts++;if(good)s.wins++;else{if(typed[0]!==q.code[0])s.firstErrors=(s.firstErrors||0)+1;if(q.code.length>1&&typed[1]!==q.code[1])s.lastErrors=(s.lastErrors||0)+1;}s.level=good&&!helped?Math.min((s.level||0)+1,5):0;s.due=addDays(good&&!helped?[0,1,3,7,14,30][s.level]:0);stats[q.han]=s;persist();$("status").textContent=good?"正解":"復習しよう";
+function check(){let q=current();if(!q||done||typed.length!==q.code.length)return;const shouldFocusNext=document.activeElement===$("check");window.QuickMotion?.cancelAll();done=true;updateShuffleButton(current());let good=typed===q.code;const combo=window.QuickSuccess?.recordAnswer?.(good)??0;quickSfx.answer(good,combo);batchAnswered++;if(good)batchCorrect++;let s=stats[q.han]||{attempts:0,wins:0,level:0};s.attempts++;if(good)s.wins++;else{if(typed[0]!==q.code[0])s.firstErrors=(s.firstErrors||0)+1;if(q.code.length>1&&typed[1]!==q.code[1])s.lastErrors=(s.lastErrors||0)+1;}s.level=good&&!helped?Math.min((s.level||0)+1,5):0;s.due=addDays(good&&!helped?[0,1,3,7,14,30][s.level]:0);stats[q.han]=s;persist();$("status").textContent=good?"正解":"復習しよう";
  const anatomy=document.createElement("section");
  anatomy.id="quickAnatomy";
  anatomy.dataset.origin=q.han;
@@ -740,7 +804,7 @@ function check(){let q=current();if(!q||done||typed.length!==q.code.length)retur
  if(fact)showTrivia(fact,"この漢字の豆知識");
  if(good)scheduleVictory(q.han,combo);
 }
-function next(){if(pos>=queue.length){if(review){review=false;savePrefs()}build();return}pos++;render()}
+function next(){if(pos>=queue.length){if(review){review=false;savePrefs()}build();quickSfx.play("next");return}pos++;render();quickSfx.play(pos>=queue.length?"finish":"next")}
 
 // Reuse the space formerly occupied by the on-screen keyboard after answering.
 const resultWorkspace=$("resultWorkspace");
@@ -770,6 +834,7 @@ function stopSpeech(){
   activeSoundButton=null;
 }
 function speak(text,button){
+  quickSfx.stop();
   const message=done?$("resultSoundMessage"):$("soundMessage");
   const other=done?$("soundMessage"):$("resultSoundMessage");
   other.textContent="";
@@ -825,7 +890,7 @@ $("course").onchange=()=>{course=$("course").value;$("scenePicker").classList.to
 $("scene").onchange=()=>{scene=$("scene").value;savePrefs();build()};
 $("modeAll").onclick=()=>{review=false;savePrefs();build()};$("modeReview").onclick=()=>{review=true;savePrefs();build()};
 $("reset").onclick=()=>{if(confirm("Quick Labの学習記録を消去しますか？")){stats={};persist();build()}};
-$("typeInput").addEventListener("input",e=>{if(!done){typed=e.target.value.toUpperCase().replace(/[^A-Z]/g,"").slice(0,current()?.code.length||2);slots()}});
+$("typeInput").addEventListener("input",e=>{if(!done){const before=typed;typed=e.target.value.toUpperCase().replace(/[^A-Z]/g,"").slice(0,current()?.code.length||2);slots();if(typed!==before)quickSfx.play(typed.length<before.length?"erase":typed.length===2?"second":"tap")}});
 document.addEventListener("keydown",e=>{if(e.isComposing||e.target.closest("#quickAnatomy"))return;if(e.target===$("typeInput")){if(e.key==="Enter"){e.preventDefault();done?next():check()}return}if(e.altKey||e.metaKey||e.ctrlKey||e.target.closest("button"))return;if(e.key==="Enter"){done?next():check()}else if(e.key==="Backspace")erase();else if(/^[a-z]$/i.test(e.key))append(e.key.toUpperCase())});
 $("triviaCount").textContent=TRIVIA.length+"の豆知識";build();showTrivia(dailyTrivia(),"今日の香港豆知識");
 </script></body></html>

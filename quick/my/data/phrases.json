@@ -336,6 +336,26 @@
       "variants": [
         "好熱呀"
       ]
+    },
+    {
+      "id": "my-000031",
+      "text": "嗯嗯",
+      "jyutping": "ng6 ng6",
+      "meaning": "うんうん",
+      "category": "リアクション",
+      "note": "相手の話にうなずく、柔らかい相づち。声調は文脈によって変わることがある。",
+      "addedAt": "2026-12-02T00:23:09+09:00",
+      "updatedAt": "2026-12-02T00:23:09+09:00"
+    },
+    {
+      "id": "my-000032",
+      "text": "想一齊去呀",
+      "jyutping": "soeng2 jat1 cai4 heoi3 aa3",
+      "meaning": "一緒に行きたいな",
+      "category": "日常",
+      "note": "文脈から分かる主語や一緒に行く相手を省略した表現。",
+      "addedAt": "2026-12-02T00:23:09+09:00",
+      "updatedAt": "2026-12-02T00:23:09+09:00"
     }
   ],
   "supplement": {
@@ -438,6 +458,10 @@
     "瞓": {
       "cangjie": "BUYRL",
       "source": "https://www.ccli.gov.hk/doc/cl032006.pdf#page=9"
+    },
+    "齊": {
+      "cangjie": "YX",
+      "source": "https://www.hkcards.com/cj/cj-char-%E6%9C%89%E9%BD%8A.html"
     }
   }
 }

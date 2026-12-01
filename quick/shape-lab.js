@@ -118,7 +118,7 @@ function startDaily(kind="daily"){
  start(questions.slice(0,10),false);
 }
 function start(questions,micro){if(!questions.length){home();return}session={questions,index:0,correct:0,answer:null,helped:false,micro};renderQuestion()}
-function micro(id,avoid=""){const s=byId.get(id);if(!s)return;if(!dialog.open){opener=document.activeElement;dialog.showModal()}if(session&&!session.micro)suspended=session;start([makeQ(s),makeQ(s,"reverse"),makeQ(s,"apply",exampleFor(s,avoid))],true)}
+function micro(id,avoid=""){const s=byId.get(id);if(!s)return;if(!dialog.open){opener=document.activeElement;dialog.showModal()}if(session&&!session.micro)suspended=session;const ex=exampleFor(s,avoid),qs=[makeQ(s),makeQ(s,"reverse")];if(ex)qs.push(makeQ(s,"apply",ex));start(qs,true)}
 function home(){view="home";selected=null;base("字形ラボ / SHAPE LAB");
  const intro=el("div","sl-card");append(intro,el("h2","","形が見えると、漢字が打てる。"),text("補助字形を見て字根を選ぶ。速成の土台を鍛える。"),el("div","sl-status",studied()+" / "+shapes.length+" 字形を学習済み　・　復習 "+shapes.filter(due).length+" 件"),button("今日の10問を始める",()=>startDaily(),"sl-primary"),button("苦手・期限到来の復習",()=>startDaily("review")));body.append(intro);
  if(!storageOK)body.append(text("学習記録を保存できません。今回の練習は続けられます。"));
@@ -132,12 +132,12 @@ function catalog(key){view="catalog";selected=key;base(ROOTS[key]+" "+key+" / �
  body.append(button("この字根を練習",()=>startDaily(),"sl-primary"));
  for(const s of group){const p=get(s.id),c=el("div","sl-card"),r=el("div","sl-row");
  append(r,glyph(s,true),el("h3","",s.label),el("span","sl-label",(s.kind==="basic"?"基本字母":"補助字形")+" · Lv."+p.level));
- append(c,r,text(s.note),text(s.reviewStatus==="schematic"?"図は模式・近似形。":"参考資料による字形分類。"),el("div","sl-example",s.examples.map(x=>x.han).join("　")||"例字準備中"),text(p.attempts+"回 / "+p.wins+"正解"+(p.due?" · 復習 "+p.due:"")),text(Object.entries(p.confusion||{}).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([k,n])=>"混同："+(ROOTS[k]||k)+" "+n+"回").join(" ／ ")),source(s.source,"形の出典"),button("この形だけ3問",()=>micro(s.id)));body.append(c)}
+ append(c,r,text(s.note),text(s.reviewStatus==="schematic"?"図は模式・近似形。":"参考資料による字形分類。"),el("div","sl-example",s.examples.map(x=>x.han).join("　")||"例字準備中"),text(p.attempts+"回 / "+p.wins+"正解"+(p.due?" · 復習 "+p.due:"")),text(Object.entries(p.confusion||{}).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([k,n])=>"混同："+(ROOTS[k]||k)+" "+n+"回").join(" ／ ")),source(s.source,"形の出典"),button("この形だけ"+(s.examples.length?3:2)+"問",()=>micro(s.id)));body.append(c)}
 }
 function renderQuestion(){
  view="quiz";const se=session;if(!se){home();return}if(se.index>=se.questions.length){finish();return}
  const q=se.questions[se.index],s=q.shape,answered=se.answer!==null;
- base(se.micro?"3問ミニレッスン":"字形トレーニング");
+ base(se.micro?se.questions.length+"問ミニレッスン":"字形トレーニング");
  const line=el("div","sl-row");append(line,el("span","sl-label",(se.index+1)+" / "+se.questions.length),el("span","sl-muted","正解 "+se.correct+"問"));const bar=el("div","sl-bar"),fill=el("b");fill.style.width=(se.index/se.questions.length*100)+"%";bar.append(fill);body.append(line,bar);
  const panel=el("div","sl-card sl-question");const prompt=q.type==="reverse"?"この字根に属する形は？":(q.type==="apply"||q.type==="context")?"この漢字の"+(q.example.side==="first"?"字首":"字末")+"は？":"この部品はどの字根？";
  panel.append(el("h3","",prompt));
@@ -173,7 +173,7 @@ const entry=button("✦ 字形ラボ",open);entry.id="shapeLabEntry";entry.appen
 const bridge=el("div");bridge.id="shapeLabMistake";bridge.hidden=true;document.getElementById("next")?.before(bridge);
 function clearMistake(){bridge.hidden=true;bridge.replaceChildren()}
 function showMistake(q,input){clearMistake();if(!q||q.code.length!==2)return;const matches=[];for(const [i,side] of [[0,"first"],[1,"last"]])if(input[i]!==q.code[i])for(const s of shapes)if(s.key===q.code[i]&&s.examples.some(x=>x.han===q.han&&x.side===side))matches.push(s);
- for(const s of [...new Set(matches)])bridge.append(button("✦ "+ROOTS[s.key]+"の「"+s.label+"」だけ3問練習",()=>micro(s.id,q.han)));
+ for(const s of [...new Set(matches)])bridge.append(button("✦ "+ROOTS[s.key]+"の「"+s.label+"」だけ"+(s.examples.some(e=>e.han!==q.han)?3:2)+"問練習",()=>micro(s.id,q.han)));
  if(!matches.length){bridge.append(button("✦ 字形ラボで補助字形を確認",open))}
  bridge.hidden=false;
 }

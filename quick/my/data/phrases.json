@@ -381,6 +381,20 @@
         "咩意思"
       ],
       "speechText": "咩意思呀？"
+    },
+    {
+      "id": "my-000035",
+      "text": "廣東話點講呀",
+      "jyutping": "gwong2 dung1 waa2 dim2 gong2 aa3",
+      "meaning": "広東語でどうやって言うの？",
+      "category": "日常",
+      "note": "言葉の広東語での言い方を尋ねるカジュアルな質問。點講は「どう言う？」。",
+      "addedAt": "2026-12-02T02:21:27+09:00",
+      "updatedAt": "2026-12-02T02:21:27+09:00",
+      "variants": [
+        "廣東話點講"
+      ],
+      "speechText": "廣東話點講呀？"
     }
   ],
   "supplement": {

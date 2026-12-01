@@ -383,6 +383,9 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
 #quickQuiz #resultWorkspace .result-tabs button:focus-visible,#quickQuiz button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media(max-width:350px){#quickQuiz .slots .slot{width:clamp(100px,40vw,145px)}#quickQuiz #keyboard{gap:3px}#quickQuiz #keyboard button small{font-size:17px}}
 @media(prefers-reduced-motion:reduce){#quickQuiz *{scroll-behavior:auto!important}#quickQuiz .slot,#quickQuiz #check,#quickQuiz #next{animation:none!important;transition:none!important}}
+
+#quickQuiz #hintBox{background:#30291e;color:#ffdf97;border:1px solid #91733e;border-radius:8px;padding:8px 10px;margin:5px 0;font-size:13px;line-height:1.4}
+#quickQuiz #hintBox.hidden,#quickQuiz #answerBrief.hidden{display:none!important}
 </style></head><body><main>
 <header><a href="../">← Daily English Chunks</a><button type="button" id="quickSfxToggle" aria-label="ゲーム効果音" aria-pressed="true">♪ SE ON</button></header>
 <h1>霓虹漢字 <span class="device-version">NEON HANZI / QUICK LAB</span></h1>
@@ -396,8 +399,8 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
 <div class="stats" aria-label="学習記録"><span>PLAY <b id="attempts">0</b></span><span>HIT <b id="accuracy">—</b></span><span>REVIEW <b id="due">0</b></span></div>
 <section class="panel" id="quickQuiz" tabindex="-1" aria-label="速成クイズ"><div class="topline"><span id="counter">1 / 10</span><span id="status" role="status" aria-live="polite">1〜2キーで答える</span><button id="shuffleQuestion" class="shuffle-question" type="button" aria-label="今のコースから別の漢字をランダムに表示。回答記録は変更しません" title="採点せずに別の漢字へ。コース・復習条件はそのまま"><span class="shuffle-die" aria-hidden="true">✦</span><span class="shuffle-copy"><span class="shuffle-title">ランダム</span><span class="shuffle-subtitle" aria-hidden="true">別の漢字 ↻</span></span></button></div><div class="progress" role="progressbar" aria-label="単字クイズの進捗" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><div id="bar"></div></div>
 <div class="lcd" id="lcd" aria-label="学習画面"><div class="lcd-main"><div class="signboard-caption">香港夜行 <span>街角の一文字</span></div><div id="successStatus" class="success-status hidden" aria-hidden="true"><span class="success-led">✓</span> 正解！看板が点灯した</div><div class="glyph" id="glyph" lang="zh-HK">早</div><p class="subtitle" id="meaning">早い</p><div id="successSurprise" class="success-surprise hidden">✦ 好嘢！ · すごい！</div><div id="batchSummary" class="batch-summary hidden" aria-label="今回の学習結果"></div><div class="phrase-context hidden" id="phraseContext" aria-label="この漢字を使う表現"></div><div class="extra-bar"><span class="reading" id="reading"></span><button id="playChar" type="button" aria-label="広東語の発音を聞く">▶ 発音</button></div><div class="sound-message" id="soundMessage" role="status" aria-live="polite"></div>
-</div><div id="hintBox" class="feedback hidden" aria-live="polite"></div><div id="resultTabs" class="result-tabs hidden" role="group" aria-label="解説の種類"><button id="tabRoots" type="button" aria-pressed="false">字根の解剖室</button><button id="tabWords" type="button" aria-pressed="false">一緒に覚える表現</button></div><div id="feedback" class="feedback hidden" aria-live="polite"></div><div id="compounds" class="feedback hidden" aria-label="関連する熟語・表現"></div></div><div class="slots" aria-label="入力したコード" role="group"><div class="slot" id="slot0"><span class="slot-label">字首</span><span class="slot-value">·</span><span class="slot-state">待機中</span><span class="slot-halo" aria-hidden="true"></span></div><div class="slot" id="slot1"><span class="slot-label">字末</span><span class="slot-value">·</span><span class="slot-state">待機中</span><span class="slot-halo" aria-hidden="true"></span></div></div>
-<div id="answerBrief" class="answer-brief hidden" role="status" aria-label="字根の回答結果"></div>
+</div><div id="resultTabs" class="result-tabs hidden" role="group" aria-label="解説の種類"><button id="tabRoots" type="button" aria-pressed="false">字根の解剖室</button><button id="tabWords" type="button" aria-pressed="false">一緒に覚える表現</button></div><div id="feedback" class="feedback hidden" aria-live="polite"></div><div id="compounds" class="feedback hidden" aria-label="関連する熟語・表現"></div></div><div class="slots" aria-label="入力したコード" role="group"><div class="slot" id="slot0"><span class="slot-label">字首</span><span class="slot-value">·</span><span class="slot-state">待機中</span><span class="slot-halo" aria-hidden="true"></span></div><div class="slot" id="slot1"><span class="slot-label">字末</span><span class="slot-value">·</span><span class="slot-state">待機中</span><span class="slot-halo" aria-hidden="true"></span></div></div>
+<div id="answerBrief" class="answer-brief hidden" role="status" aria-label="字根の回答結果"></div><div id="hintBox" class="feedback hidden" aria-live="polite"></div>
 <div class="desktop"><label for="typeInput" class="muted">キーボードから入力（Enterで判定）</label><input id="typeInput" type="text" maxlength="2" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="latin"></div>
 <div class="mobile" id="inputKeyboard"><p id="quickInputCue" class="muted" style="text-align:center">字根を選ぶ</p><div class="keyboard" id="keyboard"></div></div><button id="next" type="button" class="primary hidden" style="width:100%;margin-top:14px">次の漢字 →</button><section id="resultWorkspace" class="result-workspace hidden" aria-label="回答後の字根・ことば解説"><div id="resultWorkspaceHeading" class="result-workspace-heading">✦ NEON LAB / 字根のひみつ</div><div class="result-audio-bar"><button id="playAnsweredChar" class="result-play-char" type="button" aria-label="回答した漢字の広東語発音を聞く"><span aria-hidden="true">▶</span> 漢字を聞く</button><span id="answeredReading" class="result-reading" aria-label="漢字の粤拼"></span></div><div id="resultSoundMessage" class="result-audio-message" role="status" aria-live="polite"></div></section>
 <div class="actions" id="inputActions"><button id="backspace" type="button" aria-label="1文字消す">⌫ 消す</button><button id="hint" type="button">ヒント</button><button class="primary" id="check" type="button" disabled>答える</button></div>
@@ -786,8 +789,8 @@ const quickSfx=(()=>{
  return {play,stop,answer(good,combo){play(!good?"wrong":[3,5,10].includes(combo)?"combo"+combo:"correct")}};
 })();
 
-function append(letter){if(done||!current()||typed.length>=current().code.length)return;typed+=letter;slots();window.QuickMotion?.tapKey(letter);quickSfx.play(typed.length===2?"second":"tap")}
-function erase(){if(!done&&typed.length){typed=typed.slice(0,-1);slots();quickSfx.play("erase")}}
+function append(letter){if(done||!current()||typed.length>=current().code.length)return;if(!ROOTS[letter])return;typed+=letter;$("hintBox").classList.add("hidden");slots();window.QuickMotion?.tapKey(letter);quickSfx.play(typed.length===2?"second":"tap")}
+function erase(){if(!done&&typed.length){typed=typed.slice(0,-1);$("hintBox").classList.add("hidden");slots();quickSfx.play("erase")}}
 function addDays(n){let d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}
 
 // Trivia is independent of Quick Lab progress and never modifies the existing history key.
@@ -924,7 +927,7 @@ function check(){let q=current();if(!q||done||typed.length!==q.code.length)retur
  if(fact)showTrivia(fact,"この漢字の豆知識");
  if(good)scheduleVictory(q.han,combo);
 }
-function keepQuickControlVisible(node){if(!node?.getBoundingClientRect)return;const r=node.getBoundingClientRect(),height=window.visualViewport?.height||window.innerHeight;if(r.bottom>height-12||r.top<8)node.scrollIntoView?.({block:"nearest",behavior:"instant"});}
+function keepQuickControlVisible(node){if(!node?.getBoundingClientRect)return;const r=node.getBoundingClientRect(),height=window.visualViewport?.height||window.innerHeight;if(r.bottom>height-12||r.top<8)node.scrollIntoView?.({block:"nearest",behavior:"auto"});}
 function next(){
  const restoreFocus=document.activeElement===$("next");
  if(pos>=queue.length){if(review){review=false;savePrefs()}build();quickSfx.play("next")}
@@ -1012,7 +1015,7 @@ $("playAnsweredChar").onclick=()=>{let q=current();if(done&&q)speak(q.han,$("pla
 $("keyboard").innerHTML=Object.entries(ROOTS).map(([k,v])=>'<button type="button" data-key="'+k+'" aria-label="'+k+' '+v+'">'+k+'<small>'+v+'</small></button>').join("");
 $("keyboard").addEventListener("click",e=>{let b=e.target.closest("[data-key]");if(b)append(b.dataset.key)});
 $("backspace").onclick=erase;$("check").onclick=check;$("next").onclick=next;$("shuffleQuestion").onclick=shuffleQuestion;
-$("hint").onclick=()=>{let q=current();if(!q)return;helped=true;$("hintBox").textContent=q.code.length===1?"ヒント：この漢字そのものが基本字根です。":"先頭の字根： "+q.code[0]+"（"+ROOTS[q.code[0]]+"）。末尾はどれ？";$("hintBox").classList.remove("hidden")};
+$("hint").onclick=()=>{let q=current();if(!q||done)return;helped=true;const i=Math.min(typed.length,q.code.length-1),label=q.code.length===1?"基本字根":i===0?"字首":"字末";$("hintBox").textContent="ヒント："+label+"は "+ROOTS[q.code[i]]+" "+q.code[i];$("hintBox").classList.remove("hidden")};
 $("course").onchange=()=>{course=$("course").value;$("scenePicker").classList.toggle("hidden",!["scene200","all"].includes(course));scene="all";$("scene").value="all";savePrefs();build()};
 $("scene").onchange=()=>{scene=$("scene").value;savePrefs();build()};
 $("modeAll").onclick=()=>{review=false;savePrefs();build()};$("modeReview").onclick=()=>{review=true;savePrefs();build()};

@@ -419,6 +419,16 @@
       "note": "可以（できる・許可される）を肯定・否定の疑問形にした表現。後ろに動詞を置いて許可や依頼を表す。例：可唔可以再講一次呀？（もう一回言ってくれる？）",
       "addedAt": "2026-12-02T02:29:25+09:00",
       "updatedAt": "2026-12-02T02:29:25+09:00"
+    },
+    {
+      "id": "my-000038",
+      "text": "對唔住",
+      "jyutping": "deoi3 m4 zyu6",
+      "meaning": "ごめんなさい／申し訳ない",
+      "category": "謝罪",
+      "note": "自分のミスや相手に迷惑をかけたことを謝る表現。軽い声かけや小さな迷惑には唔該も使う。",
+      "addedAt": "2026-12-02T07:27:00+09:00",
+      "updatedAt": "2026-12-02T07:27:00+09:00"
     }
   ],
   "supplement": {
@@ -525,6 +535,14 @@
     "齊": {
       "cangjie": "YX",
       "source": "https://www.hkcards.com/cj/cj-char-%E6%9C%89%E9%BD%8A.html"
+    },
+    "緊": {
+      "cangjie": "SEVIF",
+      "source": "https://ziku.18dao.net/zifu/%E7%B7%8A"
+    },
+    "急": {
+      "cangjie": "NSP",
+      "source": "https://gist.github.com/lotem/2335341"
     }
   }
 }

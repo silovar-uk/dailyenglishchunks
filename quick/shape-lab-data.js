@@ -1,0 +1,4661 @@
+// Shape Lab curriculum v2. Basic letters, auxiliary families and example associations are separate metadata. See LEARNING.md.
+window.QUICK_SHAPE_DATA=[
+  {
+    "id": "v-tail",
+    "key": "V",
+    "label": "辰・艮などに現れる末尾形",
+    "glyph": null,
+    "note": "辰・艮などの末尾で女に分類される形。表示は模式図であり厳密な筆画境界ではない。",
+    "examples": [
+      {
+        "han": "晨",
+        "side": "last",
+        "code": "AMMV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%99%A8.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "振",
+        "side": "last",
+        "code": "QMMV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%8C%AF.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "表",
+        "side": "last",
+        "code": "QMV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%A1%A8.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "食",
+        "side": "last",
+        "code": "OIAV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%A3%9F.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "跟",
+        "side": "last",
+        "code": "RMAV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%B7%9F.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "K",
+      "O",
+      "U"
+    ],
+    "source": "https://www.xn--0vqu8au0tro7d.com/keyboard/%E5%A5%B3",
+    "kind": "auxiliary",
+    "reviewStatus": "schematic"
+  },
+  {
+    "id": "v-fold",
+    "key": "V",
+    "label": "糸偏の先頭の撇折",
+    "glyph": "𠃋",
+    "note": "糸偏の最初の折れ形。糸偏全体ではない。",
+    "examples": [
+      {
+        "han": "給",
+        "side": "first",
+        "code": "VFOMR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%B5%A6.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "結",
+        "side": "first",
+        "code": "VFGR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%B5%90.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "練",
+        "side": "first",
+        "code": "VFDWF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%B7%B4.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "約",
+        "side": "first",
+        "code": "VFPI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%B4%84.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "經",
+        "side": "first",
+        "code": "VFMVM",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%B6%93.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "U",
+      "L",
+      "I"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/v",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "e-water",
+    "key": "E",
+    "label": "さんずい",
+    "glyph": "氵",
+    "note": "水を左の偏にした形。",
+    "examples": [
+      {
+        "han": "海",
+        "side": "first",
+        "code": "EOWY",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B5%B7.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "河",
+        "side": "first",
+        "code": "EMNR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B2%B3.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "港",
+        "side": "first",
+        "code": "ETCU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B8%AF.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "沒",
+        "side": "first",
+        "code": "ENE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B2%92.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "酒",
+        "side": "first",
+        "code": "EMCW",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%85%92.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "清",
+        "side": "first",
+        "code": "EQMB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B8%85.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "湯",
+        "side": "first",
+        "code": "EAMH",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B9%AF.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "泡",
+        "side": "first",
+        "code": "EPRU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B3%A1.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "湘",
+        "side": "first",
+        "code": "EDBU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B9%98.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "潤",
+        "side": "first",
+        "code": "EANG",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%BD%A4.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "汁",
+        "side": "first",
+        "code": "EJ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B1%81.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "活",
+        "side": "first",
+        "code": "EHJR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B4%BB.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "I",
+      "Y",
+      "F"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/e",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "e-again",
+    "key": "E",
+    "label": "又",
+    "glyph": "又",
+    "note": "又を部品として取ると水。又の単独入力はNK。",
+    "examples": [
+      {
+        "han": "友",
+        "side": "last",
+        "code": "KE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8F%8B.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "飯",
+        "side": "last",
+        "code": "OIHE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%A3%AF.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "沒",
+        "side": "last",
+        "code": "ENE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B2%92.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "受",
+        "side": "last",
+        "code": "BBE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8F%97.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "報",
+        "side": "last",
+        "code": "GJSLE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%A0%B1.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "服",
+        "side": "last",
+        "code": "BSLE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%9C%8D.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "K",
+      "N",
+      "H"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/e",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "f-dots",
+    "key": "F",
+    "label": "四点",
+    "glyph": "灬",
+    "note": "火の下部形。",
+    "examples": [
+      {
+        "han": "熱",
+        "side": "last",
+        "code": "GIF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%86%B1.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "魚",
+        "side": "last",
+        "code": "NWF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%AD%9A.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "馬",
+        "side": "last",
+        "code": "SQSF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%A6%AC.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "嗎",
+        "side": "last",
+        "code": "RSQF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%97%8E.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "寫",
+        "side": "last",
+        "code": "JHXF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%AF%AB.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "然",
+        "side": "last",
+        "code": "BKF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%84%B6.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "E",
+      "C",
+      "P"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/f",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "b-frame",
+    "key": "B",
+    "label": "外枠",
+    "glyph": "冂",
+    "note": "月の外枠に対応する形。",
+    "examples": [
+      {
+        "han": "同",
+        "side": "first",
+        "code": "BMR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%90%8C.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "再",
+        "side": "last",
+        "code": "MGB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%86%8D.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "市",
+        "side": "last",
+        "code": "YLB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%B8%82.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "W",
+      "R",
+      "J"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/b",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "b-cover",
+    "key": "B",
+    "label": "わかんむり",
+    "glyph": "冖",
+    "note": "上に点のない覆い形。宀とは別。",
+    "examples": [
+      {
+        "han": "軍",
+        "side": "first",
+        "code": "BJWJ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%BB%8D.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "冠",
+        "side": "first",
+        "code": "BMUI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%86%A0.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "J",
+      "N",
+      "I"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/b",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "g-earth",
+    "key": "G",
+    "label": "士",
+    "glyph": "士",
+    "note": "部品の士は土系。単独の士はJM。",
+    "examples": [
+      {
+        "han": "志",
+        "side": "first",
+        "code": "GP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BF%97.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "吉",
+        "side": "first",
+        "code": "GR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%90%89.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "仕",
+        "side": "last",
+        "code": "OG",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BB%95.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "J",
+      "M",
+      "Q"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/g",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "h-bamboo",
+    "key": "H",
+    "label": "竹かんむり",
+    "glyph": "⺮",
+    "note": "竹の偏旁形。",
+    "examples": [
+      {
+        "han": "筷",
+        "side": "first",
+        "code": "HPDK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%AD%B7.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "答",
+        "side": "first",
+        "code": "HOMR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%AD%94.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "管",
+        "side": "first",
+        "code": "HJRR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%AE%A1.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "策",
+        "side": "first",
+        "code": "HDB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%AD%96.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "等",
+        "side": "first",
+        "code": "HGDI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%AD%89.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "算",
+        "side": "first",
+        "code": "HBUT",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%AE%97.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "箱",
+        "side": "first",
+        "code": "HDBU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%AE%B1.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "T",
+      "O",
+      "Q"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/h",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "h-slash",
+    "key": "H",
+    "label": "左払い",
+    "glyph": "丿",
+    "note": "独立した左払いは竹。",
+    "examples": [
+      {
+        "han": "香",
+        "side": "first",
+        "code": "HDA",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%A6%99.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "得",
+        "side": "first",
+        "code": "HOAMI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BE%97.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "白",
+        "side": "first",
+        "code": "HA",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%99%BD.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "看",
+        "side": "first",
+        "code": "HQBU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%9C%8B.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "戶",
+        "side": "first",
+        "code": "HS",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%88%B6.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "L",
+      "I",
+      "M"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/h",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "i-dot",
+    "key": "I",
+    "label": "点",
+    "glyph": "丶",
+    "note": "独立した点は戈。複数の点や他の筆画と一体の形は別の字根になることがある。",
+    "examples": [
+      {
+        "han": "時",
+        "side": "last",
+        "code": "AGDI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%99%82.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "謝",
+        "side": "last",
+        "code": "YRHHI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%AC%9D.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "多",
+        "side": "last",
+        "code": "NINI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%A4%9A.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "冰",
+        "side": "first",
+        "code": "IME",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%86%B0.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "凍",
+        "side": "first",
+        "code": "IMDW",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%87%8D.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "啲",
+        "side": "last",
+        "code": "RHAI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%95%B2.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "太",
+        "side": "last",
+        "code": "KI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%A4%AA.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "傳",
+        "side": "last",
+        "code": "OJII",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%82%B3.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "約",
+        "side": "last",
+        "code": "VFPI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%B4%84.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "Y",
+      "H",
+      "N"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/i",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "i-private",
+    "key": "I",
+    "label": "むの形",
+    "glyph": "厶",
+    "note": "去の下の折れと点は戈系。",
+    "examples": [
+      {
+        "han": "去",
+        "side": "last",
+        "code": "GI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8E%BB.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "能",
+        "side": "first",
+        "code": "IBPP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%83%BD.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "公",
+        "side": "last",
+        "code": "CI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%85%AC.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "V",
+      "E",
+      "P"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/i",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "i-roof",
+    "key": "I",
+    "label": "まだれ",
+    "glyph": "广",
+    "note": "上に点がある屋根形。厂と区別する。",
+    "examples": [
+      {
+        "han": "度",
+        "side": "first",
+        "code": "ITE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BA%A6.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "麼",
+        "side": "first",
+        "code": "ICVI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%BA%BC.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "店",
+        "side": "first",
+        "code": "IYR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BA%97.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "廳",
+        "side": "first",
+        "code": "ISGP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BB%B3.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "廣",
+        "side": "first",
+        "code": "ITLC",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BB%A3.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "廁",
+        "side": "first",
+        "code": "IBCN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BB%81.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "應",
+        "side": "first",
+        "code": "IOGP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%87%89.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "M",
+      "J",
+      "Y"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/i",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "j-roof",
+    "key": "J",
+    "label": "うかんむり",
+    "glyph": "宀",
+    "note": "上に点がある覆い形。冖とは別。",
+    "examples": [
+      {
+        "han": "家",
+        "side": "first",
+        "code": "JMSO",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%AE%B6.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "寫",
+        "side": "first",
+        "code": "JHXF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%AF%AB.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "客",
+        "side": "first",
+        "code": "JHER",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%AE%A2.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "定",
+        "side": "first",
+        "code": "JMYO",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%AE%9A.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "宣",
+        "side": "first",
+        "code": "JMAM",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%AE%A3.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "賽",
+        "side": "first",
+        "code": "JTCC",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%B3%BD.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "B",
+      "I",
+      "Y"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/j",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "k-cross",
+    "key": "K",
+    "label": "交差形",
+    "glyph": "乂",
+    "note": "大に属する交差形。",
+    "examples": [
+      {
+        "han": "校",
+        "side": "last",
+        "code": "DYCK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%A0%A1.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "做",
+        "side": "last",
+        "code": "OJRK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%81%9A.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "教",
+        "side": "last",
+        "code": "JDOK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%95%99.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "收",
+        "side": "last",
+        "code": "VLOK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%94%B6.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "效",
+        "side": "last",
+        "code": "YKOK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%95%88.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "數",
+        "side": "last",
+        "code": "LVOK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%95%B8.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "救",
+        "side": "last",
+        "code": "IEOK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%95%91.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "O",
+      "H",
+      "E"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/k",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "k-left",
+    "key": "K",
+    "label": "横線と左払い",
+    "glyph": "𠂇",
+    "note": "大の一部に対応する形。",
+    "examples": [
+      {
+        "han": "有",
+        "side": "first",
+        "code": "KB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%9C%89.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "左",
+        "side": "first",
+        "code": "KM",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%B7%A6.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "右",
+        "side": "first",
+        "code": "KR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8F%B3.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "友",
+        "side": "first",
+        "code": "KE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8F%8B.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "在",
+        "side": "first",
+        "code": "KLG",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%9C%A8.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "冇",
+        "side": "first",
+        "code": "KB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%86%87.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "M",
+      "H",
+      "J"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/k",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "l-vertical",
+    "key": "L",
+    "label": "縦画",
+    "glyph": "丨",
+    "note": "独立した縦画は中。",
+    "examples": [
+      {
+        "han": "叫",
+        "side": "last",
+        "code": "RVL",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8F%AB.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "都",
+        "side": "last",
+        "code": "JANL",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%83%BD.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "那",
+        "side": "last",
+        "code": "SQNL",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%82%A3.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "析",
+        "side": "last",
+        "code": "DHML",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%9E%90.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "即",
+        "side": "last",
+        "code": "AISL",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8D%B3.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "H",
+      "N",
+      "I"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/l",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "m-line",
+    "key": "M",
+    "label": "横画（基本字母 一）",
+    "glyph": "一",
+    "note": "横画を一として取る。",
+    "examples": [
+      {
+        "han": "天",
+        "side": "first",
+        "code": "MK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%A4%A9.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "本",
+        "side": "last",
+        "code": "DM",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%9C%AC.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "上",
+        "side": "last",
+        "code": "YM",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%B8%8A.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "不",
+        "side": "first",
+        "code": "MF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%B8%8D.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "百",
+        "side": "first",
+        "code": "MA",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%99%BE.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "但",
+        "side": "last",
+        "code": "OAM",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BD%86.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "J",
+      "H",
+      "Y"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/m",
+    "kind": "basic",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "n-hook",
+    "key": "N",
+    "label": "縦鉤",
+    "glyph": "亅",
+    "note": "鉤を含む筆画は弓系。",
+    "examples": [
+      {
+        "han": "打",
+        "side": "last",
+        "code": "QMN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%89%93.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "利",
+        "side": "last",
+        "code": "HDLN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%88%A9.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "到",
+        "side": "last",
+        "code": "MGLN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%88%B0.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "前",
+        "side": "last",
+        "code": "TBLN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%89%8D.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "事",
+        "side": "last",
+        "code": "JLLN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BA%8B.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "行",
+        "side": "last",
+        "code": "HOMMN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%A1%8C.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "劃",
+        "side": "last",
+        "code": "LMLN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8A%83.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "喇",
+        "side": "last",
+        "code": "RDLN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%96%87.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "檸",
+        "side": "last",
+        "code": "DJPN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%AA%B8.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "舒",
+        "side": "last",
+        "code": "ORNIN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%88%92.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "L",
+      "U",
+      "V"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/n",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "o-person",
+    "key": "O",
+    "label": "にんべん",
+    "glyph": "亻",
+    "note": "人の左偏形。",
+    "examples": [
+      {
+        "han": "你",
+        "side": "first",
+        "code": "ONF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BD%A0.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "他",
+        "side": "first",
+        "code": "OPD",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BB%96.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "佢",
+        "side": "first",
+        "code": "OSS",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BD%A2.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "什",
+        "side": "first",
+        "code": "OJ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BB%80.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "個",
+        "side": "first",
+        "code": "OWJR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%80%8B.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "住",
+        "side": "first",
+        "code": "OYG",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BD%8F.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "H",
+      "K",
+      "L"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/o",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "p-heart",
+    "key": "P",
+    "label": "りっしんべん",
+    "glyph": "忄",
+    "note": "心の左偏形。",
+    "examples": [
+      {
+        "han": "情",
+        "side": "first",
+        "code": "PQMB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%83%85.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "快",
+        "side": "first",
+        "code": "PDK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BF%AB.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "慢",
+        "side": "first",
+        "code": "PAWE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%85%A2.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "悔",
+        "side": "first",
+        "code": "POWY",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%82%94.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "I",
+      "F",
+      "E"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/p",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "p-spoon",
+    "key": "P",
+    "label": "匕",
+    "glyph": "匕",
+    "note": "部品としての匕系の形は心。単独の匕はUH。",
+    "examples": [
+      {
+        "han": "呢",
+        "side": "last",
+        "code": "RSP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%91%A2.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "比",
+        "side": "last",
+        "code": "PP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%AF%94.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "U",
+      "V",
+      "H"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/p",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "q-hand",
+    "key": "Q",
+    "label": "てへん",
+    "glyph": "扌",
+    "note": "手の左偏形。",
+    "examples": [
+      {
+        "han": "打",
+        "side": "first",
+        "code": "QMN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%89%93.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "抱",
+        "side": "first",
+        "code": "QPRU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%8A%B1.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "拍",
+        "side": "first",
+        "code": "QHA",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%8B%8D.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "搭",
+        "side": "first",
+        "code": "QTOR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%90%AD.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "排",
+        "side": "first",
+        "code": "QLMY",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%8E%92.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "推",
+        "side": "first",
+        "code": "QOG",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%8E%A8.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "據",
+        "side": "first",
+        "code": "QYPO",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%93%9A.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "J",
+      "H",
+      "K"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/q",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "t-grass",
+    "key": "T",
+    "label": "草かんむり",
+    "glyph": "艹",
+    "note": "草冠に対応する廿系の形。",
+    "examples": [
+      {
+        "han": "茶",
+        "side": "first",
+        "code": "TOD",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%8C%B6.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "菜",
+        "side": "first",
+        "code": "TBD",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%8F%9C.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "落",
+        "side": "first",
+        "code": "TEHR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%90%BD.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "苦",
+        "side": "first",
+        "code": "TJR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%8B%A6.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "蘋",
+        "side": "first",
+        "code": "TYHC",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%98%8B.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "蕉",
+        "side": "first",
+        "code": "TOGF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%95%89.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "H",
+      "J",
+      "Q"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/t",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "w-box",
+    "key": "W",
+    "label": "囲み",
+    "glyph": "囗",
+    "note": "内部に別の筆画を含む囲み。空の口とは区別。",
+    "examples": [
+      {
+        "han": "因",
+        "side": "first",
+        "code": "WK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%9B%A0.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "國",
+        "side": "first",
+        "code": "WIRM",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%9C%8B.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "困",
+        "side": "first",
+        "code": "WD",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%9B%B0.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "回",
+        "side": "first",
+        "code": "WR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%9B%9E.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "R",
+      "B",
+      "A"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/w",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "y-top",
+    "key": "Y",
+    "label": "点と横線",
+    "glyph": "亠",
+    "note": "言などの上に現れる点・横の形。",
+    "examples": [
+      {
+        "han": "話",
+        "side": "first",
+        "code": "YRHJR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%A9%B1.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "請",
+        "side": "first",
+        "code": "YRQMB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%AB%8B.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "讀",
+        "side": "first",
+        "code": "YRGWC",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%AE%80.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "謝",
+        "side": "first",
+        "code": "YRHHI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%AC%9D.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "市",
+        "side": "first",
+        "code": "YLB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%B8%82.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "站",
+        "side": "first",
+        "code": "YTYR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%AB%99.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "商",
+        "side": "first",
+        "code": "YCBR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%95%86.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "講",
+        "side": "first",
+        "code": "YRTTB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%AC%9B.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "議",
+        "side": "first",
+        "code": "YRTGI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%AD%B0.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "識",
+        "side": "first",
+        "code": "YRYIA",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%AD%98.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "該",
+        "side": "first",
+        "code": "YRYVO",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%A9%B2.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "I",
+      "M",
+      "J"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/y",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "y-road",
+    "key": "Y",
+    "label": "しんにょう",
+    "glyph": "辶",
+    "note": "外側を先に処理する形。",
+    "examples": [
+      {
+        "han": "這",
+        "side": "first",
+        "code": "YYMR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%80%99.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "過",
+        "side": "first",
+        "code": "YBBR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%81%8E.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "道",
+        "side": "first",
+        "code": "YTHU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%81%93.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "返",
+        "side": "first",
+        "code": "YHE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%BF%94.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "運",
+        "side": "first",
+        "code": "YBJJ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%81%8B.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "邊",
+        "side": "first",
+        "code": "YHUS",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%82%8A.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "遲",
+        "side": "first",
+        "code": "YSEQ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%81%B2.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "E",
+      "N",
+      "H"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/y",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "c-eight",
+    "key": "C",
+    "label": "八",
+    "glyph": "八",
+    "note": "八状の部品を金として取る。",
+    "examples": [
+      {
+        "han": "公",
+        "side": "first",
+        "code": "CI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%85%AC.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "買",
+        "side": "last",
+        "code": "WLBUC",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%B2%B7.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "賣",
+        "side": "last",
+        "code": "GWLC",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%B3%A3.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "員",
+        "side": "last",
+        "code": "RBUC",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%93%A1.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "資",
+        "side": "last",
+        "code": "IOBUC",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%B3%87.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "貨",
+        "side": "last",
+        "code": "OPBUC",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%B2%A8.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "質",
+        "side": "last",
+        "code": "HLBUC",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%B3%AA.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "貴",
+        "side": "last",
+        "code": "LMBUC",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%B2%B4.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "賽",
+        "side": "last",
+        "code": "JTCC",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%B3%BD.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "O",
+      "F",
+      "H"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/c",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "a-say",
+    "key": "A",
+    "label": "曰",
+    "glyph": "曰",
+    "note": "日と同系統の囲み形。",
+    "examples": [
+      {
+        "han": "會",
+        "side": "last",
+        "code": "OMWA",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%9C%83.html",
+        "verification": {
+          "code": "existing",
+          "shape": "legacy-association",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "W",
+      "B",
+      "R"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/a",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated"
+  },
+  {
+    "id": "basic-a",
+    "key": "A",
+    "label": "基本字母：日",
+    "glyph": "日",
+    "note": "字根を代表する基本の形。単独字母としても A キー。",
+    "kind": "basic",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "早",
+        "side": "first",
+        "code": "AJ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%97%A9.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "明",
+        "side": "first",
+        "code": "AB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%98%8E.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "晴",
+        "side": "first",
+        "code": "AQMB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%99%B4.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "晚",
+        "side": "first",
+        "code": "ANAU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%99%9A.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "時",
+        "side": "first",
+        "code": "AGDI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%99%82.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "晒",
+        "side": "first",
+        "code": "AMCW",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%99%92.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "間",
+        "side": "first",
+        "code": "ANA",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%96%93.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "晨",
+        "side": "first",
+        "code": "AMMV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%99%A8.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "白",
+        "side": "last",
+        "code": "HA",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%99%BD.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "百",
+        "side": "last",
+        "code": "MA",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%99%BE.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "香",
+        "side": "last",
+        "code": "HDA",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%A6%99.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "書",
+        "side": "last",
+        "code": "LGA",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%9B%B8.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "者",
+        "side": "last",
+        "code": "JKA",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%80%85.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "B",
+      "C",
+      "D"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/a"
+  },
+  {
+    "id": "basic-b",
+    "key": "B",
+    "label": "基本字母：月",
+    "glyph": "月",
+    "note": "字根を代表する基本の形。単独字母としても B キー。",
+    "kind": "basic",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "朋",
+        "side": "first",
+        "code": "BB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%9C%8B.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "眼",
+        "side": "first",
+        "code": "BUAV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%9C%BC.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "明",
+        "side": "last",
+        "code": "AB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%98%8E.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "朋",
+        "side": "last",
+        "code": "BB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%9C%8B.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "有",
+        "side": "last",
+        "code": "KB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%9C%89.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "閒",
+        "side": "last",
+        "code": "ANB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%96%92.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "請",
+        "side": "last",
+        "code": "YRQMB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%AB%8B.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "清",
+        "side": "last",
+        "code": "EQMB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B8%85.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "晴",
+        "side": "last",
+        "code": "AQMB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%99%B4.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "睛",
+        "side": "last",
+        "code": "BUQMB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%9D%9B.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "青",
+        "side": "last",
+        "code": "QMB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%9D%92.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "精",
+        "side": "last",
+        "code": "FDQMB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%B2%BE.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "A",
+      "C",
+      "D"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/b"
+  },
+  {
+    "id": "basic-c",
+    "key": "C",
+    "label": "基本字母：金",
+    "glyph": "金",
+    "note": "字根を代表する基本の形。単独字母としても C キー。",
+    "kind": "basic",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "錢",
+        "side": "first",
+        "code": "CII",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%8C%A2.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "鐵",
+        "side": "first",
+        "code": "CJIG",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%90%B5.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "A",
+      "B",
+      "D"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/c"
+  },
+  {
+    "id": "basic-d",
+    "key": "D",
+    "label": "基本字母：木",
+    "glyph": "木",
+    "note": "字根を代表する基本の形。単独字母としても D キー。",
+    "kind": "basic",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "相",
+        "side": "first",
+        "code": "DBU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%9B%B8.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "校",
+        "side": "first",
+        "code": "DYCK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%A0%A1.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "樣",
+        "side": "first",
+        "code": "DTGE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%A8%A3.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "梅",
+        "side": "first",
+        "code": "DOWY",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%A2%85.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "杯",
+        "side": "first",
+        "code": "DMF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%9D%AF.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "標",
+        "side": "first",
+        "code": "DMWF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%A8%99.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "棟",
+        "side": "first",
+        "code": "DDW",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%A3%9F.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "想",
+        "side": "first",
+        "code": "DUP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%83%B3.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "橙",
+        "side": "first",
+        "code": "DNOT",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%A9%99.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "檸",
+        "side": "first",
+        "code": "DJPN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%AA%B8.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "梗",
+        "side": "first",
+        "code": "DMLK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%A2%97.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "A",
+      "B",
+      "C"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/d"
+  },
+  {
+    "id": "basic-e",
+    "key": "E",
+    "label": "基本字母：水",
+    "glyph": "水",
+    "note": "字根を代表する基本の形。単独字母としても E キー。",
+    "kind": "basic",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "冰",
+        "side": "last",
+        "code": "IME",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%86%B0.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "A",
+      "B",
+      "C"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/e"
+  },
+  {
+    "id": "basic-f",
+    "key": "F",
+    "label": "基本字母：火",
+    "glyph": "火",
+    "note": "字根を代表する基本の形。単独字母としても F キー。",
+    "kind": "basic",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "炮",
+        "side": "first",
+        "code": "FPRU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%82%AE.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "A",
+      "B",
+      "C"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/f"
+  },
+  {
+    "id": "basic-g",
+    "key": "G",
+    "label": "基本字母：土",
+    "glyph": "土",
+    "note": "字根を代表する基本の形。単独字母としても G キー。",
+    "kind": "basic",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "去",
+        "side": "first",
+        "code": "GI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8E%BB.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "地",
+        "side": "first",
+        "code": "GPD",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%9C%B0.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "埋",
+        "side": "first",
+        "code": "GWG",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%9F%8B.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "場",
+        "side": "first",
+        "code": "GAMH",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%A0%B4.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "塊",
+        "side": "first",
+        "code": "GHUI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%A1%8A.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "坐",
+        "side": "last",
+        "code": "OOG",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%9D%90.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "在",
+        "side": "last",
+        "code": "KLG",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%9C%A8.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "A",
+      "B",
+      "C"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/g"
+  },
+  {
+    "id": "basic-h",
+    "key": "H",
+    "label": "基本字母：竹",
+    "glyph": "竹",
+    "note": "字根を代表する基本の形。単独字母としても H キー。",
+    "kind": "basic",
+    "reviewStatus": "reference-associated",
+    "examples": [],
+    "confusable": [
+      "A",
+      "B",
+      "C"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/h"
+  },
+  {
+    "id": "basic-i",
+    "key": "I",
+    "label": "基本字母：戈",
+    "glyph": "戈",
+    "note": "字根を代表する基本の形。単独字母としても I キー。",
+    "kind": "basic",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "錢",
+        "side": "last",
+        "code": "CII",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%8C%A2.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "A",
+      "B",
+      "C"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/i"
+  },
+  {
+    "id": "basic-j",
+    "key": "J",
+    "label": "基本字母：十",
+    "glyph": "十",
+    "note": "字根を代表する基本の形。単独字母としても J キー。",
+    "kind": "basic",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "真",
+        "side": "first",
+        "code": "JBMC",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%9C%9F.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "早",
+        "side": "last",
+        "code": "AJ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%97%A9.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "什",
+        "side": "last",
+        "code": "OJ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BB%80.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "計",
+        "side": "last",
+        "code": "YRJ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%A8%88.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "汁",
+        "side": "last",
+        "code": "EJ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B1%81.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "A",
+      "B",
+      "C"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/j"
+  },
+  {
+    "id": "basic-k",
+    "key": "K",
+    "label": "基本字母：大",
+    "glyph": "大",
+    "note": "字根を代表する基本の形。単独字母としても K キー。",
+    "kind": "basic",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "太",
+        "side": "first",
+        "code": "KI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%A4%AA.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "天",
+        "side": "last",
+        "code": "MK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%A4%A9.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "因",
+        "side": "last",
+        "code": "WK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%9B%A0.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "A",
+      "B",
+      "C"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/k"
+  },
+  {
+    "id": "basic-l",
+    "key": "L",
+    "label": "基本字母：中",
+    "glyph": "中",
+    "note": "字根を代表する基本の形。単独字母としても L キー。",
+    "kind": "basic",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "仲",
+        "side": "last",
+        "code": "OL",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BB%B2.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "A",
+      "B",
+      "C"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/l"
+  },
+  {
+    "id": "basic-n",
+    "key": "N",
+    "label": "基本字母：弓",
+    "glyph": "弓",
+    "note": "字根を代表する基本の形。単独字母としても N キー。",
+    "kind": "basic",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "粥",
+        "side": "first",
+        "code": "NFDN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%B2%A5.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "粥",
+        "side": "last",
+        "code": "NFDN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%B2%A5.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "A",
+      "B",
+      "C"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/n"
+  },
+  {
+    "id": "basic-o",
+    "key": "O",
+    "label": "基本字母：人",
+    "glyph": "人",
+    "note": "字根を代表する基本の形。単独字母としても O キー。",
+    "kind": "basic",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "坐",
+        "side": "first",
+        "code": "OOG",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%9D%90.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "會",
+        "side": "first",
+        "code": "OMWA",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%9C%83.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "今",
+        "side": "first",
+        "code": "OIN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BB%8A.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "飲",
+        "side": "last",
+        "code": "OINO",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%A3%B2.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "以",
+        "side": "last",
+        "code": "VIO",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BB%A5.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "來",
+        "side": "last",
+        "code": "DOO",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BE%86.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "A",
+      "B",
+      "C"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/o"
+  },
+  {
+    "id": "basic-p",
+    "key": "P",
+    "label": "基本字母：心",
+    "glyph": "心",
+    "note": "字根を代表する基本の形。単独字母としても P キー。",
+    "kind": "basic",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "想",
+        "side": "last",
+        "code": "DUP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%83%B3.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "意",
+        "side": "last",
+        "code": "YTAP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%84%8F.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "思",
+        "side": "last",
+        "code": "WP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%80%9D.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "聽",
+        "side": "last",
+        "code": "SGJWP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%81%BD.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "應",
+        "side": "last",
+        "code": "IOGP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%87%89.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "諗",
+        "side": "last",
+        "code": "YROIP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%AB%97.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "志",
+        "side": "last",
+        "code": "GP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BF%97.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "A",
+      "B",
+      "C"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/p"
+  },
+  {
+    "id": "basic-q",
+    "key": "Q",
+    "label": "基本字母：手",
+    "glyph": "手",
+    "note": "字根を代表する基本の形。単独字母としても Q キー。",
+    "kind": "basic",
+    "reviewStatus": "reference-associated",
+    "examples": [],
+    "confusable": [
+      "A",
+      "B",
+      "C"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/q"
+  },
+  {
+    "id": "basic-r",
+    "key": "R",
+    "label": "基本字母：口",
+    "glyph": "口",
+    "note": "字根を代表する基本の形。単独字母としても R キー。",
+    "kind": "basic",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "唔",
+        "side": "first",
+        "code": "RMMR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%94%94.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "叫",
+        "side": "first",
+        "code": "RVL",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8F%AB.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "嗎",
+        "side": "first",
+        "code": "RSQF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%97%8E.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "呢",
+        "side": "first",
+        "code": "RSP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%91%A2.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "咩",
+        "side": "first",
+        "code": "RTQ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%92%A9.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "咖",
+        "side": "first",
+        "code": "RKSR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%92%96.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "啡",
+        "side": "first",
+        "code": "RLMY",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%95%A1.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "哋",
+        "side": "first",
+        "code": "RGPD",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%93%8B.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "嘢",
+        "side": "first",
+        "code": "RWGN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%98%A2.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "啲",
+        "side": "first",
+        "code": "RHAI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%95%B2.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "咗",
+        "side": "first",
+        "code": "RKM",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%92%97.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "啦",
+        "side": "first",
+        "code": "RQYT",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%95%A6.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "啊",
+        "side": "first",
+        "code": "RNLR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%95%8A.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "喇",
+        "side": "first",
+        "code": "RDLN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%96%87.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "喺",
+        "side": "first",
+        "code": "ROHF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%96%BA.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "嘅",
+        "side": "first",
+        "code": "RAIU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%98%85.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "喝",
+        "side": "first",
+        "code": "RAPV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%96%9D.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "嗰",
+        "side": "first",
+        "code": "ROWR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%97%B0.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "噉",
+        "side": "first",
+        "code": "RMJK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%99%89.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "嗯",
+        "side": "first",
+        "code": "RWKP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%97%AF.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "哦",
+        "side": "first",
+        "code": "RHQI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%93%A6.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "吖",
+        "side": "first",
+        "code": "RCL",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%90%96.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "味",
+        "side": "first",
+        "code": "RJD",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%91%B3.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "品",
+        "side": "first",
+        "code": "RRR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%93%81.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "員",
+        "side": "first",
+        "code": "RBUC",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%93%A1.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "唔",
+        "side": "last",
+        "code": "RMMR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%94%94.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "問",
+        "side": "last",
+        "code": "ANR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%95%8F.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "河",
+        "side": "last",
+        "code": "EMNR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B2%B3.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "右",
+        "side": "last",
+        "code": "KR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8F%B3.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "品",
+        "side": "last",
+        "code": "RRR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%93%81.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "司",
+        "side": "last",
+        "code": "SMR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8F%B8.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "何",
+        "side": "last",
+        "code": "OMNR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BD%95.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "知",
+        "side": "last",
+        "code": "OKR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%9F%A5.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "站",
+        "side": "last",
+        "code": "YTYR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%AB%99.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "告",
+        "side": "last",
+        "code": "HGR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%91%8A.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "客",
+        "side": "last",
+        "code": "JHER",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%AE%A2.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "落",
+        "side": "last",
+        "code": "TEHR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%90%BD.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "管",
+        "side": "last",
+        "code": "HJRR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%AE%A1.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "略",
+        "side": "last",
+        "code": "WHER",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%95%A5.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "店",
+        "side": "last",
+        "code": "IYR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BA%97.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "商",
+        "side": "last",
+        "code": "YCBR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%95%86.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "活",
+        "side": "last",
+        "code": "EHJR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B4%BB.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "嗰",
+        "side": "last",
+        "code": "ROWR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%97%B0.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "回",
+        "side": "last",
+        "code": "WR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%9B%9E.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "吉",
+        "side": "last",
+        "code": "GR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%90%89.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "A",
+      "B",
+      "C"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/r"
+  },
+  {
+    "id": "basic-s",
+    "key": "S",
+    "label": "基本字母：尸",
+    "glyph": "尸",
+    "note": "字根を代表する基本の形。単独字母としても S キー。",
+    "kind": "basic",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "屋",
+        "side": "first",
+        "code": "SMIG",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%B1%8B.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "A",
+      "B",
+      "C"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/s"
+  },
+  {
+    "id": "basic-t",
+    "key": "T",
+    "label": "基本字母：廿",
+    "glyph": "廿",
+    "note": "字根を代表する基本の形。単独字母としても T キー。",
+    "kind": "basic",
+    "reviewStatus": "reference-associated",
+    "examples": [],
+    "confusable": [
+      "A",
+      "B",
+      "C"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/t"
+  },
+  {
+    "id": "basic-u",
+    "key": "U",
+    "label": "基本字母：山",
+    "glyph": "山",
+    "note": "字根を代表する基本の形。単独字母としても U キー。",
+    "kind": "basic",
+    "reviewStatus": "reference-associated",
+    "examples": [],
+    "confusable": [
+      "A",
+      "B",
+      "C"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/u"
+  },
+  {
+    "id": "basic-v",
+    "key": "V",
+    "label": "基本字母：女",
+    "glyph": "女",
+    "note": "字根を代表する基本の形。単独字母としても V キー。",
+    "kind": "basic",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "好",
+        "side": "first",
+        "code": "VND",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%A5%BD.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "媽",
+        "side": "first",
+        "code": "VSQF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%AA%BD.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "姐",
+        "side": "first",
+        "code": "VBM",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%A7%90.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "妹",
+        "side": "first",
+        "code": "VJD",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%A6%B9.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "奶",
+        "side": "first",
+        "code": "VNHS",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%A5%B6.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "如",
+        "side": "first",
+        "code": "VR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%A6%82.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "要",
+        "side": "last",
+        "code": "MWV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%A6%81.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "A",
+      "B",
+      "C"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/v"
+  },
+  {
+    "id": "basic-w",
+    "key": "W",
+    "label": "基本字母：田",
+    "glyph": "田",
+    "note": "字根を代表する基本の形。単独字母としても W キー。",
+    "kind": "basic",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "思",
+        "side": "first",
+        "code": "WP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%80%9D.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "略",
+        "side": "first",
+        "code": "WHER",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%95%A5.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "畀",
+        "side": "first",
+        "code": "WML",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%95%80.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "A",
+      "B",
+      "C"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/w"
+  },
+  {
+    "id": "basic-y",
+    "key": "Y",
+    "label": "基本字母：卜",
+    "glyph": "卜",
+    "note": "字根を代表する基本の形。単独字母としても Y キー。",
+    "kind": "basic",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "外",
+        "side": "last",
+        "code": "NIY",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%A4%96.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "下",
+        "side": "last",
+        "code": "MY",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%B8%8B.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "A",
+      "B",
+      "C"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/y"
+  },
+  {
+    "id": "b-claw",
+    "key": "B",
+    "label": "爫（つめかんむり）",
+    "glyph": "爫",
+    "note": "爪の上部形。部品として月（B）。",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "愛",
+        "side": "first",
+        "code": "BBPE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%84%9B.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "受",
+        "side": "first",
+        "code": "BBE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8F%97.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "H",
+      "C",
+      "J"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/b"
+  },
+  {
+    "id": "f-small",
+    "key": "F",
+    "label": "小状の部品",
+    "glyph": "小",
+    "note": "部品としての小状の形は火。単独の小はNC。",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "少",
+        "side": "first",
+        "code": "FH",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%B0%91.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "係",
+        "side": "last",
+        "code": "OHVF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BF%82.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "不",
+        "side": "last",
+        "code": "MF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%B8%8D.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "杯",
+        "side": "last",
+        "code": "DMF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%9D%AF.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "C",
+      "N",
+      "E"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/f"
+  },
+  {
+    "id": "f-up",
+    "key": "F",
+    "label": "逆向きの小状形",
+    "glyph": "⺌",
+    "note": "中央と左右の点が上向きに並ぶ火系の形。",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated",
+    "examples": [],
+    "confusable": [
+      "C",
+      "Y",
+      "E"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/f"
+  },
+  {
+    "id": "m-cliff",
+    "key": "M",
+    "label": "がんだれ",
+    "glyph": "厂",
+    "note": "上に点がない厂の形は一。广は戈。",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "原",
+        "side": "first",
+        "code": "MHAF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8E%9F.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "I",
+      "H",
+      "J"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/m"
+  },
+  {
+    "id": "p-wrap",
+    "key": "P",
+    "label": "つつみがまえ",
+    "glyph": "勹",
+    "note": "内側に他の筆画を抱える勹は心系。",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "包",
+        "side": "first",
+        "code": "PRU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8C%85.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "N",
+      "S",
+      "B"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/p"
+  },
+  {
+    "id": "u-hook",
+    "key": "U",
+    "label": "右曲がりの鉤",
+    "glyph": "乚",
+    "note": "右に曲がって上向きの鉤がある山系の部品。",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "見",
+        "side": "last",
+        "code": "BUHU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%A6%8B.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "晚",
+        "side": "last",
+        "code": "ANAU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%99%9A.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "說",
+        "side": "last",
+        "code": "YRCRU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%AA%AA.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "港",
+        "side": "last",
+        "code": "ETCU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B8%AF.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "跑",
+        "side": "last",
+        "code": "RMPRU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%B7%91.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "抱",
+        "side": "last",
+        "code": "QPRU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%8A%B1.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "泡",
+        "side": "last",
+        "code": "EPRU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B3%A1.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "炮",
+        "side": "last",
+        "code": "FPRU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%82%AE.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "碗",
+        "side": "last",
+        "code": "MRJNU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%A2%97.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "V",
+      "N",
+      "L"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/u"
+  },
+  {
+    "id": "v-bend",
+    "key": "V",
+    "label": "右曲がり（鉤なし）",
+    "glyph": "𠃊",
+    "note": "縦から右に折れ、末端に上向きの鉤がない女系の形。",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "喝",
+        "side": "last",
+        "code": "RAPV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%96%9D.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "渴",
+        "side": "last",
+        "code": "EAPV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B8%B4.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "U",
+      "L",
+      "N"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/v"
+  },
+  {
+    "id": "n-horizontal",
+    "key": "N",
+    "label": "横鉤",
+    "glyph": "乛",
+    "note": "横画の端が鉤になる弓系の形。",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "今",
+        "side": "last",
+        "code": "OIN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BB%8A.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "M",
+      "S",
+      "V"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/n"
+  },
+  {
+    "id": "n-top",
+    "key": "N",
+    "label": "左払いと折れ",
+    "glyph": "𠂊",
+    "note": "你・夕などの上部に現れる弓系の形。",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "多",
+        "side": "first",
+        "code": "NINI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%A4%9A.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "外",
+        "side": "first",
+        "code": "NIY",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%A4%96.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "P",
+      "B",
+      "H"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/n"
+  },
+  {
+    "id": "s-box",
+    "key": "S",
+    "label": "横向きの囲み",
+    "glyph": "匚",
+    "note": "横向きに開いた囲みは尸系。単独ではMV。",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated",
+    "examples": [],
+    "confusable": [
+      "R",
+      "B",
+      "W"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/s"
+  },
+  {
+    "id": "t-bottom",
+    "key": "T",
+    "label": "丷と横画",
+    "glyph": "䒑",
+    "note": "豆の下部に現れる廿系の部品。",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "豆",
+        "side": "last",
+        "code": "MRT",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%B1%86.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "益",
+        "side": "last",
+        "code": "TCBT",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%9B%8A.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "C",
+      "F",
+      "Q"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/t"
+  },
+  {
+    "id": "y-dots",
+    "key": "Y",
+    "label": "二つの点",
+    "glyph": "⺀",
+    "note": "冬や於の末尾に現れる卜系の二点。",
+    "kind": "auxiliary",
+    "reviewStatus": "reference-associated",
+    "examples": [
+      {
+        "han": "於",
+        "side": "last",
+        "code": "YSOY",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%96%BC.html",
+        "verification": {
+          "code": "matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
+    "confusable": [
+      "I",
+      "C",
+      "F"
+    ],
+    "source": "https://www.cangjieworkbook.com/ja/reference/radical/y"
+  }
+];
+window.QUICK_SHAPE_ROOTS={"A":"日","B":"月","C":"金","D":"木","E":"水","F":"火","G":"土","H":"竹","I":"戈","J":"十","K":"大","L":"中","M":"一","N":"弓","O":"人","P":"心","Q":"手","R":"口","S":"尸","T":"廿","U":"山","V":"女","W":"田","Y":"卜"};

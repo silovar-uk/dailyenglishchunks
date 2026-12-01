@@ -1638,6 +1638,17 @@ window.QUICK_SHAPE_DATA=[
           "shape": "legacy-association",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "仙",
+        "side": "first",
+        "code": "OU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BB%99.html",
+        "verification": {
+          "code": "dictionary-matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
       }
     ],
     "confusable": [
@@ -2352,6 +2363,17 @@ window.QUICK_SHAPE_DATA=[
           "shape": "legacy-association",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "書",
+        "side": "last",
+        "code": "LGA",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%9B%B8.html",
+        "verification": {
+          "code": "dictionary-matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
       }
     ],
     "confusable": [
@@ -2439,17 +2461,6 @@ window.QUICK_SHAPE_DATA=[
         }
       },
       {
-        "han": "間",
-        "side": "first",
-        "code": "ANA",
-        "source": "https://www.hkcards.com/cj/cj-char-%E9%96%93.html",
-        "verification": {
-          "code": "matched",
-          "shape": "reference-associated",
-          "stroke": "not-checked"
-        }
-      },
-      {
         "han": "晨",
         "side": "first",
         "code": "AMMV",
@@ -2494,17 +2505,6 @@ window.QUICK_SHAPE_DATA=[
         }
       },
       {
-        "han": "書",
-        "side": "last",
-        "code": "LGA",
-        "source": "https://www.hkcards.com/cj/cj-char-%E6%9B%B8.html",
-        "verification": {
-          "code": "matched",
-          "shape": "reference-associated",
-          "stroke": "not-checked"
-        }
-      },
-      {
         "han": "者",
         "side": "last",
         "code": "JKA",
@@ -2528,7 +2528,7 @@ window.QUICK_SHAPE_DATA=[
     "key": "B",
     "label": "基本字母：月",
     "glyph": "月",
-    "note": "字根を代表する基本の形。単独字母としても B キー。",
+    "note": "字根を代表する月の形。青の下に現れる月状の形なども含む。単独字母としてBキー。",
     "kind": "basic",
     "reviewStatus": "reference-associated",
     "examples": [
@@ -2537,17 +2537,6 @@ window.QUICK_SHAPE_DATA=[
         "side": "first",
         "code": "BB",
         "source": "https://www.hkcards.com/cj/cj-char-%E6%9C%8B.html",
-        "verification": {
-          "code": "matched",
-          "shape": "reference-associated",
-          "stroke": "not-checked"
-        }
-      },
-      {
-        "han": "眼",
-        "side": "first",
-        "code": "BUAV",
-        "source": "https://www.hkcards.com/cj/cj-char-%E7%9C%BC.html",
         "verification": {
           "code": "matched",
           "shape": "reference-associated",
@@ -3004,7 +2993,7 @@ window.QUICK_SHAPE_DATA=[
     "key": "H",
     "label": "基本字母：竹",
     "glyph": "竹",
-    "note": "字根を代表する基本の形。単独字母としても H キー。",
+    "note": "字根を代表する竹の形。単独字母としてHキー。竹冠の応用例は別の字形カードで扱う。",
     "kind": "basic",
     "reviewStatus": "reference-associated",
     "examples": [],
@@ -3417,7 +3406,30 @@ window.QUICK_SHAPE_DATA=[
     "note": "字根を代表する基本の形。単独字母としても Q キー。",
     "kind": "basic",
     "reviewStatus": "reference-associated",
-    "examples": [],
+    "examples": [
+      {
+        "han": "拿",
+        "side": "last",
+        "code": "ORQ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%8B%BF.html",
+        "verification": {
+          "code": "dictionary-matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "拳",
+        "side": "last",
+        "code": "FQQ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%8B%B3.html",
+        "verification": {
+          "code": "dictionary-matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
     "confusable": [
       "A",
       "B",
@@ -3831,28 +3843,6 @@ window.QUICK_SHAPE_DATA=[
         }
       },
       {
-        "han": "落",
-        "side": "last",
-        "code": "TEHR",
-        "source": "https://www.hkcards.com/cj/cj-char-%E8%90%BD.html",
-        "verification": {
-          "code": "matched",
-          "shape": "reference-associated",
-          "stroke": "not-checked"
-        }
-      },
-      {
-        "han": "管",
-        "side": "last",
-        "code": "HJRR",
-        "source": "https://www.hkcards.com/cj/cj-char-%E7%AE%A1.html",
-        "verification": {
-          "code": "matched",
-          "shape": "reference-associated",
-          "stroke": "not-checked"
-        }
-      },
-      {
         "han": "略",
         "side": "last",
         "code": "WHER",
@@ -3890,17 +3880,6 @@ window.QUICK_SHAPE_DATA=[
         "side": "last",
         "code": "EHJR",
         "source": "https://www.hkcards.com/cj/cj-char-%E6%B4%BB.html",
-        "verification": {
-          "code": "matched",
-          "shape": "reference-associated",
-          "stroke": "not-checked"
-        }
-      },
-      {
-        "han": "嗰",
-        "side": "last",
-        "code": "ROWR",
-        "source": "https://www.hkcards.com/cj/cj-char-%E5%97%B0.html",
         "verification": {
           "code": "matched",
           "shape": "reference-associated",
@@ -3973,7 +3952,19 @@ window.QUICK_SHAPE_DATA=[
     "note": "字根を代表する基本の形。単独字母としても T キー。",
     "kind": "basic",
     "reviewStatus": "reference-associated",
-    "examples": [],
+    "examples": [
+      {
+        "han": "甘",
+        "side": "first",
+        "code": "TM",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%94%98.html",
+        "verification": {
+          "code": "dictionary-matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
     "confusable": [
       "A",
       "B",
@@ -3989,7 +3980,19 @@ window.QUICK_SHAPE_DATA=[
     "note": "字根を代表する基本の形。単独字母としても U キー。",
     "kind": "basic",
     "reviewStatus": "reference-associated",
-    "examples": [],
+    "examples": [
+      {
+        "han": "仙",
+        "side": "last",
+        "code": "OU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BB%99.html",
+        "verification": {
+          "code": "dictionary-matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
     "confusable": [
       "A",
       "B",
@@ -4224,9 +4227,9 @@ window.QUICK_SHAPE_DATA=[
     "key": "F",
     "label": "小状の部品",
     "glyph": "小",
-    "note": "部品としての小状の形は火。単独の小はNC。",
+    "note": "係・少のように、部品として火に分類される小状の形。単独の小はNC。表示は近似形。",
     "kind": "auxiliary",
-    "reviewStatus": "reference-associated",
+    "reviewStatus": "schematic",
     "examples": [
       {
         "han": "少",
@@ -4249,28 +4252,6 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
-      },
-      {
-        "han": "不",
-        "side": "last",
-        "code": "MF",
-        "source": "https://www.hkcards.com/cj/cj-char-%E4%B8%8D.html",
-        "verification": {
-          "code": "matched",
-          "shape": "reference-associated",
-          "stroke": "not-checked"
-        }
-      },
-      {
-        "han": "杯",
-        "side": "last",
-        "code": "DMF",
-        "source": "https://www.hkcards.com/cj/cj-char-%E6%9D%AF.html",
-        "verification": {
-          "code": "matched",
-          "shape": "reference-associated",
-          "stroke": "not-checked"
-        }
       }
     ],
     "confusable": [
@@ -4288,7 +4269,30 @@ window.QUICK_SHAPE_DATA=[
     "note": "中央と左右の点が上向きに並ぶ火系の形。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
-    "examples": [],
+    "examples": [
+      {
+        "han": "尚",
+        "side": "first",
+        "code": "FBR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%B0%9A.html",
+        "verification": {
+          "code": "dictionary-matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "常",
+        "side": "first",
+        "code": "FBRLB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%B8%B8.html",
+        "verification": {
+          "code": "dictionary-matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
     "confusable": [
       "C",
       "Y",
@@ -4540,9 +4544,9 @@ window.QUICK_SHAPE_DATA=[
     "key": "N",
     "label": "左払いと折れ",
     "glyph": "𠂊",
-    "note": "你・夕などの上部に現れる弓系の形。",
+    "note": "夕などの左払いと折れを含む上部の弓系の形。表示は近似形。",
     "kind": "auxiliary",
-    "reviewStatus": "reference-associated",
+    "reviewStatus": "schematic",
     "examples": [
       {
         "han": "多",
@@ -4579,10 +4583,33 @@ window.QUICK_SHAPE_DATA=[
     "key": "S",
     "label": "横向きの囲み",
     "glyph": "匚",
-    "note": "横向きに開いた囲みは尸系。単独ではMV。",
+    "note": "區・醫の外側に現れる尸系の形。単独の匚はMV。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
-    "examples": [],
+    "examples": [
+      {
+        "han": "區",
+        "side": "first",
+        "code": "SRRR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8D%80.html",
+        "verification": {
+          "code": "dictionary-matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      },
+      {
+        "han": "醫",
+        "side": "first",
+        "code": "SEMCW",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%86%AB.html",
+        "verification": {
+          "code": "dictionary-matched",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        }
+      }
+    ],
     "confusable": [
       "R",
       "B",
@@ -4595,26 +4622,15 @@ window.QUICK_SHAPE_DATA=[
     "key": "T",
     "label": "丷と横画",
     "glyph": "䒑",
-    "note": "豆の下部に現れる廿系の部品。",
+    "note": "豆の下部に現れる廿系の部品。表示は近似形。",
     "kind": "auxiliary",
-    "reviewStatus": "reference-associated",
+    "reviewStatus": "schematic",
     "examples": [
       {
         "han": "豆",
         "side": "last",
         "code": "MRT",
         "source": "https://www.hkcards.com/cj/cj-char-%E8%B1%86.html",
-        "verification": {
-          "code": "matched",
-          "shape": "reference-associated",
-          "stroke": "not-checked"
-        }
-      },
-      {
-        "han": "益",
-        "side": "last",
-        "code": "TCBT",
-        "source": "https://www.hkcards.com/cj/cj-char-%E7%9B%8A.html",
         "verification": {
           "code": "matched",
           "shape": "reference-associated",

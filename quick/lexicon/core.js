@@ -1211,27 +1211,4 @@ window.QUICK_LEXICON_CORE = [
     "reviewStatus": "from-existing-dictionary-not-native-reviewed",
     "candidateSet": "coverage150-canonical"
   }
-,
-{
-  "id": "hk-106",
-  "text": "嗯嗯",
-  "jyutping": "ng6 ng6",
-  "meaning": "うんうん",
-  "category": "conversation",
-  "note": "相づち。",
-  "origin": "user-request",
-  "source": "quick/extras.js",
-  "reviewStatus": "not-native-reviewed"
-},
-{
-  "id": "hk-107",
-  "text": "想一齊去呀",
-  "jyutping": "soeng2 jat1 cai4 heoi3 aa3",
-  "meaning": "一緒に行きたいな",
-  "category": "conversation",
-  "note": "文脈から分かる主語や相手を省略した表現。",
-  "origin": "user-request",
-  "source": "quick/extras.js",
-  "reviewStatus": "not-native-reviewed"
-}
 ];

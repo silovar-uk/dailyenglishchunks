@@ -79,10 +79,60 @@ const css=el("style");css.textContent=`
 #shapeLabDialog .sl-controls{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 @media(max-width:600px){#shapeLabDialog{border-radius:0;height:100dvh;width:100%;border:0}}
 @media(prefers-reduced-motion:reduce){#shapeLabDialog *{animation:none!important;transition:none!important}}
+
+/* Phase 5-1 visual hierarchy */
+#shapeLabDialog{--sl-bg:#080e21;--sl-card:#101d31;--sl-muted:#adc1d7;--sl-focus:#ffce69;--sl-action:#5eead4;--sl-good:#4ade80;--sl-bad:#fb7185;--sl-line:#405776;overflow:hidden;background:var(--sl-bg)}
+#shapeLabDialog[open]{display:flex;flex-direction:column}
+#shapeLabDialog .sl-header{position:static;flex:none;background:var(--sl-bg);padding-top:max(10px,env(safe-area-inset-top))}
+#shapeLabDialog .sl-title{color:#f0f5ff}
+#shapeLabDialog .sl-body{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;padding:12px 14px 16px}
+#shapeLabDialog .sl-body>*{flex-shrink:0}
+#shapeLabDialog .sl-footer{flex:none;border-top:1px solid var(--sl-line);background:var(--sl-bg);padding:8px 14px max(10px,env(safe-area-inset-bottom));display:grid;gap:6px}
+#shapeLabDialog .sl-footer[hidden]{display:none!important}
+#shapeLabDialog button.sl-primary{background:var(--sl-action);color:#082c33;border-color:var(--sl-action);min-height:48px}
+#shapeLabDialog button.sl-quiet{background:transparent;color:var(--sl-muted);border-color:transparent;font-weight:600}
+#shapeLabDialog .sl-muted{font-size:13px;color:var(--sl-muted)}
+#shapeLabDialog .sl-hero{padding:18px;gap:12px;border-color:#34566a}
+#shapeLabDialog .sl-hero h2{font-size:25px;line-height:1.25}
+#shapeLabDialog .sl-kicker{font-size:12px;color:var(--sl-muted);font-weight:700}
+#shapeLabDialog .sl-meter{height:6px;background:#293b51;border-radius:99px;overflow:hidden}
+#shapeLabDialog .sl-meter b{display:block;height:100%;background:var(--sl-action)}
+#shapeLabDialog .sl-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#shapeLabDialog .sl-nav button{background:transparent;border-color:transparent;color:var(--sl-muted);font-size:13px;min-height:48px}
+#shapeLabDialog .sl-nav button[aria-current="page"]{background:#17243b;border-color:var(--sl-line);color:var(--sl-action)}
+#shapeLabDialog .sl-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#shapeLabDialog .sl-mode-grid button{text-align:left;min-height:56px;font-size:14px}
+#shapeLabDialog .sl-weak-pair{font-size:28px;font-weight:800;color:var(--sl-focus);text-align:center}
+#shapeLabDialog .sl-details{border:1px solid #334961;border-radius:10px;padding:0 10px;background:var(--sl-card)}
+#shapeLabDialog .sl-details summary{min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:var(--sl-muted)}
+#shapeLabDialog .sl-details summary::before{content:"＋";color:var(--sl-focus)}
+#shapeLabDialog .sl-details[open] summary::before{content:"－"}
+#shapeLabDialog .sl-detail-content{display:grid;gap:8px;padding-bottom:12px}
+#shapeLabDialog .sl-body.sl-quiz-body{gap:8px}
+#shapeLabDialog .sl-question{min-height:0;padding:10px 8px;gap:4px;background:transparent;border-color:transparent}
+#shapeLabDialog .sl-question h3{font-size:16px;line-height:1.4}
+#shapeLabDialog .sl-question .sl-glyph{height:clamp(86px,17dvh,132px);font-size:clamp(72px,14dvh,112px)}
+#shapeLabDialog .sl-question .sl-glyph svg{width:clamp(80px,15dvh,120px);height:clamp(80px,15dvh,120px)}
+#shapeLabDialog .sl-option{position:relative;min-height:64px;font-size:26px;padding:8px}
+#shapeLabDialog .sl-option:disabled{opacity:1}
+#shapeLabDialog button.sl-correct{background:#123a35;border:1px solid var(--sl-good);box-shadow:inset 0 0 0 1px var(--sl-good)}
+#shapeLabDialog button.sl-wrong{background:#4c1d30;border:1px solid var(--sl-bad);box-shadow:inset 0 0 0 1px var(--sl-bad)}
+#shapeLabDialog .sl-option-result{position:absolute;right:5px;top:4px;font-size:10px;line-height:1;color:var(--sl-good);font-weight:800}
+#shapeLabDialog .sl-wrong .sl-option-result{color:var(--sl-bad)}
+#shapeLabDialog .sl-feedback{min-height:0;border:0;padding:0;gap:8px}
+#shapeLabDialog .sl-feedback[hidden]{display:none!important}
+#shapeLabDialog .sl-result-line{font-size:15px;font-weight:800;line-height:1.4}
+#shapeLabDialog .sl-good{color:var(--sl-good)}
+#shapeLabDialog .sl-bad{color:var(--sl-bad)}
+#shapeLabDialog .sl-footer .sl-controls{grid-template-columns:auto 1fr;align-items:center}
+#shapeLabDialog .sl-footer .sl-controls .sl-quiet:last-child{justify-self:end}
+#shapeLabDialog .sl-progress-caption{color:var(--sl-muted);font-size:12px;font-variant-numeric:tabular-nums}
+@media(max-height:620px){#shapeLabDialog .sl-body{padding:8px 12px;gap:8px}#shapeLabDialog .sl-body.sl-quiz-body{gap:5px}#shapeLabDialog .sl-question{padding:4px;gap:2px}#shapeLabDialog .sl-question .sl-glyph{height:76px;font-size:68px}#shapeLabDialog .sl-question .sl-glyph svg{height:70px;width:70px}#shapeLabDialog .sl-option{min-height:54px;font-size:23px;padding:5px}#shapeLabDialog .sl-footer{padding:5px 12px max(6px,env(safe-area-inset-bottom))}}
+@media(max-width:350px){#shapeLabDialog .sl-body{padding-left:10px;padding-right:10px}#shapeLabDialog .sl-roots{grid-template-columns:repeat(4,minmax(0,1fr))}#shapeLabDialog .sl-hero h2{font-size:22px}}
 `;document.head.append(css);
 const dialog=el("dialog");dialog.id="shapeLabDialog";dialog.setAttribute("aria-label","字形ラボ");
-const header=el("div","sl-header"),body=el("div","sl-body");dialog.append(header,body);document.body.append(dialog);
-let session=null, suspended=null, view="home", opener=null, selected=null;
+const header=el("div","sl-header"),body=el("div","sl-body"),footer=el("div","sl-footer");footer.hidden=true;dialog.append(header,body,footer);document.body.append(dialog);
+let session=null, suspended=null, view="home", opener=null, selected=null, quizDOM=null;
 const text=(content)=>el("p","sl-muted",content);
 const source=(url,label)=>{const a=el("a","",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a};
 function glyph(s,mini=false){const n=el("div","sl-glyph"+(mini?" sl-mini":""));n.lang="zh-HK";
@@ -108,7 +158,10 @@ function statsSummary(){const totals={};for(const p of Object.values(progress))f
 const formatNames={recognize:"字形認識",reverse:"逆引き",context:"筆画強調",apply:"字首・字末",contrast:"比較",transfer:"未表示漢字"};
 function coverage(){const examples=quizShapes.reduce((n,s)=>n+s.examples.length,0),highlighted=quizShapes.reduce((n,s)=>n+s.examples.filter(e=>assetFor(s,e)).length,0),direct=quizShapes.filter(standalone).length;return {roots:new Set(shapes.map(s=>s.key)).size,patterns:shapes.length,quizPatterns:quizShapes.length,referenceOnly:shapes.length-quizShapes.length,basic:shapes.filter(s=>s.kind==="basic").length,direct,examples,highlighted,comparison:contrastPairs.length*2,materials:direct*2+examples+highlighted+contrastPairs.length*2}}
 function contextFor(s){return random(s.examples.filter(x=>assetFor(s,x)))[0]||null}
-function base(title){header.replaceChildren(el("h2","sl-title",title),button(session?.micro?"元の問題へ":"閉じる",()=>dialog.close()));body.replaceChildren();dialog.scrollTop=0}
+function base(title){quizDOM=null;header.replaceChildren(el("h2","sl-title",title),button(session?.micro?"元の問題へ":"閉じる",()=>dialog.close(),"sl-quiet"));body.className="sl-body";body.replaceChildren();footer.replaceChildren();footer.hidden=true;body.scrollTop=0;dialog.scrollTop=0}
+function setFooter(...nodes){footer.replaceChildren(...nodes);footer.hidden=false;}
+function details(label,...nodes){const d=el("details","sl-details"),summary=el("summary","",label),content=el("div","sl-detail-content");content.append(...nodes);d.append(summary,content);return d;}
+function labNav(active){const n=el("nav","sl-nav");n.setAttribute("aria-label","字形ラボの主要画面");for(const [key,label,fn] of [["home","練習",home],["atlas","図鑑",showAtlas],["analysis","記録",showAnalysis]]){const b=button(label,fn);if(key===active)b.setAttribute("aria-current","page");n.append(b)}setFooter(n);}
 function open(){if(!dialog.open){opener=document.activeElement;dialog.showModal()}if(session)renderQuestion();else home()}
 dialog.addEventListener("close",()=>{if(session?.micro){session=suspended;suspended=null}opener?.focus?.({preventScroll:true})});
 function makeQ(shape,type="recognize",example=null){
@@ -141,16 +194,22 @@ function startDaily(kind="daily"){
 function start(questions,micro,mode="daily"){questions=questions.filter(Boolean);if(!questions.length){home();return}session={questions,index:0,correct:0,unassisted:0,answer:null,helped:false,micro,mode};renderQuestion()}
 function microQuestions(s,avoid=""){if(s.referenceOnly)return [];if(standalone(s)){const ex=exampleFor(s,avoid),qs=[makeQ(s),makeQ(s,"reverse")];if(ex)qs.push(makeQ(s,"apply",ex));return qs.filter(Boolean)}const candidates=random(s.examples.filter(e=>e.han!==avoid));const distinct=[...new Map(candidates.map(e=>[e.han,e])).values()];return distinct.slice(0,3).map((e,i)=>makeQ(s,i===0&&assetFor(s,e)?"context":"apply",e)).filter(Boolean)}
 function micro(id,avoid=""){const s=byId.get(id);if(!s)return;const qs=microQuestions(s,avoid);if(!qs.length)return;if(!dialog.open){opener=document.activeElement;dialog.showModal()}if(session&&!session.micro)suspended=session;start(qs,true)}
-function home(){view="home";selected=null;base("字形ラボ / SHAPE LAB");
- const intro=el("div","sl-card");append(intro,el("h2","","形が見えると、漢字が打てる。"),text("補助字形を見て字根を選ぶ。速成の土台を鍛える。"),el("div","sl-status",studied()+" / "+quizShapes.length+" 出題対応字形を学習済み　・　復習 "+quizShapes.filter(due).length+" 件"),button("今日の10問を始める",()=>startDaily(),"sl-primary"),button("苦手・期限到来の復習",()=>startDaily("review")));body.append(intro);
+function home(){view="home";selected=null;base("字形ラボ");
+ const cov=coverage(),mastered=quizShapes.filter(s=>get(s.id).level>=3).length,dueCount=quizShapes.filter(due).length,intro=el("div","sl-card sl-hero"),meter=el("div","sl-meter"),fill=el("b");fill.style.width=(mastered/Math.max(1,cov.quizPatterns)*100)+"%";meter.setAttribute("role","progressbar");meter.setAttribute("aria-label","Lv.3以上の字形");meter.setAttribute("aria-valuemin","0");meter.setAttribute("aria-valuemax",String(cov.quizPatterns));meter.setAttribute("aria-valuenow",String(mastered));meter.append(fill);
+ append(intro,el("div","sl-kicker","今日のおすすめ"),el("h2","","字形を覚える"),text("10問 · 補助字形と字根をつなげる"),button("今日の10問を始める",()=>startDaily(),"sl-primary"),text("習熟 Lv.3以上 "+mastered+" / "+cov.quizPatterns+" 系統 · 復習 "+dueCount+"件"),meter);body.append(intro);
  if(!storageOK)body.append(text("学習記録を保存できません。今回の練習は続けられます。"));
- const smart=el("div","sl-card"),wp=weakPairs(),pool=transferPool(),count=new Set(pool.map(x=>x.example.han)).size;append(smart,el("h3","","弱点攻略・応用力チェック"),text(wp.length?"苦手ペア："+wp.slice(0,3).map(p=>ROOTS[p.a.key]+" ↔ "+ROOTS[p.b.key]).join(" / "):"比較問題の誤答が蓄積すると苦手ペアを優先します。"),button("苦手ペアを練習",startContrast),text("字形ラボ内で未表示の漢字 "+count+"字（過去の表示履歴は今回の版から記録）"),button("未表示漢字チャレンジ（最大10問）",startTransfer),button("学習分析を見る",showAnalysis));body.append(smart);
- const card=el("div","sl-card"),cov=coverage();card.append(el("h3","","補助字形図鑑"),text(cov.roots+" / 24 字根収録 · 基本 "+cov.basic+" / 補助 "+(cov.patterns-cov.basic)+" 形"),text("出題対応 "+cov.quizPatterns+" / "+cov.patterns+" 系統 · 図鑑のみ "+cov.referenceOnly+" 系統"),text("例字対応 "+cov.examples+"件 · 強調図 "+cov.highlighted+"件 · 比較 "+cov.comparison+"問 · "+cov.materials+"問相当"),text("単独字形を表示できない系統は漢字内問題のみ。図鑑のみの系統は出題数に含めません。"),button("補助字形だけ練習",()=>startDaily("auxiliary")),button("基本24字母を練習",()=>startDaily("basic")),button("似た形を見分ける（"+cov.comparison+"問）",startContrast));
- const grid=el("div","sl-roots");for(const [key,name] of Object.entries(ROOTS)){const group=shapes.filter(s=>s.key===key).sort((a,b)=>Number(b.kind==="basic")-Number(a.kind==="basic"));const b=button(name,()=>catalog(key));b.append(el("small","",key+" · "+group.filter(s=>!s.referenceOnly&&get(s.id).level>=3).length+"/"+group.filter(s=>!s.referenceOnly).length));grid.append(b)}card.append(grid);body.append(card);
- body.append(text("倉頡第5代を基準にした学習用教材。部品としての字根と、その形を単独の漢字として入力するコードは異なる場合があります。"),source("https://www.hkcards.com/b1/qk-radical0","補助字形の基礎"),source("https://www.cangjieworkbook.com/ja/reference/radicals","字根表"),button("字形ラボの記録を消去",()=>{if(confirm("字形ラボの記録だけを消去しますか？")){progress={};exposed=new Set();save();home()}}));
+ const smart=el("div","sl-card"),wp=weakPairs(),count=new Set(transferPool().map(x=>x.example.han)).size;smart.append(el("h3","","弱点攻略"));
+ if(wp.length)smart.append(el("div","sl-weak-pair",ROOTS[wp[0].a.key]+" ↔ "+ROOTS[wp[0].b.key]),text("混同しやすい字形を優先して練習"));
+ else smart.append(text("間違えた字形が増えると、苦手ペアを優先します。"));
+ const weakActions=el("div","sl-mode-grid");weakActions.append(button("苦手・期限到来の復習",()=>startDaily("review")),button("似た形を見分ける（"+cov.comparison+"問）",startContrast));smart.append(weakActions);body.append(smart);
+ const modes=el("div","sl-card"),grid=el("div","sl-mode-grid");grid.append(button("基本24字母を練習",()=>startDaily("basic")),button("補助字形だけ練習",()=>startDaily("auxiliary")));append(modes,el("h3","","目的別に学ぶ"),grid,button("未表示漢字チャレンジ（最大10問）",startTransfer),text("未表示の候補 "+count+"字 · 字形ラボ内の記録に基づく"));body.append(modes);labNav("home");
 }
-function showAnalysis(){view="analysis";selected=null;base("学習分析");body.append(button("← 字形ラボへ",home));const card=el("div","sl-card"),tot=statsSummary();append(card,el("h3","","出題形式別の自力正答率"),text("この版以降の回答を集計。ヒント使用の正解は自力正答に含めません。"));for(const [k,label] of Object.entries(formatNames)){const f=tot[k];card.append(text(label+"："+(f?.attempts?Math.round(f.unassisted/f.attempts*100)+"%（"+f.unassisted+"/"+f.attempts+"）":"未測定")))}body.append(card);const pair=el("div","sl-card");pair.append(el("h3","","優先復習ペア"));const weak=weakPairs();for(const p of weak.slice(0,10))pair.append(text(ROOTS[p.a.key]+" ↔ "+ROOTS[p.b.key]+" · 残る混同 "+pairScore(p)));if(!weak.length)pair.append(text("現在、記録された苦手ペアはありません。"));pair.append(button("比較練習へ",startContrast));body.append(pair);}
-function catalog(key){view="catalog";selected=key;base(ROOTS[key]+" "+key+" / 字形図鑑");body.append(button("← 図鑑へ",home));
+function showAtlas(){view="atlas";selected=null;base("補助字形図鑑");
+ const cov=coverage(),card=el("div","sl-card"),grid=el("div","sl-roots");card.append(el("h3","","字根を選ぶ"),text(cov.roots+" / 24 字根収録 · "+cov.quizPatterns+"系統が出題対応"));
+ for(const [key,name] of Object.entries(ROOTS)){const group=quizShapes.filter(s=>s.key===key),b=button(name,()=>catalog(key));b.append(el("small","",key+" · "+group.filter(s=>get(s.id).level>=3).length+"/"+group.length));b.setAttribute("aria-label",name+" "+key+" 字形図鑑");grid.append(b)}card.append(grid);body.append(card,details("教材情報・出典",text("基本 "+cov.basic+" / 補助 "+(cov.patterns-cov.basic)+" 系統 · 図鑑のみ "+cov.referenceOnly+" 系統"),text("例字対応 "+cov.examples+"件 · 強調図 "+cov.highlighted+"件 · 比較 "+cov.comparison+"問 · "+cov.materials+"問相当"),text("単独字形を表示できない系統は漢字内問題のみ。字形の完全校閲は未完了。"),source("https://www.hkcards.com/b1/qk-radical0","補助字形の基礎"),source("https://www.cangjieworkbook.com/ja/reference/radicals","字根表")));labNav("atlas");
+}
+function showAnalysis(){view="analysis";selected=null;base("学習分析");body.append(button("← 字形ラボへ",home));const card=el("div","sl-card"),tot=statsSummary();append(card,el("h3","","出題形式別の自力正答率"),text("この版以降の回答を集計。ヒント使用の正解は自力正答に含めません。"));for(const [k,label] of Object.entries(formatNames)){const f=tot[k];card.append(text(label+"："+(f?.attempts?Math.round(f.unassisted/f.attempts*100)+"%（"+f.unassisted+"/"+f.attempts+"）":"未測定")))}body.append(card);const pair=el("div","sl-card");pair.append(el("h3","","優先復習ペア"));const weak=weakPairs();for(const p of weak.slice(0,10))pair.append(text(ROOTS[p.a.key]+" ↔ "+ROOTS[p.b.key]+" · 残る混同 "+pairScore(p)));if(!weak.length)pair.append(text("現在、記録された苦手ペアはありません。"));pair.append(button("比較練習へ",startContrast));body.append(pair,details("学習記録の設定",text("字形ラボだけの学習記録を消去します。通常の速成クイズは変更しません。"),button("字形ラボの記録を消去",()=>{if(confirm("字形ラボの記録だけを消去しますか？")){progress={};exposed=new Set();save();home()}})));labNav("analysis");}
+function catalog(key){view="catalog";selected=key;base(ROOTS[key]+" "+key+" / 字形図鑑");body.append(button("← 図鑑へ",showAtlas,"sl-quiet"));labNav("atlas");
  const group=shapes.filter(s=>s.key===key);
  markExposure(group.flatMap(s=>[...s.examples.map(e=>e.han),...noteChars(s.note),...noteChars(s.label)]));
  if(!group.length){body.append(text("この字根の補助字形は準備中です。"),source("https://www.cangjieworkbook.com/ja/reference/radical/"+key.toLowerCase(),"字根表で確認"));return}
@@ -163,36 +222,49 @@ function renderQuestion(){
  view="quiz";const se=session;if(!se){home();return}if(se.index>=se.questions.length){finish();return}
  const q=se.questions[se.index],s=q.shape,answered=se.answer!==null;
  if(q.example)markExposure([q.example.han]);
- base(se.micro?se.questions.length+"問ミニレッスン":se.mode==="transfer"?"未表示漢字チャレンジ":se.mode==="contrast"?"苦手ペア攻略":"字形トレーニング");
- const line=el("div","sl-row");append(line,el("span","sl-label",(se.index+1)+" / "+se.questions.length),el("span","sl-muted","正解 "+se.correct+"問"));const bar=el("div","sl-bar"),fill=el("b");fill.style.width=(se.index/se.questions.length*100)+"%";bar.append(fill);body.append(line,bar);
- const panel=el("div","sl-card sl-question");const prompt=q.type==="contrast"?"似た字形を見分けよう。どちらの字根？":q.type==="reverse"?"この字根に属する形は？":(q.type==="apply"||q.type==="context")?"この漢字の"+(q.example.side==="first"?"字首":"字末")+"は？":"この部品はどの字根？";
- panel.append(el("h3","",prompt));
- if(q.type==="reverse")panel.append(glyph({glyph:ROOTS[s.key]}),text(s.key+" キー"));
- else if(q.type==="apply")panel.append(glyph({glyph:q.example.han}),text(q.challenge?"字形ラボ内で未表示の漢字・ヒントなしで挑戦":"強調なしで考えよう"));
- else if(q.type==="context")panel.append(contextualGlyph(s,q.example),text("金色の筆画を字根に分類"));
- else panel.append(glyph(s),text(s.reviewStatus==="schematic"?"補助字形の模式図":"漢字の部品として判断"));
- body.append(panel);
- const grid=el("div","sl-grid");
- q.options.forEach((val,i)=>{const b=button("",()=>answer(val),"sl-option");if(q.type==="reverse"){const option=byId.get(val);b.append(glyph(option,true),el("small","",String(i+1)));b.setAttribute("aria-label",(i+1)+"番 "+option.label)}else{b.append(document.createTextNode(ROOTS[val]),el("small","",val+" · "+(i+1)));b.setAttribute("aria-label",ROOTS[val]+" "+val)}
- if(answered){b.disabled=true;if(val===q.correct)b.classList.add("sl-correct");else if(val===se.answer)b.classList.add("sl-wrong")}grid.append(b)});body.append(grid);
- const feedback=el("div","sl-feedback");feedback.setAttribute("role","status");feedback.setAttribute("aria-live","polite");
- if(answered){const reserved=new Set(se.questions.slice(se.index+1).filter(x=>x.challenge).map(x=>x.example?.han));const examples=q.challenge?[q.example.han]:[...new Set(s.examples.map(e=>e.han))].filter(h=>!reserved.has(h)).slice(0,2);markExposure(q.challenge?examples:[...examples,...noteChars(s.note)]);append(feedback,el("h3","sl-status",(se.answer===q.correct?"✓ 正解":"× 正しい字根")+"： "+ROOTS[s.key]+" "+s.key),text(q.challenge?"この漢字のコードを確認。別の未表示漢字に進みます。":s.note),el("div","sl-example",examples.join("　")||"例字準備中"),source(q.example?q.example.source:s.source,"分解・字形の出典"));if(q.example)feedback.append(text("倉頡 "+q.example.code+" → 速成 "+q.example.code[0]+q.example.code.slice(-1)));if(q.type==="contrast"){const comparison=el("div","sl-grid");for(const other of [q.pair.a,q.pair.b]){const c=el("div","sl-card");append(c,glyph(other,true),text(ROOTS[other.key]+" "+other.key+" · "+other.label));comparison.append(c)}feedback.append(comparison,text(q.pair.note));}}
- else if(se.helped){if(!q.challenge)markExposure(noteChars(s.note));append(feedback,el("h3","sl-label","ヒント： "+ROOTS[s.key]+" "+s.key),text(q.challenge?"ヒント使用のため自力正答には含まれません。":s.note))}
- else{feedback.hidden=true;feedback.append(text("ここに解説が表示されます"))}
- body.append(feedback);
- const controls=el("div","sl-controls");const back=button("中断",()=>{if(se.micro){dialog.close()}else{session=null;home()}});const action=button(answered?(se.index+1===se.questions.length?"結果を見る":"次の問題 →"):"ヒント",()=>{if(answered)next();else{se.helped=true;renderQuestion()}},"sl-primary");controls.append(back,action);body.append(controls);if(!storageOK)body.append(text("保存できませんでした。今回の練習は続けられます。"));
+ if(!quizDOM||quizDOM.session!==se||quizDOM.question!==q){
+  base(se.micro?se.questions.length+"問ミニレッスン":se.mode==="transfer"?"未表示漢字チャレンジ":se.mode==="contrast"?"苦手ペア攻略":"字形トレーニング");body.className="sl-body sl-quiz-body";
+  const line=el("div","sl-row"),score=el("span","sl-progress-caption","正解 "+se.correct+"問");line.append(el("span","sl-progress-caption",(se.index+1)+" / "+se.questions.length),score);const bar=el("div","sl-bar"),fill=el("b");bar.setAttribute("role","progressbar");bar.setAttribute("aria-label","問題の進捗");bar.setAttribute("aria-valuemin","0");bar.setAttribute("aria-valuemax",String(se.questions.length));bar.append(fill);body.append(line,bar);
+  const panel=el("div","sl-card sl-question"),prompt=q.type==="contrast"?"似た字形を見分けよう。どちらの字根？":q.type==="reverse"?"この字根に属する形は？":(q.type==="apply"||q.type==="context")?"この漢字の"+(q.example.side==="first"?"字首":"字末")+"は？":"この部品はどの字根？";
+  panel.append(el("h3","",prompt));
+  if(q.type==="reverse")panel.append(glyph({glyph:ROOTS[s.key]}),text(s.key+" キー"));
+  else if(q.type==="apply")panel.append(glyph({glyph:q.example.han}),text(q.challenge?"字形ラボ内で未表示の漢字":"強調なしで考えよう"));
+  else if(q.type==="context")panel.append(contextualGlyph(s,q.example),el("p","sl-label","金色の筆画を字根に分類"));
+  else panel.append(glyph(s),text(s.reviewStatus==="schematic"?"補助字形の模式図":"漢字の部品として判断"));
+  body.append(panel);
+  const grid=el("div","sl-grid"),options=[];grid.setAttribute("role","group");grid.setAttribute("aria-label","回答の選択肢");
+  q.options.forEach((val,i)=>{const b=button("",()=>answer(val),"sl-option");let label;if(q.type==="reverse"){const option=byId.get(val);b.append(glyph(option,true),el("small","",String(i+1)));label=(i+1)+"番 "+option.label;}else{b.append(document.createTextNode(ROOTS[val]),el("small","",val+" · "+(i+1)));label=ROOTS[val]+" "+val;}b.setAttribute("aria-label",label);options.push({b,val,label});grid.append(b)});body.append(grid);
+  const feedback=el("div","sl-feedback");body.append(feedback);quizDOM={session:se,question:q,score,bar,fill,panel,grid,options,feedback};
+ }
+ const {score,bar,fill,options,feedback}=quizDOM;
+ score.textContent="正解 "+se.correct+"問";const completed=se.index+Number(answered);fill.style.width=(completed/se.questions.length*100)+"%";bar.setAttribute("aria-valuenow",String(completed));
+ for(const {b,val,label} of options){b.disabled=answered;if(answered&&!b.resultMarked){if(val===q.correct||val===se.answer){const right=val===q.correct;b.classList.add(right?"sl-correct":"sl-wrong");b.append(el("span","sl-option-result",right?"✓ 正解":"× 誤答"));b.setAttribute("aria-label",label+(right?" 正解":" 誤答"));}b.resultMarked=true;}}
+ feedback.replaceChildren();feedback.hidden=!answered&&!se.helped;
+ const controls=el("div","sl-controls"),back=button("中断",()=>{if(se.micro){dialog.close()}else{session=null;home()}},"sl-quiet");
+ const action=button(answered?(se.index+1===se.questions.length?"結果を見る":"次の問題 →"):"ヒント",()=>{if(answered)next();else{se.helped=true;renderQuestion()}},answered?"sl-primary":"sl-quiet");controls.append(back,action);
+ if(answered){
+  const good=se.answer===q.correct,summary=el("div","sl-result-summary");summary.setAttribute("role","status");summary.setAttribute("aria-live","polite");summary.append(el("div","sl-result-line "+(good?"sl-good":"sl-bad"),(good?"✓ 正解":"× 正解は")+"　"+ROOTS[s.key]+" "+s.key));
+  if(q.example)summary.append(text("倉頡 "+q.example.code+" → 速成 "+q.example.code[0]+q.example.code.slice(-1)));
+  const reserved=new Set(se.questions.slice(se.index+1).filter(x=>x.challenge).map(x=>x.example?.han)),examples=q.challenge?[q.example.han]:[...new Set(s.examples.map(e=>e.han))].filter(h=>!reserved.has(h)).slice(0,2);
+  markExposure(q.challenge?examples:[...examples,...noteChars(s.note)]);
+  if(q.type==="contrast"){const comparison=el("div","sl-grid");for(const other of [q.pair.a,q.pair.b]){const c=el("div","sl-card");append(c,glyph(other,true),text(ROOTS[other.key]+" "+other.key+" · "+other.label));comparison.append(c)}feedback.append(comparison,text(q.pair.note));}
+  else if(!q.challenge)feedback.append(text(s.note));
+  feedback.append(details("例字・出典を見る",el("div","sl-example",examples.join("　")||"例字準備中"),source(q.example?q.example.source:s.source,"分解・字形の出典")));setFooter(summary,controls);
+ }else if(se.helped){if(!q.challenge)markExposure(noteChars(s.note));const hint=el("div","sl-card");hint.setAttribute("role","status");hint.append(el("h3","sl-label","ヒント： "+ROOTS[s.key]+" "+s.key),text(q.challenge?"ヒント使用のため自力正答には含まれません。":s.note));feedback.append(hint);setFooter(controls);}
+ else setFooter(controls);
+ if(!storageOK)footer.append(text("保存できませんでした。今回の練習は続けられます。"));
  if(answered)action.focus({preventScroll:true});
 }
 function answer(val){const se=session;if(!se||se.answer!==null||view!=="quiz")return;const q=se.questions[se.index];if(!q.options.includes(val))return;se.answer=val;const good=update(q,val,se.helped);if(good){se.correct++;if(!se.helped)se.unassisted++;}window.QuickShapeLabSound?.(good);renderQuestion()}
 function next(){if(!session||session.answer===null)return;session.index++;session.answer=null;session.helped=false;renderQuestion()}
 function finish(){view="finish";const se=session;base("トレーニング結果");const c=el("div","sl-card");append(c,el("h2","",se.correct+" / "+se.questions.length+" 正解"),text(se.mode==="transfer"?"ヒントなし正解 "+se.unassisted+" / "+se.questions.length+"。字形ラボ内の未表示漢字への応用を測定。":"字形ごとの記録を更新しました。別の漢字でも判断できるか、次の復習で確認しよう。"));body.append(c);
  const ids=[...new Set(se.questions.map(q=>q.shape.id))];for(const id of ids){const s=byId.get(id),p=get(id),r=el("div","sl-card");append(r,el("h3","",ROOTS[s.key]+" "+s.key+" · "+s.label),text("Lv."+p.level+" / 4　"+p.wins+"/"+p.attempts+" 正解"),...(se.micro?[]:[button("この字形を確認",()=>{session=null;catalog(s.key)})]));body.append(r)}
- body.append(button(se.micro?"元の速成問題へ戻る":"字形ラボへ戻る",()=>{if(se.micro){dialog.close()}else{session=null;home()}},"sl-primary"));
+ setFooter(button(se.micro?"元の速成問題へ戻る":"字形ラボへ戻る",()=>{if(se.micro){dialog.close()}else{session=null;home()}},"sl-primary"));
 }
 dialog.addEventListener("cancel",e=>{e.preventDefault();dialog.close()});
 dialog.addEventListener("keydown",e=>e.stopPropagation());
 document.addEventListener("keydown",e=>{if(!dialog.open||e.isComposing||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==="Tab"||e.key==="Escape")return;
- if(view==="quiz"&&session){const q=session.questions[session.index],k=e.key.toUpperCase();if(e.key==="Enter"&&session.answer!==null){e.preventDefault();e.stopImmediatePropagation();next();return}
+ if(view==="quiz"&&session){const q=session.questions[session.index],k=e.key.toUpperCase();if(e.key==="Enter"&&session.answer!==null&&!["BUTTON","A","SUMMARY"].includes(String(e.target?.tagName||"").toUpperCase())){e.preventDefault();e.stopImmediatePropagation();next();return}
  if(session.answer===null&&q){const val=/^[1-4]$/.test(k)?q.options[Number(k)-1]:q.type!=="reverse"&&q.options.includes(k)?k:null;if(val){e.preventDefault();e.stopImmediatePropagation();answer(val);return}}}
  if(/^[a-z0-9]$/i.test(e.key)||e.key==="Backspace"){e.stopImmediatePropagation()}},true);
 const entry=button("✦ 字形ラボ",open);entry.id="shapeLabEntry";entry.append(el("small","","補助字形クイズ・図鑑・苦手攻略"));const nav=document.getElementById("quickLearningNav");nav?.after(entry);
@@ -203,7 +275,7 @@ function showMistake(q,input){clearMistake();if(!q||q.code.length!==2)return;con
  if(!bridge.children.length){bridge.append(button("✦ 字形ラボで補助字形を確認",open))}
  bridge.hidden=false;
 }
-window.QuickShapeLab={open,showMistake,clearMistake,version:5,coverage};
+window.QuickShapeLab={open,showMistake,clearMistake,version:6,coverage};
 })(window.QUICK_SHAPE_DATA||[
   {
     "id": "v-tail",

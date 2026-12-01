@@ -1,7 +1,8 @@
 // Dependency-free regression tests. Browser layout/IME require real-device testing.
 "use strict";
 const test=require("node:test"), assert=require("node:assert/strict"), fs=require("node:fs"), path=require("node:path");
-const src=fs.readFileSync(path.join(__dirname,"../shape-lab.js"),"utf8");
+const dataset=fs.readFileSync(path.join(__dirname,"../shape-lab-data.js"),"utf8");
+const src=dataset+"\n"+fs.readFileSync(path.join(__dirname,"../shape-lab.js"),"utf8");
 const smoke=function smoke(source,assert){
  class Node {
  constructor(tag){this.tagName=tag;this.children=[];this.attributes={};this.style={};this.handlers={};this.open=false;this.classList={add:()=>{}};this._text="";}
@@ -27,7 +28,7 @@ const smoke=function smoke(source,assert){
  const bridge=document.getElementById("shapeLabMistake");
  const find=(f)=>{const n=nodes(dialog).find(f);assert(n,"expected UI node");return n};
  const clickText=(t)=>find(n=>n.tagName==="button"&&n.textContent===t).click();
- entry.click();assert(dialog.open,"open");assert(dialog.textContent.includes("補助字形図鑑"),"catalog");clickText("今日の10問を始める");
+ entry.click();assert(dialog.open,"open");assert(dialog.textContent.includes("補助字形図鑑"),"catalog");assert(dialog.textContent.includes("24 / 24 字根収録"),"all roots");assert(window.QuickShapeLab.coverage().patterns>=60,"expanded runtime dataset");clickText("今日の10問を始める");
  assert(dialog.textContent.includes("1 / 10"),"daily session");
  const first=nodes(dialog).find(n=>n.tagName==="button"&&n.className==="sl-option");assert(first,"daily options");first.click();const before=stored["quick-lab-shapes-v1"];first.click();assert(stored["quick-lab-shapes-v1"]===before,"no double answer");dialog.close();entry.click();assert(dialog.textContent.includes("1 / 10"),"resume daily");dialog.close();
  window.QuickShapeLab.showMistake({han:"晨",code:"AV"},"AK");assert(!bridge.hidden,"mistake link");assert(bridge.textContent.includes("女"),"specific V");bridge.children[0].click();
@@ -48,3 +49,11 @@ const smoke=function smoke(source,assert){
  return true;
 };
 test("shape lab modal, daily resume, targeted micro lesson and isolated storage",()=>smoke(src,assert.ok));
+
+test("curriculum coverage and data integrity",()=>{
+ const win={}; new Function("window",dataset+"\n"+fs.readFileSync(path.join(__dirname,"../data.js"),"utf8"))(win);
+ const shapes=win.QUICK_SHAPE_DATA, roots=win.QUICK_SHAPE_ROOTS, corpus=win.QUICK_DATA, byHan=new Map(corpus.map(x=>[x.han,x]));
+ assert.equal(new Set(shapes.map(s=>s.key)).size,24);assert.equal(shapes.filter(s=>s.kind==="basic").length,24);assert.equal(new Set(shapes.map(s=>s.id)).size,shapes.length);assert.ok(shapes.length>=60);
+ const slots=new Set();for(const s of shapes){assert.ok(roots[s.key]);assert.ok(s.kind==="basic"||s.kind==="auxiliary");assert.ok(s.source.startsWith("https://"));for(const e of s.examples){const id=e.han+":"+e.side;assert.ok(!slots.has(id),"duplicate "+id);slots.add(id);assert.equal(e.side==="first"?e.code[0]:e.code.at(-1),s.key);if(byHan.has(e.han))assert.equal(e.code,byHan.get(e.han).cangjie);}}
+ assert.ok(slots.size>=240);console.log("Shape Lab coverage:",shapes.length,"patterns,",slots.size,"example slots, 24 roots");
+});

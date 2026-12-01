@@ -1,4 +1,4 @@
-// Shape Lab curriculum v4: dictionary-checked endpoints, reference-only where no usable endpoint is available.
+// Shape Lab curriculum v4. See LEARNING.md for verification scope.
 window.QUICK_SHAPE_DATA=[
   {
     "id": "v-tail",
@@ -7140,10 +7140,10 @@ window.QUICK_SHAPE_DATA=[
     "key": "B",
     "label": "目の上側の囲み",
     "glyph": null,
-    "note": "目はBU。Bに当たる上側の形を、目全体と区別する。　単独字形の図は準備中。",
+    "note": "目はBU。Bに当たる上側の形を、目全体と区別する。　既存の強調図から対象筆画を抽出した表示。",
     "kind": "auxiliary",
-    "reviewStatus": "reference-associated",
-    "contextOnly": true,
+    "reviewStatus": "existing-highlight-extraction",
+    "contextOnly": false,
     "examples": [
       {
         "han": "目",
@@ -7218,7 +7218,15 @@ window.QUICK_SHAPE_DATA=[
       "W"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/b",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "asset": {
+      "id": "b-eye",
+      "sourceCharacter": "睡",
+      "side": "first",
+      "sourceFile": "quick/stroke-parts-extra.svg",
+      "viewBox": "28 141 395 739",
+      "verification": "existing-highlight-extraction"
+    }
   },
   {
     "id": "b-flat",
@@ -7420,10 +7428,10 @@ window.QUICK_SHAPE_DATA=[
     "key": "C",
     "label": "金系の左右の点",
     "glyph": null,
-    "note": "小の末尾などの二点。小全体はNC。　単独字形の図は準備中。",
+    "note": "小の末尾などの二点。小全体はNC。　既存の強調図から対象筆画を抽出した表示。",
     "kind": "auxiliary",
-    "reviewStatus": "reference-associated",
-    "contextOnly": true,
+    "reviewStatus": "existing-highlight-extraction",
+    "contextOnly": false,
     "examples": [
       {
         "han": "小",
@@ -7456,17 +7464,25 @@ window.QUICK_SHAPE_DATA=[
       "Y"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/c",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "asset": {
+      "id": "c-lower-dots",
+      "sourceCharacter": "小",
+      "side": "last",
+      "sourceFile": "quick/stroke-parts-extra.svg",
+      "viewBox": "72 309 918 417",
+      "verification": "existing-highlight-extraction"
+    }
   },
   {
     "id": "d-stem",
     "key": "D",
     "label": "木の幹・鉤を含む形",
     "glyph": null,
-    "note": "子・好・學の末尾に現れる木系の部分。　単独字形の図は準備中。",
+    "note": "子・好・學の末尾に現れる木系の部分。　既存の強調図から対象筆画を抽出した表示。",
     "kind": "auxiliary",
-    "reviewStatus": "reference-associated",
-    "contextOnly": true,
+    "reviewStatus": "existing-highlight-extraction",
+    "contextOnly": false,
     "examples": [
       {
         "han": "好",
@@ -7523,7 +7539,15 @@ window.QUICK_SHAPE_DATA=[
       "M"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/d",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "asset": {
+      "id": "d-stem",
+      "sourceCharacter": "好",
+      "side": "last",
+      "sourceFile": "quick/stroke-parts.svg",
+      "viewBox": "375 297 658 673",
+      "verification": "existing-highlight-extraction"
+    }
   },
   {
     "id": "d-rotated",
@@ -7582,10 +7606,10 @@ window.QUICK_SHAPE_DATA=[
     "key": "E",
     "label": "交差する水系の部品",
     "glyph": null,
-    "note": "叉などの先頭、又系の交差部分。　単独字形の図は準備中。",
+    "note": "叉などの先頭、又系の交差部分。　既存の強調図から対象筆画を抽出した表示。",
     "kind": "auxiliary",
-    "reviewStatus": "reference-associated",
-    "contextOnly": true,
+    "reviewStatus": "existing-highlight-extraction",
+    "contextOnly": false,
     "examples": [
       {
         "han": "叉",
@@ -7644,7 +7668,15 @@ window.QUICK_SHAPE_DATA=[
       "H"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/e",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "asset": {
+      "id": "e-cross",
+      "sourceCharacter": "叉",
+      "side": "first",
+      "sourceFile": "quick/stroke-parts-extra.svg",
+      "viewBox": "66 92 994 855",
+      "verification": "existing-highlight-extraction"
+    }
   },
   {
     "id": "e-bottom",
@@ -7838,10 +7870,10 @@ window.QUICK_SHAPE_DATA=[
     "key": "G",
     "label": "王・里の土系の部分",
     "glyph": null,
-    "note": "王や里を構成する土系の形。　単独字形の図は準備中。",
+    "note": "王や里を構成する土系の形。　既存の強調図から対象筆画を抽出した表示。",
     "kind": "auxiliary",
-    "reviewStatus": "reference-associated",
-    "contextOnly": true,
+    "reviewStatus": "existing-highlight-extraction",
+    "contextOnly": false,
     "examples": [
       {
         "han": "裡",
@@ -7905,7 +7937,15 @@ window.QUICK_SHAPE_DATA=[
       "W"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/g",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "asset": {
+      "id": "g-variant",
+      "sourceCharacter": "理",
+      "side": "last",
+      "sourceFile": "quick/stroke-parts-extra.svg",
+      "viewBox": "238 506 792 405",
+      "verification": "existing-highlight-extraction"
+    }
   },
   {
     "id": "h-derived",
@@ -8586,10 +8626,10 @@ window.QUICK_SHAPE_DATA=[
     "key": "O",
     "label": "人系の払いと横画",
     "glyph": null,
-    "note": "知・氣の先頭にある人系の形。　単独字形の図は準備中。",
+    "note": "知・氣の先頭にある人系の形。　既存の強調図から対象筆画を抽出した表示。",
     "kind": "auxiliary",
-    "reviewStatus": "reference-associated",
-    "contextOnly": true,
+    "reviewStatus": "existing-highlight-extraction",
+    "contextOnly": false,
     "examples": [
       {
         "han": "知",
@@ -8631,7 +8671,15 @@ window.QUICK_SHAPE_DATA=[
       "Q"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/o",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "asset": {
+      "id": "o-slash-horizontal",
+      "sourceCharacter": "知",
+      "side": "first",
+      "sourceFile": "quick/stroke-parts.svg",
+      "viewBox": "96 44 494 444",
+      "verification": "existing-highlight-extraction"
+    }
   },
   {
     "id": "o-right",
@@ -9191,10 +9239,10 @@ window.QUICK_SHAPE_DATA=[
     "key": "S",
     "label": "短い折れを持つ尸系の形",
     "glyph": null,
-    "note": "刀・分・成などの折れ形。　単独字形の図は準備中。",
+    "note": "刀・分・成などの折れ形。　既存の強調図から対象筆画を抽出した表示。",
     "kind": "auxiliary",
-    "reviewStatus": "reference-associated",
-    "contextOnly": true,
+    "reviewStatus": "existing-highlight-extraction",
+    "contextOnly": false,
     "examples": [
       {
         "han": "刀",
@@ -9282,7 +9330,15 @@ window.QUICK_SHAPE_DATA=[
       "L"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/s",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "asset": {
+      "id": "s-short",
+      "sourceCharacter": "動",
+      "side": "last",
+      "sourceFile": "quick/stroke-parts-extra.svg",
+      "viewBox": "504 308 493 689",
+      "verification": "existing-highlight-extraction"
+    }
   },
   {
     "id": "s-overlap",
@@ -9773,10 +9829,10 @@ window.QUICK_SHAPE_DATA=[
     "key": "V",
     "label": "女の角度を変えた形",
     "glyph": null,
-    "note": "以・收などの先頭に現れる女系の折れ形。　単独字形の図は準備中。",
+    "note": "以・收などの先頭に現れる女系の折れ形。　既存の強調図から対象筆画を抽出した表示。",
     "kind": "auxiliary",
-    "reviewStatus": "reference-associated",
-    "contextOnly": true,
+    "reviewStatus": "existing-highlight-extraction",
+    "contextOnly": false,
     "examples": [
       {
         "han": "以",
@@ -9807,7 +9863,15 @@ window.QUICK_SHAPE_DATA=[
       "I"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/v",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "asset": {
+      "id": "v-angled",
+      "sourceCharacter": "收",
+      "side": "first",
+      "sourceFile": "quick/stroke-parts-extra.svg",
+      "viewBox": "73 270 335 492",
+      "verification": "existing-highlight-extraction"
+    }
   },
   {
     "id": "v-mouse",

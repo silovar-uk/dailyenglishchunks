@@ -268,7 +268,7 @@ document.addEventListener("keydown",e=>{if(!dialog.open||e.isComposing||e.altKey
  if(session.answer===null&&q){const val=/^[1-4]$/.test(k)?q.options[Number(k)-1]:q.type!=="reverse"&&q.options.includes(k)?k:null;if(val){e.preventDefault();e.stopImmediatePropagation();answer(val);return}}}
  if(/^[a-z0-9]$/i.test(e.key)||e.key==="Backspace"){e.stopImmediatePropagation()}},true);
 const entry=button("✦ 字形ラボ",open);entry.id="shapeLabEntry";entry.append(el("small","","補助字形クイズ・図鑑・苦手攻略"));const nav=document.getElementById("quickLearningNav");nav?.after(entry);
-const bridge=el("div");bridge.id="shapeLabMistake";bridge.hidden=true;document.getElementById("next")?.before(bridge);
+const bridge=el("div");bridge.id="shapeLabMistake";bridge.hidden=true;const nextButton=document.getElementById("next");nextButton?.after(bridge);
 function clearMistake(){bridge.hidden=true;bridge.replaceChildren()}
 function showMistake(q,input){clearMistake();if(!q||q.code.length!==2)return;const matches=[];for(const [i,side] of [[0,"first"],[1,"last"]])if(input[i]!==q.code[i])for(const s of shapes)if(s.key===q.code[i]&&s.examples.some(x=>x.han===q.han&&x.side===side))matches.push(s);
  for(const s of [...new Set(matches)]){const n=microQuestions(s,q.han).length;if(n)bridge.append(button("✦ "+ROOTS[s.key]+"の「"+s.label+"」だけ"+n+"問練習",()=>micro(s.id,q.han)))}

@@ -45,6 +45,7 @@ const smoke=function smoke(source,assert){
  assert(stored["quick-lab-v1"]==="legacy","legacy data unchanged");
  entry.click();assert(dialog.textContent.includes("1 / 10"),"daily session restored");dialog.close();
  window.QuickShapeLab.clearMistake();assert(bridge.hidden,"clear bridge");
+ entry.click();clickText("中断");const cv=window.QuickShapeLab.coverage();assert(cv.materials>=1000,"material target");assert(cv.quizPatterns>=100,"quiz pattern target");assert(cv.comparison>=20,"contrast count");clickText("似た形を見分ける（"+cv.comparison+"問）");assert(dialog.textContent.includes("似た字形を見分けよう"),"contrast prompt");const contrast=nodes(dialog).filter(n=>n.tagName==="button"&&n.className==="sl-option");assert(contrast.length===2,"two choices");contrast[0].click();assert(dialog.textContent.includes("次の問題"),"comparison feedback");dialog.close();
  window.QuickShapeLab.showMistake({han:"龘",code:"YP"},"MP");assert(bridge.textContent.includes("字形ラボ"),"unknown mapping fallback");
  return true;
 };
@@ -53,7 +54,7 @@ test("shape lab modal, daily resume, targeted micro lesson and isolated storage"
 test("curriculum coverage and data integrity",()=>{
  const win={}; new Function("window",dataset+"\n"+fs.readFileSync(path.join(__dirname,"../data.js"),"utf8"))(win);
  const shapes=win.QUICK_SHAPE_DATA, roots=win.QUICK_SHAPE_ROOTS, corpus=win.QUICK_DATA, byHan=new Map(corpus.map(x=>[x.han,x]));
- assert.equal(new Set(shapes.map(s=>s.key)).size,24);assert.equal(shapes.filter(s=>s.kind==="basic").length,24);assert.equal(new Set(shapes.map(s=>s.id)).size,shapes.length);assert.ok(shapes.length>=100);assert.ok(shapes.filter(s=>!s.referenceOnly).length>=90);assert.ok(shapes.filter(s=>s.referenceOnly).every(s=>s.contextOnly&&!s.examples.length));assert.ok(shapes.filter(s=>s.contextOnly&&!s.referenceOnly).every(s=>s.examples.length>0));
+ assert.equal(new Set(shapes.map(s=>s.key)).size,24);assert.equal(shapes.filter(s=>s.kind==="basic").length,24);assert.equal(new Set(shapes.map(s=>s.id)).size,shapes.length);assert.ok(shapes.length>=100);assert.ok(shapes.filter(s=>!s.referenceOnly).length>=100);assert.ok(shapes.filter(s=>s.referenceOnly).every(s=>s.contextOnly&&!s.examples.length));assert.ok(shapes.filter(s=>s.contextOnly&&!s.referenceOnly).every(s=>s.examples.length>0));
  const slots=new Set();for(const s of shapes){assert.ok(roots[s.key]);assert.ok(s.kind==="basic"||s.kind==="auxiliary");assert.ok(s.source.startsWith("https://"));for(const e of s.examples){const id=e.han+":"+e.side;assert.ok(!slots.has(id),"duplicate "+id);slots.add(id);assert.equal(e.side==="first"?e.code[0]:e.code.at(-1),s.key);if(byHan.has(e.han))assert.equal(e.code,byHan.get(e.han).cangjie);}}
- assert.ok(slots.size>=500);console.log("Shape Lab coverage:",shapes.length,"patterns,",slots.size,"example slots, 24 roots");
+ assert.ok(slots.size>=690);const sprite=fs.readFileSync(path.join(__dirname,"../shape-lab-parts.svg"),"utf8");for(const s of shapes.filter(x=>x.asset)){assert.ok(sprite.includes('id="'+s.asset.id+'"'));assert.equal(s.contextOnly,false);}console.log("Shape Lab coverage:",shapes.length,"patterns,",slots.size,"example slots, 24 roots");
 });

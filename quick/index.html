@@ -1020,8 +1020,8 @@ $("course").onchange=()=>{course=$("course").value;$("scenePicker").classList.to
 $("scene").onchange=()=>{scene=$("scene").value;savePrefs();build()};
 $("modeAll").onclick=()=>{review=false;savePrefs();build()};$("modeReview").onclick=()=>{review=true;savePrefs();build()};
 $("reset").onclick=()=>{if(confirm("Quick Labの学習記録を消去しますか？")){stats={};persist();build()}};
-$("typeInput").addEventListener("input",e=>{if(!done){const before=typed;typed=e.target.value.toUpperCase().replace(/[^A-Z]/g,"").slice(0,current()?.code.length||2);slots();if(typed!==before)quickSfx.play(typed.length<before.length?"erase":typed.length===2?"second":"tap")}});
+$("typeInput").addEventListener("input",e=>{if(!done){const before=typed;typed=e.target.value.toUpperCase().replace(/[^A-WY]/g,"").slice(0,current()?.code.length||2);if(typed!==before)$("hintBox").classList.add("hidden");slots();if(typed!==before)quickSfx.play(typed.length<before.length?"erase":typed.length===2?"second":"tap")}});
 document.addEventListener("keydown",e=>{if(e.isComposing||e.target.closest("#quickAnatomy,#shapeLabDialog"))return;if(e.target===$("typeInput")){if(e.key==="Enter"){e.preventDefault();done?next():check()}return}if(e.altKey||e.metaKey||e.ctrlKey||e.target.closest("input,textarea,select,[contenteditable=true]"))return;if(e.target.closest("button")&&!e.target.closest("#keyboard"))return;if(e.key==="Enter"){e.preventDefault();done?next():check()}else if(e.key==="Backspace"){e.preventDefault();erase()}else if(/^[a-z]$/i.test(e.key)){e.preventDefault();append(e.key.toUpperCase())}});
 $("triviaCount").textContent=TRIVIA.length+"の豆知識";build();showTrivia(dailyTrivia(),"今日の香港豆知識");
 window.QuickShapeLabSound=good=>quickSfx.answer(good,0);
-</script><script src="./shape-lab-data.js?v=20261201-9"></script><script src="./shape-lab.js?v=20261201-9"></script></body></html>
+</script><script src="./shape-lab-data.js?v=20261201-10"></script><script src="./shape-lab.js?v=20261201-10"></script></body></html>

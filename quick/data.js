@@ -4555,4 +4555,17 @@ window.QUICK_DATA = [
   "pronunciationSource": "https://github.com/rime/rime-cantonese/blob/main/jyut6ping3.chars.dict.yaml",
   "reviewStatus": "dictionary-checked-not-native-reviewed"
 }
+,
+{
+  "han": "齊",
+  "code": "YX",
+  "cangjie": "YX",
+  "meaning": "揃う・一緒",
+  "group": "daily",
+  "shape": "齊（難字）",
+  "firstShape": "卜",
+  "lastShape": "難",
+  "explain": "難字の特例。卜難（YX）。一齊＝一緒に。",
+  "source": "https://www.hkcards.com/cj/cj-char-%E9%BD%8A.html"
+}
 ];

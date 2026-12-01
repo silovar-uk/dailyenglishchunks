@@ -162,6 +162,24 @@ const css=el("style");css.textContent=`
 #shapeLabDialog .sl-review-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;border-top:1px solid #334961;padding:8px 0}
 #shapeLabDialog .sl-review-row button{font-size:12px;padding:6px 9px}
 @media(min-width:460px){#shapeLabDialog .sl-atlas-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#shapeLabDialog .sl-atlas-roots{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* Phase 5-4: avoid clipped text and nested scrolling; respect zoom and short screens. */
+#shapeLabDialog{height:min(850px,100dvh);max-height:100dvh}
+#shapeLabDialog .sl-body{min-width:0;scroll-padding-block:12px;overflow-x:hidden}
+#shapeLabDialog .sl-header{gap:8px}
+#shapeLabDialog .sl-title{min-width:0;overflow-wrap:anywhere;line-height:1.35}
+#shapeLabDialog .sl-header button{flex-shrink:0}
+#shapeLabDialog .sl-footer{min-width:0}
+#shapeLabDialog .sl-footer .sl-controls>*{min-width:0}
+#shapeLabDialog .sl-card,#shapeLabDialog .sl-atlas-tile{overflow-wrap:anywhere}
+#shapeLabDialog .sl-glyph{max-width:100%;flex-shrink:0}
+#shapeLabDialog .sl-option{min-width:0}
+#shapeLabDialog .sl-option-result{position:static;display:block;margin-top:2px;font-size:11px;line-height:1.2}
+#shapeLabDialog .sl-details summary:focus-visible{outline:3px solid var(--sl-focus);outline-offset:2px}
+#shapeLabDialog .sl-atlas-root,#shapeLabDialog .sl-atlas-filter button{min-width:0}
+#shapeLabDialog .sl-footer .sl-result-summary{max-height:24dvh;overflow:auto}
+@media(max-height:500px){#shapeLabDialog .sl-header{padding-block:4px}#shapeLabDialog .sl-header button{min-height:44px}#shapeLabDialog .sl-question .sl-glyph{height:62px;font-size:56px}#shapeLabDialog .sl-question .sl-glyph svg{width:60px;height:60px}#shapeLabDialog .sl-footer{gap:3px}}
+@media(max-width:300px){#shapeLabDialog .sl-atlas-roots{grid-template-columns:repeat(3,minmax(0,1fr))}#shapeLabDialog .sl-atlas-filter{grid-template-columns:repeat(2,minmax(0,1fr))}#shapeLabDialog .sl-example-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 `;document.head.append(css);
 const dialog=el("dialog");dialog.id="shapeLabDialog";dialog.setAttribute("aria-label","字形ラボ");
 const header=el("div","sl-header"),body=el("div","sl-body"),footer=el("div","sl-footer");footer.hidden=true;dialog.append(header,body,footer);document.body.append(dialog);
@@ -195,8 +213,8 @@ function base(title){quizDOM=null;header.replaceChildren(el("h2","sl-title",titl
 function setFooter(...nodes){footer.replaceChildren(...nodes);footer.hidden=false;}
 function details(label,...nodes){const d=el("details","sl-details"),summary=el("summary","",label),content=el("div","sl-detail-content");content.append(...nodes);d.append(summary,content);return d;}
 function labNav(active){const n=el("nav","sl-nav");n.setAttribute("aria-label","字形ラボの主要画面");for(const [key,label,fn] of [["home","練習",home],["atlas","図鑑",showAtlas],["analysis","記録",showAnalysis]]){const b=button(label,fn);if(key===active)b.setAttribute("aria-current","page");n.append(b)}setFooter(n);}
-function open(){if(!dialog.open){opener=document.activeElement;dialog.showModal()}if(session)renderQuestion();else home()}
-dialog.addEventListener("close",()=>{if(session?.micro){session=suspended;suspended=null}opener?.focus?.({preventScroll:true})});
+function open(){if(!dialog.open){opener=document.activeElement;window.QuickBeforeShapeLab?.();dialog.showModal()}if(session)renderQuestion();else home()}
+dialog.addEventListener("close",()=>{if(session?.micro){session=suspended;suspended=null}if(opener?.isConnected!==false)opener?.focus?.({preventScroll:true});else entry?.focus?.({preventScroll:true})});
 function makeQ(shape,type="recognize",example=null){
  if(shape.referenceOnly)return null;
  if(!standalone(shape)){if(type!=="apply"&&type!=="context"){example=contextFor(shape)||exampleFor(shape);type=assetFor(shape,example)?"context":"apply"}if(type==="context"&&!assetFor(shape,example))type="apply";if(!example)example=exampleFor(shape);if(!example)return null;}
@@ -227,7 +245,7 @@ function startDaily(kind="daily",returnTo=null){
 function start(questions,micro,mode="daily",returnTo=null){questions=questions.filter(Boolean);if(!questions.length){(returnTo||home)();return}session={questions,index:0,correct:0,unassisted:0,answer:null,helped:false,micro,mode,returnTo};renderQuestion()}
 function leaveSession(){const se=session;if(se?.micro){dialog.close();return}session=null;(se?.returnTo||home)()}
 function microQuestions(s,avoid=""){if(s.referenceOnly)return [];if(standalone(s)){const ex=exampleFor(s,avoid),qs=[makeQ(s),makeQ(s,"reverse")];if(ex)qs.push(makeQ(s,"apply",ex));return qs.filter(Boolean)}const candidates=random(s.examples.filter(e=>e.han!==avoid));const distinct=[...new Map(candidates.map(e=>[e.han,e])).values()];return distinct.slice(0,3).map((e,i)=>makeQ(s,i===0&&assetFor(s,e)?"context":"apply",e)).filter(Boolean)}
-function micro(id,avoid=""){const s=byId.get(id);if(!s)return;const qs=microQuestions(s,avoid);if(!qs.length)return;if(!dialog.open){opener=document.activeElement;dialog.showModal()}if(session&&!session.micro)suspended=session;start(qs,true)}
+function micro(id,avoid=""){const s=byId.get(id);if(!s)return;const qs=microQuestions(s,avoid);if(!qs.length)return;if(!dialog.open){opener=document.activeElement;window.QuickBeforeShapeLab?.();dialog.showModal()}if(session&&!session.micro)suspended=session;start(qs,true)}
 function home(){view="home";selected=null;base("字形ラボ");
  const cov=coverage(),mastered=quizShapes.filter(s=>get(s.id).level>=3).length,dueCount=quizShapes.filter(due).length,intro=el("div","sl-card sl-hero"),meter=el("div","sl-meter"),fill=el("b");fill.style.width=(mastered/Math.max(1,cov.quizPatterns)*100)+"%";meter.setAttribute("role","progressbar");meter.setAttribute("aria-label","Lv.3以上の字形");meter.setAttribute("aria-valuemin","0");meter.setAttribute("aria-valuemax",String(cov.quizPatterns));meter.setAttribute("aria-valuenow",String(mastered));meter.append(fill);
  append(intro,el("div","sl-kicker","今日のおすすめ"),el("h2","","字形を覚える"),text("10問 · 補助字形と字根をつなげる"),button("今日の10問を始める",()=>startDaily(),"sl-primary"),text("習熟 Lv.3以上 "+mastered+" / "+cov.quizPatterns+" 系統 · 復習 "+dueCount+"件"),meter);body.append(intro);
@@ -326,7 +344,7 @@ function showMistake(q,input){clearMistake();if(!q||q.code.length!==2)return;con
  if(!bridge.children.length){bridge.append(button("✦ 字形ラボで補助字形を確認",open))}
  bridge.hidden=false;
 }
-window.QuickShapeLab={open,showMistake,clearMistake,version:7,coverage};
+window.QuickShapeLab={open,showMistake,clearMistake,version:8,coverage};
 })(window.QUICK_SHAPE_DATA||[
   {
     "id": "v-tail",

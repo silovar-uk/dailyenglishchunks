@@ -1,4 +1,4 @@
-// Shape Lab curriculum v3: reference-only cards are not counted as quizzes; contextual cards use real endpoint examples.
+// Shape Lab curriculum v4: dictionary-checked endpoints, reference-only where no usable endpoint is available.
 window.QUICK_SHAPE_DATA=[
   {
     "id": "v-tail",
@@ -83,6 +83,162 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "辰",
+        "side": "last",
+        "code": "MMMV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%BE%B0.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "衣",
+        "side": "last",
+        "code": "YHV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%A1%A3.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "長",
+        "side": "last",
+        "code": "SMV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%95%B7.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "良",
+        "side": "last",
+        "code": "IAV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%89%AF.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "銀",
+        "side": "last",
+        "code": "CAV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%8A%80.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "根",
+        "side": "last",
+        "code": "DAV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%A0%B9.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "很",
+        "side": "last",
+        "code": "HOAV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BE%88.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "展",
+        "side": "last",
+        "code": "STV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%B1%95.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "衷",
+        "side": "last",
+        "code": "JLHV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%A1%B7.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "張",
+        "side": "last",
+        "code": "NSMV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BC%B5.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "還",
+        "side": "last",
+        "code": "YWLV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%82%84.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "震",
+        "side": "last",
+        "code": "MBMMV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%9C%87.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -326,6 +482,71 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "沿",
+        "side": "first",
+        "code": "ECR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B2%BF.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "溪",
+        "side": "first",
+        "code": "EBVK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%BA%AA.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "塗",
+        "side": "first",
+        "code": "EDG",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%A1%97.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "淺",
+        "side": "first",
+        "code": "EII",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B7%BA.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "浮",
+        "side": "first",
+        "code": "EBND",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B5%AE.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -492,6 +713,32 @@ window.QUICK_SHAPE_DATA=[
           "shape": "legacy-association",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "照",
+        "side": "last",
+        "code": "ARF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%85%A7.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "鳥",
+        "side": "last",
+        "code": "HAYF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%B3%A5.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -819,6 +1066,19 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "千",
+        "side": "first",
+        "code": "HJ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8D%83.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -1090,6 +1350,58 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "庫",
+        "side": "first",
+        "code": "IJWJ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BA%AB.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "床",
+        "side": "first",
+        "code": "ID",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BA%8A.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "庭",
+        "side": "first",
+        "code": "INKG",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BA%AD.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "底",
+        "side": "first",
+        "code": "IHPM",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BA%95.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -1173,6 +1485,71 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "安",
+        "side": "first",
+        "code": "JV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%AE%89.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "空",
+        "side": "first",
+        "code": "JCM",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%A9%BA.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "宋",
+        "side": "first",
+        "code": "JD",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%AE%8B.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "室",
+        "side": "first",
+        "code": "JMIG",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%AE%A4.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "密",
+        "side": "first",
+        "code": "JPHU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%AF%86.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -1350,6 +1727,32 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "九",
+        "side": "first",
+        "code": "KN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%B9%9D.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "希",
+        "side": "first",
+        "code": "KKLB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%B8%8C.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -1444,6 +1847,45 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "引",
+        "side": "last",
+        "code": "NL",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BC%95.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "川",
+        "side": "last",
+        "code": "LLL",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%B7%9D.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "介",
+        "side": "last",
+        "code": "OLL",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BB%8B.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -1665,6 +2107,58 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "丁",
+        "side": "last",
+        "code": "MN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%B8%81.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "了",
+        "side": "last",
+        "code": "NN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BA%86.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "予",
+        "side": "last",
+        "code": "NINN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BA%88.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "判",
+        "side": "last",
+        "code": "FQLN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%88%A4.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -1759,6 +2253,32 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "仁",
+        "side": "first",
+        "code": "OMM",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BB%81.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "仔",
+        "side": "first",
+        "code": "OND",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BB%94.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -1881,6 +2401,32 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "化",
+        "side": "last",
+        "code": "OP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8C%96.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "尼",
+        "side": "last",
+        "code": "SP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%B0%BC.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -2384,6 +2930,97 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "追",
+        "side": "first",
+        "code": "YHRR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%BF%BD.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "逆",
+        "side": "first",
+        "code": "YTU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%80%86.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "巡",
+        "side": "first",
+        "code": "YVVV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%B7%A1.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "邏",
+        "side": "first",
+        "code": "YWLG",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%82%8F.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "遇",
+        "side": "first",
+        "code": "YWLB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%81%87.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "近",
+        "side": "first",
+        "code": "YHML",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%BF%91.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "通",
+        "side": "first",
+        "code": "YNIB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%80%9A.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -2555,6 +3192,32 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "只",
+        "side": "last",
+        "code": "RC",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8F%AA.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "穴",
+        "side": "last",
+        "code": "JC",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%A9%B4.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -2778,6 +3441,32 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "旱",
+        "side": "first",
+        "code": "AMJ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%97%B1.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "昨",
+        "side": "first",
+        "code": "AOS",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%98%A8.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -2927,6 +3616,32 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "肝",
+        "side": "first",
+        "code": "BMJ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%82%9D.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "肚",
+        "side": "first",
+        "code": "BG",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%82%9A.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -2988,6 +3703,32 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "鏡",
+        "side": "first",
+        "code": "CYTU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%8F%A1.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "釣",
+        "side": "first",
+        "code": "CPI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%87%A3.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -3181,6 +3922,32 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "困",
+        "side": "last",
+        "code": "WD",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%9B%B0.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "宋",
+        "side": "last",
+        "code": "JD",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%AE%8B.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -3220,6 +3987,32 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "永",
+        "side": "last",
+        "code": "INE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B0%B8.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "泉",
+        "side": "last",
+        "code": "HAE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B3%89.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -3419,6 +4212,19 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "圭",
+        "side": "first",
+        "code": "GG",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%9C%AD.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -3463,6 +4269,19 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "戒",
+        "side": "first",
+        "code": "IT",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%88%92.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -3601,6 +4420,19 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "古",
+        "side": "first",
+        "code": "JR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8F%A4.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -3784,6 +4616,58 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "弦",
+        "side": "first",
+        "code": "NYVI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BC%A6.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "張",
+        "side": "first",
+        "code": "NSMV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BC%B5.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "弱",
+        "side": "first",
+        "code": "NMNIM",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BC%B1.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "強",
+        "side": "first",
+        "code": "NILI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BC%B7.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -4049,6 +4933,58 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "念",
+        "side": "last",
+        "code": "OINP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BF%B5.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "忍",
+        "side": "last",
+        "code": "SIP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BF%8D.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "忽",
+        "side": "last",
+        "code": "PHP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BF%BD.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "感",
+        "side": "last",
+        "code": "IRP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%84%9F.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -4088,6 +5024,32 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "掰",
+        "side": "last",
+        "code": "HQCHQ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%8E%B0.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "摹",
+        "side": "last",
+        "code": "TAKQ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%91%B9.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -4776,6 +5738,45 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "吹",
+        "side": "first",
+        "code": "RNO",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%90%B9.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "句",
+        "side": "last",
+        "code": "PR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8F%A5.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "沾",
+        "side": "last",
+        "code": "EYR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B2%BE.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -4815,6 +5816,32 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "尺",
+        "side": "first",
+        "code": "SO",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%B0%BA.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "局",
+        "side": "first",
+        "code": "SSR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%B1%80.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -4893,6 +5920,58 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "出",
+        "side": "first",
+        "code": "UU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%87%BA.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "幽",
+        "side": "first",
+        "code": "UVII",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%B9%BD.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "峽",
+        "side": "first",
+        "code": "UKOO",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%B3%BD.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "出",
+        "side": "last",
+        "code": "UU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%87%BA.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -4987,6 +6066,32 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "安",
+        "side": "last",
+        "code": "JV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%AE%89.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "妻",
+        "side": "last",
+        "code": "JLV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%A6%BB.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -5081,6 +6186,45 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "男",
+        "side": "first",
+        "code": "WKS",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%94%B7.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "宙",
+        "side": "last",
+        "code": "JLW",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%AE%99.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "雷",
+        "side": "last",
+        "code": "MBW",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%9B%B7.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -5281,6 +6425,71 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "米",
+        "side": "first",
+        "code": "FD",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%B1%B3.html",
+        "verification": {
+          "code": "matched-local",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "堂",
+        "side": "first",
+        "code": "FBRG",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%A0%82.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "當",
+        "side": "first",
+        "code": "FBRW",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%95%B6.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "黨",
+        "side": "first",
+        "code": "FBRWF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%BB%A8.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "掌",
+        "side": "first",
+        "code": "FBRQ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%8E%8C.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -5309,6 +6518,71 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "歷",
+        "side": "first",
+        "code": "MHDM",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%AD%B7.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "曆",
+        "side": "first",
+        "code": "MHDA",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%9B%86.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "厚",
+        "side": "first",
+        "code": "MAND",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8E%9A.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "厭",
+        "side": "first",
+        "code": "MABK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8E%AD.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "厲",
+        "side": "first",
+        "code": "MTWB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8E%B2.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -5337,6 +6611,19 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "勿",
+        "side": "first",
+        "code": "PHH",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8B%BF.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -5497,6 +6784,71 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "孔",
+        "side": "last",
+        "code": "NDU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%AD%94.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "光",
+        "side": "last",
+        "code": "FMU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%85%89.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "記",
+        "side": "last",
+        "code": "YRSU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%A8%98.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "亮",
+        "side": "last",
+        "code": "YRBU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BA%AE.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "虎",
+        "side": "last",
+        "code": "YPHU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%99%8E.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -5603,6 +6955,32 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "久",
+        "side": "first",
+        "code": "NO",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%B9%85.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "夕",
+        "side": "first",
+        "code": "NI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%A4%95.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -5709,6 +7087,45 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "斗",
+        "side": "first",
+        "code": "YJ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%96%97.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "冬",
+        "side": "last",
+        "code": "HEY",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%86%AC.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "終",
+        "side": "last",
+        "code": "VFHEY",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%B5%82.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -5808,18 +7225,58 @@ window.QUICK_SHAPE_DATA=[
     "key": "B",
     "label": "横長の覆い形",
     "glyph": null,
-    "note": "平たくなった月系の覆い形。　単独字形の図は準備中。",
+    "note": "平たくなった月系の覆い形。　単独字形の図は準備中。漢字の字首・字末から練習できます。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
-    "examples": [],
+    "examples": [
+      {
+        "han": "罕",
+        "side": "first",
+        "code": "BCMJ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%BD%95.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "冗",
+        "side": "first",
+        "code": "BHN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%86%97.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "骨",
+        "side": "first",
+        "code": "BBB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%AA%A8.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      }
+    ],
     "confusable": [
       "J",
       "M",
       "Y"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/b",
-    "referenceOnly": true
+    "referenceOnly": false
   },
   {
     "id": "b-diagonal",
@@ -5841,6 +7298,58 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "炙",
+        "side": "first",
+        "code": "BF",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%82%99.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "豹",
+        "side": "first",
+        "code": "BHPI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%B1%B9.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "貓",
+        "side": "first",
+        "code": "BHTW",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%B2%93.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "貌",
+        "side": "first",
+        "code": "BHHAU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%B2%8C.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -5871,6 +7380,32 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "丫",
+        "side": "first",
+        "code": "CL",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%B8%AB.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "曾",
+        "side": "first",
+        "code": "CWA",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%9B%BE.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -5900,6 +7435,19 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "亦",
+        "side": "last",
+        "code": "YLNC",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BA%A6.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -5941,6 +7489,32 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "字",
+        "side": "last",
+        "code": "JND",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%AD%97.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "乎",
+        "side": "last",
+        "code": "HFD",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%B9%8E.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -6023,6 +7597,45 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "及",
+        "side": "last",
+        "code": "NHE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8F%8A.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "夏",
+        "side": "last",
+        "code": "MUHE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%A4%8F.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "級",
+        "side": "last",
+        "code": "VFNHE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%B4%9A.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -6064,6 +7677,71 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "求",
+        "side": "last",
+        "code": "IJE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B1%82.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "泰",
+        "side": "last",
+        "code": "QKE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B3%B0.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "康",
+        "side": "last",
+        "code": "ILE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BA%B7.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "黎",
+        "side": "last",
+        "code": "HHOE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%BB%8E.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "錄",
+        "side": "last",
+        "code": "CVNE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%8C%84.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -6079,7 +7757,7 @@ window.QUICK_SHAPE_DATA=[
     "key": "E",
     "label": "第5代で追加された水系の形",
     "glyph": null,
-    "note": "遲の内部などに現れる第5代追加形。速成の端に出ない場合は解剖資料として扱う。　単独字形の図は準備中。",
+    "note": "第5代で加わった水系の字形。遲・屬・犀などの内部に現れる。速成の字首・字末として適切な例を未確認のため図鑑専用。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -6234,18 +7912,71 @@ window.QUICK_SHAPE_DATA=[
     "key": "H",
     "label": "爪・斤に現れる竹の変形",
     "glyph": null,
-    "note": "竹から派生した形。析・返などの内部にも現れる。　単独字形の図は準備中。",
+    "note": "竹から派生した形。析・返などの内部にも現れる。　単独字形の図は準備中。漢字の字首・字末から練習できます。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
-    "examples": [],
+    "examples": [
+      {
+        "han": "后",
+        "side": "first",
+        "code": "HMR",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%90%8E.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "反",
+        "side": "first",
+        "code": "HE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8F%8D.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "爪",
+        "side": "first",
+        "code": "HLO",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%88%AA.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "斤",
+        "side": "first",
+        "code": "HML",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%96%A4.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      }
+    ],
     "confusable": [
       "N",
       "L",
       "I"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/h",
-    "referenceOnly": true
+    "referenceOnly": false
   },
   {
     "id": "i-full",
@@ -6304,18 +8035,123 @@ window.QUICK_SHAPE_DATA=[
     "key": "K",
     "label": "疒の内側に現れる大系の形",
     "glyph": null,
-    "note": "病・痛などの病だれを構成する大系の形。　単独字形の図は準備中。",
+    "note": "病だれ（疒）を構成する大系の形。病・痛などの字首はK。単独の図は準備中。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
-    "examples": [],
+    "examples": [
+      {
+        "han": "病",
+        "side": "first",
+        "code": "KMOB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%97%85.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "痛",
+        "side": "first",
+        "code": "KNIB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%97%9B.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "疾",
+        "side": "first",
+        "code": "KOK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%96%BE.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "症",
+        "side": "first",
+        "code": "KMYM",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%97%87.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "疲",
+        "side": "first",
+        "code": "KDHE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%96%B2.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "疫",
+        "side": "first",
+        "code": "KHNE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%96%AB.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "疤",
+        "side": "first",
+        "code": "KAU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%96%A4.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "疹",
+        "side": "first",
+        "code": "KOHH",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%96%B9.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      }
+    ],
     "confusable": [
       "I",
       "H",
       "Y"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/k",
-    "referenceOnly": true
+    "referenceOnly": false
   },
   {
     "id": "l-vertical-combo",
@@ -6389,6 +8225,97 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "衫",
+        "side": "first",
+        "code": "LHHH",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%A1%AB.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "褲",
+        "side": "first",
+        "code": "LIJJ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%A4%B2.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "被",
+        "side": "first",
+        "code": "LDHE",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%A2%AB.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "襪",
+        "side": "first",
+        "code": "LTWI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%A5%AA.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "補",
+        "side": "first",
+        "code": "LIJB",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%A3%9C.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "初",
+        "side": "first",
+        "code": "LSH",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%88%9D.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "袖",
+        "side": "first",
+        "code": "LLW",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%A2%96.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -6404,18 +8331,58 @@ window.QUICK_SHAPE_DATA=[
     "key": "M",
     "label": "折れを含む一系の形",
     "glyph": null,
-    "note": "羽・次などに現れる一系の折れ形。　単独字形の図は準備中。",
+    "note": "羽・刁などの末尾に現れる一系の折れ形。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
-    "examples": [],
+    "examples": [
+      {
+        "han": "刁",
+        "side": "last",
+        "code": "SM",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%88%81.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "羽",
+        "side": "last",
+        "code": "SMSIM",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%BE%BD.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "均",
+        "side": "last",
+        "code": "GPIM",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%9D%87.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      }
+    ],
     "confusable": [
       "N",
       "S",
       "L"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/m",
-    "referenceOnly": true
+    "referenceOnly": false
   },
   {
     "id": "m-stone",
@@ -6548,18 +8515,71 @@ window.QUICK_SHAPE_DATA=[
     "key": "N",
     "label": "下向きの弓系の折れ形",
     "glyph": null,
-    "note": "乞・乾などの末尾に現れる弓系の形。　単独字形の図は準備中。",
+    "note": "乞・乾などの末尾に現れる弓系の形。　単独字形の図は準備中。漢字の字首・字末から練習できます。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
-    "examples": [],
+    "examples": [
+      {
+        "han": "乞",
+        "side": "last",
+        "code": "ON",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%B9%9E.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "吃",
+        "side": "last",
+        "code": "RON",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%90%83.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "乾",
+        "side": "last",
+        "code": "JJON",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%B9%BE.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "亢",
+        "side": "last",
+        "code": "YHN",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BA%A2.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      }
+    ],
     "confusable": [
       "U",
       "V",
       "S"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/n",
-    "referenceOnly": true
+    "referenceOnly": false
   },
   {
     "id": "o-slash-horizontal",
@@ -6644,6 +8664,19 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "兆",
+        "side": "last",
+        "code": "LMUO",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%85%86.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -6685,6 +8718,58 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "尺",
+        "side": "last",
+        "code": "SO",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%B0%BA.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "夫",
+        "side": "last",
+        "code": "QO",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%A4%AB.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "失",
+        "side": "last",
+        "code": "HQO",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%A4%B1.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "瓜",
+        "side": "last",
+        "code": "HVIO",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%93%9C.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -6700,18 +8785,84 @@ window.QUICK_SHAPE_DATA=[
     "key": "P",
     "label": "心の下部の変形",
     "glyph": null,
-    "note": "心の下部形は恭・慕などに現れる。　単独字形の図は準備中。",
+    "note": "心の下部形は恭・慕などに現れる。　単独字形の図は準備中。漢字の字首・字末から練習できます。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
-    "examples": [],
+    "examples": [
+      {
+        "han": "恭",
+        "side": "last",
+        "code": "TCP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%81%AD.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "慕",
+        "side": "last",
+        "code": "TAKP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%85%95.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "舔",
+        "side": "last",
+        "code": "HRHKP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%88%94.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "添",
+        "side": "last",
+        "code": "EHKP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%B7%BB.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "忝",
+        "side": "last",
+        "code": "HKP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%BF%9D.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      }
+    ],
     "confusable": [
       "F",
       "I",
       "C"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/p",
-    "referenceOnly": true
+    "referenceOnly": false
   },
   {
     "id": "p-seven",
@@ -6759,18 +8910,71 @@ window.QUICK_SHAPE_DATA=[
     "key": "P",
     "label": "心系の折れ・払いの変形",
     "glyph": null,
-    "note": "包・隊などの構成要素の心系の形。　単独字形の図は準備中。",
+    "note": "包・隊などの構成要素の心系の形。　単独字形の図は準備中。漢字の字首・字末から練習できます。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
-    "examples": [],
+    "examples": [
+      {
+        "han": "切",
+        "side": "first",
+        "code": "PSH",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%88%87.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "世",
+        "side": "first",
+        "code": "PT",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%B8%96.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "也",
+        "side": "first",
+        "code": "PD",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%B9%9F.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "託",
+        "side": "last",
+        "code": "YRHP",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%A8%97.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      }
+    ],
     "confusable": [
       "S",
       "V",
       "N"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/p",
-    "referenceOnly": true
+    "referenceOnly": false
   },
   {
     "id": "q-main",
@@ -6825,6 +9029,19 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "羊",
+        "side": "last",
+        "code": "TQ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%BE%8A.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -6840,18 +9057,71 @@ window.QUICK_SHAPE_DATA=[
     "key": "Q",
     "label": "手の変形",
     "glyph": null,
-    "note": "看・那などに現れる手系の変形。　単独字形の図は準備中。",
+    "note": "看・那などに現れる手系の変形。　単独字形の図は準備中。漢字の字首・字末から練習できます。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
-    "examples": [],
+    "examples": [
+      {
+        "han": "年",
+        "side": "last",
+        "code": "OQ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%B9%B4.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "違",
+        "side": "last",
+        "code": "YDMQ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%81%95.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "偉",
+        "side": "last",
+        "code": "ODMQ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%81%89.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "降",
+        "side": "last",
+        "code": "NLHEQ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%99%8D.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      }
+    ],
     "confusable": [
       "H",
       "J",
       "L"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/q",
-    "referenceOnly": true
+    "referenceOnly": false
   },
   {
     "id": "s-top",
@@ -6991,6 +9261,19 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "力",
+        "side": "last",
+        "code": "KS",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%8A%9B.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -7043,6 +9326,58 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "長",
+        "side": "first",
+        "code": "SMV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%95%B7.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "耳",
+        "side": "first",
+        "code": "SJ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%80%B3.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "聊",
+        "side": "first",
+        "code": "SJHHL",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%81%8A.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "肆",
+        "side": "first",
+        "code": "SILQ",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%82%86.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -7058,18 +9393,32 @@ window.QUICK_SHAPE_DATA=[
     "key": "S",
     "label": "第5代追加の尸系変形",
     "glyph": null,
-    "note": "作・非・假などで用いられる第5代の形。　単独字形の図は準備中。",
+    "note": "第5代の尸系追加形。作の末尾Sを確認。非・假・面では内部にも現れる。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
-    "examples": [],
+    "examples": [
+      {
+        "han": "作",
+        "side": "last",
+        "code": "OOS",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BD%9C.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      }
+    ],
     "confusable": [
       "L",
       "M",
       "H"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/s",
-    "referenceOnly": true
+    "referenceOnly": false
   },
   {
     "id": "t-long",
@@ -7091,6 +9440,71 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "昔",
+        "side": "first",
+        "code": "TA",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%98%94.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "共",
+        "side": "first",
+        "code": "TC",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%85%B1.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "典",
+        "side": "first",
+        "code": "TBC",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%85%B8.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "巷",
+        "side": "first",
+        "code": "TCRU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%B7%B7.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "斯",
+        "side": "first",
+        "code": "TCHML",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%96%AF.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -7132,6 +9546,32 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "並",
+        "side": "first",
+        "code": "TTC",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%B8%A6.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "血",
+        "side": "last",
+        "code": "HBT",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%A1%80.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -7173,6 +9613,19 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "聯",
+        "side": "last",
+        "code": "SJVIT",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%81%AF.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -7247,6 +9700,19 @@ window.QUICK_SHAPE_DATA=[
           "shape": "reference-associated",
           "stroke": "not-checked"
         }
+      },
+      {
+        "han": "凹",
+        "side": "last",
+        "code": "SSU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%87%B9.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
       }
     ],
     "confusable": [
@@ -7262,18 +9728,45 @@ window.QUICK_SHAPE_DATA=[
     "key": "U",
     "label": "山の縦画を伸ばした形",
     "glyph": null,
-    "note": "逆・芻などの内部に現れる山系形。　単独字形の図は準備中。",
+    "note": "逆・芻などの内部に現れる山系形。　単独字形の図は準備中。漢字の字首・字末から練習できます。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
-    "examples": [],
+    "examples": [
+      {
+        "han": "逆",
+        "side": "last",
+        "code": "YTU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%80%86.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "芻",
+        "side": "last",
+        "code": "PUPU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%8A%BB.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      }
+    ],
     "confusable": [
       "L",
       "V",
       "N"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/u",
-    "referenceOnly": true
+    "referenceOnly": false
   },
   {
     "id": "v-angled",
@@ -7321,54 +9814,161 @@ window.QUICK_SHAPE_DATA=[
     "key": "V",
     "label": "鼠などの斜めの女系形",
     "glyph": null,
-    "note": "鼠・蠟などの構成要素に現れる形。　単独字形の図は準備中。",
+    "note": "鼠・蠟などの構成要素に現れる形。　単独字形の図は準備中。漢字の字首・字末から練習できます。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
-    "examples": [],
+    "examples": [
+      {
+        "han": "鼠",
+        "side": "last",
+        "code": "HXVYV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E9%BC%A0.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "蠟",
+        "side": "last",
+        "code": "LIVVV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E8%A0%9F.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "竄",
+        "side": "last",
+        "code": "JCHXV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E7%AB%84.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      }
+    ],
     "confusable": [
       "U",
       "S",
       "L"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/v",
-    "referenceOnly": true
+    "referenceOnly": false
   },
   {
     "id": "w-mother",
     "key": "W",
     "label": "母・每の田系の変形",
     "glyph": null,
-    "note": "母・每などを構成する田系の形。速成の中間に現れる場合もある。　単独字形の図は準備中。",
+    "note": "母・毋などに現れる田系の変形。母の原碼WYI、毋の原碼WJH。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
-    "examples": [],
+    "examples": [
+      {
+        "han": "母",
+        "side": "first",
+        "code": "WYI",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%AF%8D.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "毋",
+        "side": "first",
+        "code": "WJH",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%AF%8B.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      }
+    ],
     "confusable": [
       "A",
       "B",
       "R"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/w",
-    "referenceOnly": true
+    "referenceOnly": false
   },
   {
     "id": "y-turned",
     "key": "Y",
     "label": "卜を横向きにした形",
     "glyph": null,
-    "note": "文・亡などの上部に現れる卜系の変形。　単独字形の図は準備中。",
+    "note": "文・亡・充の字首に現れる卜系の形。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
-    "examples": [],
+    "examples": [
+      {
+        "han": "文",
+        "side": "first",
+        "code": "YK",
+        "source": "https://www.hkcards.com/cj/cj-char-%E6%96%87.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "亡",
+        "side": "first",
+        "code": "YV",
+        "source": "https://www.hkcards.com/cj/cj-char-%E4%BA%A1.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      },
+      {
+        "han": "充",
+        "side": "first",
+        "code": "YIHU",
+        "source": "https://www.hkcards.com/cj/cj-char-%E5%85%85.html",
+        "verification": {
+          "code": "matched-rime5",
+          "shape": "reference-associated",
+          "stroke": "not-checked"
+        },
+        "codeSource": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml",
+        "shapeSource": "https://www.cangjieworkbook.com/ja/reference/radicals"
+      }
+    ],
     "confusable": [
       "I",
       "M",
       "H"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/y",
-    "referenceOnly": true
+    "referenceOnly": false
   }
 ];
 window.QUICK_SHAPE_ROOTS={"A":"日","B":"月","C":"金","D":"木","E":"水","F":"火","G":"土","H":"竹","I":"戈","J":"十","K":"大","L":"中","M":"一","N":"弓","O":"人","P":"心","Q":"手","R":"口","S":"尸","T":"廿","U":"山","V":"女","W":"田","Y":"卜"};

@@ -7,9 +7,9 @@ const button=(label,fn,cls="")=>{const n=el("button",cls,label);n.type="button";
 const append=(parent,...nodes)=>{parent.append(...nodes);return parent};
 const random=(a)=>{const b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 const localDay=(offset=0)=>{let d=new Date();d.setDate(d.getDate()+offset);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-let progress={},storageOK=true;
-try{const parsed=JSON.parse(localStorage.getItem(KEY)||"{}");if(parsed&&parsed.version===1&&parsed.items&&typeof parsed.items==="object")for(const [id,p] of Object.entries(parsed.items)){if(byId.has(id)&&p&&typeof p==="object")progress[id]=p}}catch{storageOK=false}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({version:1,items:progress}));storageOK=true}catch{storageOK=false}};
+let progress={},storageOK=true,exposed=new Set();
+try{const parsed=JSON.parse(localStorage.getItem(KEY)||"{}");if(parsed&&parsed.version===1&&parsed.items&&typeof parsed.items==="object")for(const [id,p] of Object.entries(parsed.items)){if(byId.has(id)&&p&&typeof p==="object")progress[id]=p}if(Array.isArray(parsed?.exposed))for(const h of parsed.exposed)if(typeof h==="string")exposed.add(h);for(const p of Object.values(progress))for(const h of Array.isArray(p.seen)?p.seen:[])exposed.add(h)}catch{storageOK=false}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({version:1,items:progress,exposed:[...exposed]}));storageOK=true}catch{storageOK=false}};
 const get=id=>progress[id]||{attempts:0,wins:0,level:0,seen:[],confusion:{},due:"",direct:false,applied:false};
 const due=s=>{let p=get(s.id);return p.attempts>0&&p.due<=localDay()};
 const newShape=s=>!get(s.id).attempts;
@@ -18,12 +18,14 @@ function update(q,answer,helped){
  const s=q.shape,p={...get(s.id)},good=answer===q.correct,day=localDay(),priorDay=p.lastDay,priorDue=p.due;
  const seen=new Set(Array.isArray(p.seen)?p.seen:[]);
  const fresh=q.example&&!seen.has(q.example.han);
+ const format=q.type==="apply"&&q.challenge?"transfer":q.type;const formats={...(p.formats||{})}, f={attempts:0,correct:0,unassisted:0,...formats[format]};f.attempts++;if(good){f.correct++;if(!helped)f.unassisted++;}formats[format]=f;p.formats=formats;
  if(q.example&&q.type==="apply")seen.add(q.example.han);
  p.seen=[...seen];p.attempts=(p.attempts||0)+1;p.wins=(p.wins||0)+Number(good);
- p.confusion={...(p.confusion||{})};
- if(!good){const mistaken=q.type==="reverse"?byId.get(answer)?.key:answer;if(mistaken)p.confusion[mistaken]=(p.confusion[mistaken]||0)+1;p.level=Math.min(p.level||0,1);p.due=day}
+ p.confusion={...(p.confusion||{})};p.weak={...(p.weak||{})};
+ if(!good){const mistaken=q.type==="reverse"?byId.get(answer)?.key:answer;if(mistaken){p.confusion[mistaken]=(p.confusion[mistaken]||0)+1;p.weak[mistaken]=(p.weak[mistaken]||0)+1;}p.level=Math.min(p.level||0,1);p.due=day}
  else if(helped){p.level=Math.max(1,p.level||0);p.due=day}
  else{
+  if(q.type==="contrast"){const other=q.pair.a.id===s.id?q.pair.b.key:q.pair.a.key;p.weak[other]=Math.max(0,(p.weak[other]??p.confusion[other]??0)-1);}
   if(q.type==="recognize"||q.type==="reverse"||q.type==="context"||q.type==="contrast")p.direct=true;
   if(q.type==="apply"&&fresh)p.applied=true;
   let l=p.direct?2:1;
@@ -94,7 +96,15 @@ const standalone=s=>!s.contextOnly&&!s.referenceOnly;
 const quizShapes=shapes.filter(s=>!s.referenceOnly);
 const contrastPairs=[["u-hook","v-bend","右端が上に返る形と、折れて止まる形を比べる。"],["b-cover","j-roof","屋根の上の点の有無を見分ける。"],["m-cliff","i-roof","屋根に点が付くかを見分ける。"],["e-water","p-heart","さんずいとりっしんべんの点・縦画の配置を区別する。"],["basic-a","b-eye","日と目の上側に現れる囲みを区別する。"],["h-slash","i-dot","左払いと点を区別する。"],["l-vertical","n-hook","縦画と末尾の鉤を区別する。"],["c-top-dots","t-bottom","二点と横画を含む形を区別する。"],["f-dots","y-dots","四点と二点を区別する。"],["p-wrap","s-box","つつみがまえと横向きの囲みを区別する。"],["v-angled","u-hook","折れ・曲がりの形を比較する。"],["basic-g","g-earth","土と士は同じG系統。"]].map(([a,b,note])=>({a:byId.get(a),b:byId.get(b),note})).filter(p=>p.a&&p.b&&p.a.key!==p.b.key&&standalone(p.a)&&standalone(p.b));
 function contrastQuestions(){return contrastPairs.flatMap(p=>[p.a,p.b].map(shape=>({shape,type:"contrast",pair:p,correct:shape.key,options:random([p.a.key,p.b.key])})));}
-function startContrast(){selected=null;start(random(contrastQuestions()).slice(0,10),false)}
+function pairScore(p){const a=get(p.a.id),b=get(p.b.id);return (a.weak?.[p.b.key]??a.confusion?.[p.b.key]??0)+(b.weak?.[p.a.key]??b.confusion?.[p.a.key]??0)}
+function rankedPairs(){return random(contrastPairs).sort((a,b)=>pairScore(b)-pairScore(a))}
+function startContrast(){selected=null;const pairs=rankedPairs().slice(0,5);start(pairs.flatMap(p=>random([p.a,p.b]).map(shape=>({shape,type:"contrast",pair:p,correct:shape.key,options:random([p.a.key,p.b.key])}))),false,"contrast")}
+function weakPairs(){return rankedPairs().filter(p=>pairScore(p)>0)}
+function transferPool(){return quizShapes.filter(s=>get(s.id).attempts>0).flatMap(s=>s.examples.filter(e=>!exposed.has(e.han)).map(example=>({shape:s,example})))}
+function startTransfer(){selected=null;const chosen=[],used=new Set();for(const x of random(transferPool()).sort((a,b)=>Number(get(b.shape.id).level>=2)-Number(get(a.shape.id).level>=2))){if(used.has(x.example.han))continue;used.add(x.example.han);const q=makeQ(x.shape,"apply",x.example);if(q){q.challenge=true;chosen.push(q)}if(chosen.length>=10)break;}if(!chosen.length){body.append(text("未表示の応用例がありません。先に通常練習を進めてください。"));return}start(chosen,false,"transfer")}
+function markExposure(chars){let changed=false;for(const h of chars)if(h&&!exposed.has(h)){exposed.add(h);changed=true;}if(changed)save();}
+function statsSummary(){const totals={};for(const p of Object.values(progress))for(const [type,f] of Object.entries(p.formats||{})){const a=totals[type]||{attempts:0,correct:0,unassisted:0};a.attempts+=f.attempts||0;a.correct+=f.correct||0;a.unassisted+=f.unassisted||0;totals[type]=a;}return totals}
+const formatNames={recognize:"字形認識",reverse:"逆引き",context:"筆画強調",apply:"字首・字末",contrast:"比較",transfer:"未表示漢字"};
 function coverage(){const examples=quizShapes.reduce((n,s)=>n+s.examples.length,0),highlighted=quizShapes.reduce((n,s)=>n+s.examples.filter(e=>assetFor(s,e)).length,0),direct=quizShapes.filter(standalone).length;return {roots:new Set(shapes.map(s=>s.key)).size,patterns:shapes.length,quizPatterns:quizShapes.length,referenceOnly:shapes.length-quizShapes.length,basic:shapes.filter(s=>s.kind==="basic").length,direct,examples,highlighted,comparison:contrastPairs.length*2,materials:direct*2+examples+highlighted+contrastPairs.length*2}}
 function contextFor(s){return random(s.examples.filter(x=>assetFor(s,x)))[0]||null}
 function base(title){header.replaceChildren(el("h2","sl-title",title),button(session?.micro?"元の問題へ":"閉じる",()=>dialog.close()));body.replaceChildren();dialog.scrollTop=0}
@@ -111,7 +121,8 @@ function makeQ(shape,type="recognize",example=null){
    const others=[...near,...pool.filter(x=>!near.includes(x))].slice(0,3);
    return {shape,type,correct:shape.id,options:random([shape,...others]).map(x=>x.id)};
  }
- let keys=[...new Set([shape.key,...shape.confusable,...random(rootKeys)])].slice(0,4);
+ const p=get(shape.id),mistakes=Object.keys(p.confusion||{}).filter(k=>ROOTS[k]&&k!==shape.key).sort((a,b)=>(p.weak?.[b]??p.confusion[b])-(p.weak?.[a]??p.confusion[a]));
+ let keys=[...new Set([shape.key,...mistakes,...shape.confusable,...random(rootKeys)])].slice(0,4);
  return {shape,type,example,correct:shape.key,options:random(keys)};
 }
 function exampleFor(s,avoid=""){const p=get(s.id);return random(s.examples.filter(x=>x.han!==avoid)).sort((a,b)=>Number((p.seen||[]).includes(a.han))-Number((p.seen||[]).includes(b.han)))[0]||(!avoid?s.examples[0]:null)}
@@ -126,18 +137,21 @@ function startDaily(kind="daily"){
  if(selected&&questions.length<3){const s=available[0];if(s&&questions.length<3)questions.push(makeQ(s,"reverse"));if(s&&questions.length<3)questions.push(makeQ(s,"apply",exampleFor(s)))}
  start(questions.slice(0,10),false);
 }
-function start(questions,micro){questions=questions.filter(Boolean);if(!questions.length){home();return}session={questions,index:0,correct:0,answer:null,helped:false,micro};renderQuestion()}
+function start(questions,micro,mode="daily"){questions=questions.filter(Boolean);if(!questions.length){home();return}session={questions,index:0,correct:0,unassisted:0,answer:null,helped:false,micro,mode};renderQuestion()}
 function microQuestions(s,avoid=""){if(s.referenceOnly)return [];if(standalone(s)){const ex=exampleFor(s,avoid),qs=[makeQ(s),makeQ(s,"reverse")];if(ex)qs.push(makeQ(s,"apply",ex));return qs.filter(Boolean)}const candidates=random(s.examples.filter(e=>e.han!==avoid));const distinct=[...new Map(candidates.map(e=>[e.han,e])).values()];return distinct.slice(0,3).map((e,i)=>makeQ(s,i===0&&assetFor(s,e)?"context":"apply",e)).filter(Boolean)}
 function micro(id,avoid=""){const s=byId.get(id);if(!s)return;const qs=microQuestions(s,avoid);if(!qs.length)return;if(!dialog.open){opener=document.activeElement;dialog.showModal()}if(session&&!session.micro)suspended=session;start(qs,true)}
 function home(){view="home";selected=null;base("字形ラボ / SHAPE LAB");
  const intro=el("div","sl-card");append(intro,el("h2","","形が見えると、漢字が打てる。"),text("補助字形を見て字根を選ぶ。速成の土台を鍛える。"),el("div","sl-status",studied()+" / "+quizShapes.length+" 出題対応字形を学習済み　・　復習 "+quizShapes.filter(due).length+" 件"),button("今日の10問を始める",()=>startDaily(),"sl-primary"),button("苦手・期限到来の復習",()=>startDaily("review")));body.append(intro);
  if(!storageOK)body.append(text("学習記録を保存できません。今回の練習は続けられます。"));
+ const smart=el("div","sl-card"),wp=weakPairs(),pool=transferPool(),count=new Set(pool.map(x=>x.example.han)).size;append(smart,el("h3","","弱点攻略・応用力チェック"),text(wp.length?"苦手ペア："+wp.slice(0,3).map(p=>ROOTS[p.a.key]+" ↔ "+ROOTS[p.b.key]).join(" / "):"比較問題の誤答が蓄積すると苦手ペアを優先します。"),button("苦手ペアを練習",startContrast),text("字形ラボ内で未表示の漢字 "+count+"字（過去の表示履歴は今回の版から記録）"),button("未表示漢字チャレンジ（最大10問）",startTransfer),button("学習分析を見る",showAnalysis));body.append(smart);
  const card=el("div","sl-card"),cov=coverage();card.append(el("h3","","補助字形図鑑"),text(cov.roots+" / 24 字根収録 · 基本 "+cov.basic+" / 補助 "+(cov.patterns-cov.basic)+" 形"),text("出題対応 "+cov.quizPatterns+" / "+cov.patterns+" 系統 · 図鑑のみ "+cov.referenceOnly+" 系統"),text("例字対応 "+cov.examples+"件 · 強調図 "+cov.highlighted+"件 · 比較 "+cov.comparison+"問 · "+cov.materials+"問相当"),text("単独字形を表示できない系統は漢字内問題のみ。図鑑のみの系統は出題数に含めません。"),button("補助字形だけ練習",()=>startDaily("auxiliary")),button("基本24字母を練習",()=>startDaily("basic")),button("似た形を見分ける（"+cov.comparison+"問）",startContrast));
  const grid=el("div","sl-roots");for(const [key,name] of Object.entries(ROOTS)){const group=shapes.filter(s=>s.key===key).sort((a,b)=>Number(b.kind==="basic")-Number(a.kind==="basic"));const b=button(name,()=>catalog(key));b.append(el("small","",key+" · "+group.filter(s=>!s.referenceOnly&&get(s.id).level>=3).length+"/"+group.filter(s=>!s.referenceOnly).length));grid.append(b)}card.append(grid);body.append(card);
- body.append(text("倉頡第5代を基準にした学習用教材。部品としての字根と、その形を単独の漢字として入力するコードは異なる場合があります。"),source("https://www.hkcards.com/b1/qk-radical0","補助字形の基礎"),source("https://www.cangjieworkbook.com/ja/reference/radicals","字根表"),button("字形ラボの記録を消去",()=>{if(confirm("字形ラボの記録だけを消去しますか？")){progress={};save();home()}}));
+ body.append(text("倉頡第5代を基準にした学習用教材。部品としての字根と、その形を単独の漢字として入力するコードは異なる場合があります。"),source("https://www.hkcards.com/b1/qk-radical0","補助字形の基礎"),source("https://www.cangjieworkbook.com/ja/reference/radicals","字根表"),button("字形ラボの記録を消去",()=>{if(confirm("字形ラボの記録だけを消去しますか？")){progress={};exposed=new Set();save();home()}}));
 }
+function showAnalysis(){view="analysis";selected=null;base("学習分析");body.append(button("← 字形ラボへ",home));const card=el("div","sl-card"),tot=statsSummary();append(card,el("h3","","出題形式別の自力正答率"),text("この版以降の回答を集計。ヒント使用の正解は自力正答に含めません。"));for(const [k,label] of Object.entries(formatNames)){const f=tot[k];card.append(text(label+"："+(f?.attempts?Math.round(f.unassisted/f.attempts*100)+"%（"+f.unassisted+"/"+f.attempts+"）":"未測定")))}body.append(card);const pair=el("div","sl-card");pair.append(el("h3","","優先復習ペア"));const weak=weakPairs();for(const p of weak.slice(0,10))pair.append(text(ROOTS[p.a.key]+" ↔ "+ROOTS[p.b.key]+" · 残る混同 "+pairScore(p)));if(!weak.length)pair.append(text("現在、記録された苦手ペアはありません。"));pair.append(button("比較練習へ",startContrast));body.append(pair);}
 function catalog(key){view="catalog";selected=key;base(ROOTS[key]+" "+key+" / 字形図鑑");body.append(button("← 図鑑へ",home));
  const group=shapes.filter(s=>s.key===key);
+ markExposure(group.flatMap(s=>s.examples.map(e=>e.han)));
  if(!group.length){body.append(text("この字根の補助字形は準備中です。"),source("https://www.cangjieworkbook.com/ja/reference/radical/"+key.toLowerCase(),"字根表で確認"));return}
  body.append(button("この字根を練習",()=>startDaily(),"sl-primary"));
  for(const s of group){const p=get(s.id),c=el("div","sl-card"),r=el("div","sl-row");
@@ -147,12 +161,13 @@ function catalog(key){view="catalog";selected=key;base(ROOTS[key]+" "+key+" / �
 function renderQuestion(){
  view="quiz";const se=session;if(!se){home();return}if(se.index>=se.questions.length){finish();return}
  const q=se.questions[se.index],s=q.shape,answered=se.answer!==null;
- base(se.micro?se.questions.length+"問ミニレッスン":"字形トレーニング");
+ if(q.example)markExposure([q.example.han]);
+ base(se.micro?se.questions.length+"問ミニレッスン":se.mode==="transfer"?"未表示漢字チャレンジ":se.mode==="contrast"?"苦手ペア攻略":"字形トレーニング");
  const line=el("div","sl-row");append(line,el("span","sl-label",(se.index+1)+" / "+se.questions.length),el("span","sl-muted","正解 "+se.correct+"問"));const bar=el("div","sl-bar"),fill=el("b");fill.style.width=(se.index/se.questions.length*100)+"%";bar.append(fill);body.append(line,bar);
  const panel=el("div","sl-card sl-question");const prompt=q.type==="contrast"?"似た字形を見分けよう。どちらの字根？":q.type==="reverse"?"この字根に属する形は？":(q.type==="apply"||q.type==="context")?"この漢字の"+(q.example.side==="first"?"字首":"字末")+"は？":"この部品はどの字根？";
  panel.append(el("h3","",prompt));
  if(q.type==="reverse")panel.append(glyph({glyph:ROOTS[s.key]}),text(s.key+" キー"));
- else if(q.type==="apply")panel.append(glyph({glyph:q.example.han}),text("強調なしで考えよう"));
+ else if(q.type==="apply")panel.append(glyph({glyph:q.example.han}),text(q.challenge?"字形ラボ内で未表示の漢字・ヒントなしで挑戦":"強調なしで考えよう"));
  else if(q.type==="context")panel.append(contextualGlyph(s,q.example),text("金色の筆画を字根に分類"));
  else panel.append(glyph(s),text(s.reviewStatus==="schematic"?"補助字形の模式図":"漢字の部品として判断"));
  body.append(panel);
@@ -160,16 +175,16 @@ function renderQuestion(){
  q.options.forEach((val,i)=>{const b=button("",()=>answer(val),"sl-option");if(q.type==="reverse"){const option=byId.get(val);b.append(glyph(option,true),el("small","",String(i+1)));b.setAttribute("aria-label",(i+1)+"番 "+option.label)}else{b.append(document.createTextNode(ROOTS[val]),el("small","",val+" · "+(i+1)));b.setAttribute("aria-label",ROOTS[val]+" "+val)}
  if(answered){b.disabled=true;if(val===q.correct)b.classList.add("sl-correct");else if(val===se.answer)b.classList.add("sl-wrong")}grid.append(b)});body.append(grid);
  const feedback=el("div","sl-feedback");feedback.setAttribute("role","status");feedback.setAttribute("aria-live","polite");
- if(answered){append(feedback,el("h3","sl-status",(se.answer===q.correct?"✓ 正解":"× 正しい字根")+"： "+ROOTS[s.key]+" "+s.key),text(s.note),el("div","sl-example",s.examples.map(x=>x.han).join("　")||"例字準備中"),source(q.example?q.example.source:s.source,"分解・字形の出典"));if(q.example)feedback.append(text("倉頡 "+q.example.code+" → 速成 "+q.example.code[0]+q.example.code.slice(-1)));if(q.type==="contrast"){const comparison=el("div","sl-grid");for(const other of [q.pair.a,q.pair.b]){const c=el("div","sl-card");append(c,glyph(other,true),text(ROOTS[other.key]+" "+other.key+" · "+other.label));comparison.append(c)}feedback.append(comparison,text(q.pair.note));}}
+ if(answered){const reserved=new Set(se.questions.slice(se.index+1).filter(x=>x.challenge).map(x=>x.example?.han));const examples=q.challenge?[q.example.han]:[...new Set(s.examples.map(e=>e.han))].filter(h=>!reserved.has(h)).slice(0,2);markExposure(examples);append(feedback,el("h3","sl-status",(se.answer===q.correct?"✓ 正解":"× 正しい字根")+"： "+ROOTS[s.key]+" "+s.key),text(s.note),el("div","sl-example",examples.join("　")||"例字準備中"),source(q.example?q.example.source:s.source,"分解・字形の出典"));if(q.example)feedback.append(text("倉頡 "+q.example.code+" → 速成 "+q.example.code[0]+q.example.code.slice(-1)));if(q.type==="contrast"){const comparison=el("div","sl-grid");for(const other of [q.pair.a,q.pair.b]){const c=el("div","sl-card");append(c,glyph(other,true),text(ROOTS[other.key]+" "+other.key+" · "+other.label));comparison.append(c)}feedback.append(comparison,text(q.pair.note));}}
  else if(se.helped){append(feedback,el("h3","sl-label","ヒント： "+ROOTS[s.key]+" "+s.key),text(s.note))}
  else{feedback.hidden=true;feedback.append(text("ここに解説が表示されます"))}
  body.append(feedback);
  const controls=el("div","sl-controls");const back=button("中断",()=>{if(se.micro){dialog.close()}else{session=null;home()}});const action=button(answered?(se.index+1===se.questions.length?"結果を見る":"次の問題 →"):"ヒント",()=>{if(answered)next();else{se.helped=true;renderQuestion()}},"sl-primary");controls.append(back,action);body.append(controls);if(!storageOK)body.append(text("保存できませんでした。今回の練習は続けられます。"));
  if(answered)action.focus({preventScroll:true});
 }
-function answer(val){const se=session;if(!se||se.answer!==null||view!=="quiz")return;const q=se.questions[se.index];if(!q.options.includes(val))return;se.answer=val;const good=update(q,val,se.helped);if(good)se.correct++;window.QuickShapeLabSound?.(good);renderQuestion()}
+function answer(val){const se=session;if(!se||se.answer!==null||view!=="quiz")return;const q=se.questions[se.index];if(!q.options.includes(val))return;se.answer=val;const good=update(q,val,se.helped);if(good){se.correct++;if(!se.helped)se.unassisted++;}window.QuickShapeLabSound?.(good);renderQuestion()}
 function next(){if(!session||session.answer===null)return;session.index++;session.answer=null;session.helped=false;renderQuestion()}
-function finish(){view="finish";const se=session;base("トレーニング結果");const c=el("div","sl-card");append(c,el("h2","",se.correct+" / "+se.questions.length+" 正解"),text("字形ごとの記録を更新しました。別の漢字でも判断できるか、次の復習で確認しよう。"));body.append(c);
+function finish(){view="finish";const se=session;base("トレーニング結果");const c=el("div","sl-card");append(c,el("h2","",se.correct+" / "+se.questions.length+" 正解"),text(se.mode==="transfer"?"ヒントなし正解 "+se.unassisted+" / "+se.questions.length+"。字形ラボ内の未表示漢字への応用を測定。":"字形ごとの記録を更新しました。別の漢字でも判断できるか、次の復習で確認しよう。"));body.append(c);
  const ids=[...new Set(se.questions.map(q=>q.shape.id))];for(const id of ids){const s=byId.get(id),p=get(id),r=el("div","sl-card");append(r,el("h3","",ROOTS[s.key]+" "+s.key+" · "+s.label),text("Lv."+p.level+" / 4　"+p.wins+"/"+p.attempts+" 正解"),...(se.micro?[]:[button("この字形を確認",()=>{session=null;catalog(s.key)})]));body.append(r)}
  body.append(button(se.micro?"元の速成問題へ戻る":"字形ラボへ戻る",()=>{if(se.micro){dialog.close()}else{session=null;home()}},"sl-primary"));
 }
@@ -187,7 +202,7 @@ function showMistake(q,input){clearMistake();if(!q||q.code.length!==2)return;con
  if(!bridge.children.length){bridge.append(button("✦ 字形ラボで補助字形を確認",open))}
  bridge.hidden=false;
 }
-window.QuickShapeLab={open,showMistake,clearMistake,version:4,coverage};
+window.QuickShapeLab={open,showMistake,clearMistake,version:5,coverage};
 })(window.QUICK_SHAPE_DATA||[
   {
     "id": "v-tail",

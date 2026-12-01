@@ -28,9 +28,9 @@ const smoke=function smoke(source,assert){
  const bridge=document.getElementById("shapeLabMistake");
  const find=(f)=>{const n=nodes(dialog).find(f);assert(n,"expected UI node");return n};
  const clickText=(t)=>find(n=>n.tagName==="button"&&n.textContent===t).click();
- entry.click();assert(dialog.open,"open");assert(dialog.textContent.includes("補助字形図鑑"),"catalog");assert(dialog.textContent.includes("24 / 24 字根収録"),"all roots");assert(window.QuickShapeLab.coverage().patterns>=60,"expanded runtime dataset");clickText("今日の10問を始める");
+ entry.click();assert(dialog.open,"open");assert(dialog.textContent.includes("今日のおすすめ"),"home");clickText("図鑑");assert(dialog.textContent.includes("24 / 24 字根収録"),"all roots");clickText("練習");assert(window.QuickShapeLab.coverage().patterns>=60,"expanded runtime dataset");clickText("今日の10問を始める");
  assert(dialog.textContent.includes("1 / 10"),"daily session");
- const first=nodes(dialog).find(n=>n.tagName==="button"&&n.className==="sl-option");assert(first,"daily options");first.click();const before=stored["quick-lab-shapes-v1"];first.click();assert(stored["quick-lab-shapes-v1"]===before,"no double answer");dialog.close();entry.click();assert(dialog.textContent.includes("1 / 10"),"resume daily");dialog.close();
+ const first=nodes(dialog).find(n=>n.tagName==="button"&&n.className==="sl-option");assert(first,"daily options");const stablePanel=find(n=>n.className==="sl-card sl-question");const hint=find(n=>n.tagName==="button"&&n.textContent==="ヒント");assert(hint.className==="sl-quiet","hint not primary");assert(find(n=>n.className==="sl-feedback").hidden,"no reserved feedback before answering");first.click();assert(find(n=>n.className==="sl-card sl-question")===stablePanel,"glyph DOM preserved");assert(find(n=>n.className==="sl-footer").textContent.includes("次の問題"),"next in fixed footer");const before=stored["quick-lab-shapes-v1"];first.click();assert(stored["quick-lab-shapes-v1"]===before,"no double answer");dialog.close();entry.click();assert(dialog.textContent.includes("1 / 10"),"resume daily");dialog.close();
  window.QuickShapeLab.showMistake({han:"晨",code:"AV"},"AK");assert(!bridge.hidden,"mistake link");assert(bridge.textContent.includes("女"),"specific V");bridge.children[0].click();
  assert(dialog.open&&dialog.textContent.includes("3問ミニレッスン"),"micro session");
  find(n=>n.tagName==="button"&&n.attributes["aria-label"]==="女 V").click();
@@ -46,7 +46,7 @@ const smoke=function smoke(source,assert){
  entry.click();assert(dialog.textContent.includes("1 / 10"),"daily session restored");dialog.close();
  window.QuickShapeLab.clearMistake();assert(bridge.hidden,"clear bridge");
  entry.click();clickText("中断");const cv=window.QuickShapeLab.coverage();assert(cv.materials>=1200,"material target");assert(cv.quizPatterns>=100,"quiz pattern target");assert(cv.comparison>=20,"contrast count");clickText("似た形を見分ける（"+cv.comparison+"問）");assert(dialog.textContent.includes("似た字形を見分けよう"),"contrast prompt");const contrast=nodes(dialog).filter(n=>n.tagName==="button"&&n.className==="sl-option");assert(contrast.length===2,"two choices");assert(contrast.some(n=>n.attributes["aria-label"]==="山 U")&&contrast.some(n=>n.attributes["aria-label"]==="女 V"),"legacy weak pair prioritized");contrast[0].click();assert(dialog.textContent.includes("次の問題"),"comparison feedback");dialog.close();
- entry.click();clickText("中断");clickText("学習分析を見る");assert(dialog.textContent.includes("出題形式別の自力正答率"),"analysis screen");clickText("← 字形ラボへ");
+ entry.click();clickText("中断");clickText("記録");assert(dialog.textContent.includes("出題形式別の自力正答率"),"analysis screen");clickText("← 字形ラボへ");
  const previously=new Set(JSON.parse(stored["quick-lab-shapes-v1"]).exposed);
  clickText("未表示漢字チャレンジ（最大10問）");assert(dialog.textContent.includes("未表示漢字チャレンジ"),"transfer screen");
  const shown=new Set();for(let i=0;i<10;i++){

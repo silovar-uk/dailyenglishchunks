@@ -174,7 +174,7 @@ const css=el("style");css.textContent=`
 #shapeLabDialog .sl-card,#shapeLabDialog .sl-atlas-tile{overflow-wrap:anywhere}
 #shapeLabDialog .sl-glyph{max-width:100%;flex-shrink:0}
 #shapeLabDialog .sl-option{min-width:0}
-#shapeLabDialog .sl-option-result{position:static;display:block;margin-top:2px;font-size:11px;line-height:1.2}
+#shapeLabDialog .sl-option-result{position:static;display:block;margin-top:2px;font-size:11px;line-height:1.2;min-height:1.2em}
 #shapeLabDialog .sl-details summary:focus-visible{outline:3px solid var(--sl-focus);outline-offset:2px}
 #shapeLabDialog .sl-atlas-root,#shapeLabDialog .sl-atlas-filter button{min-width:0}
 #shapeLabDialog .sl-footer .sl-result-summary{max-height:24dvh;overflow:auto}
@@ -302,12 +302,12 @@ function renderQuestion(){
   else panel.append(glyph(s),text(s.reviewStatus==="schematic"?"補助字形の模式図":"漢字の部品として判断"));
   body.append(panel);
   const grid=el("div","sl-grid"),options=[];grid.setAttribute("role","group");grid.setAttribute("aria-label","回答の選択肢");
-  q.options.forEach((val,i)=>{const b=button("",()=>answer(val),"sl-option");let label;if(q.type==="reverse"){const option=byId.get(val);b.append(glyph(option,true),el("small","",String(i+1)));label=(i+1)+"番 "+option.label;}else{b.append(document.createTextNode(ROOTS[val]),el("small","",val+" · "+(i+1)));label=ROOTS[val]+" "+val;}b.setAttribute("aria-label",label);options.push({b,val,label});grid.append(b)});body.append(grid);
+  q.options.forEach((val,i)=>{const b=button("",()=>answer(val),"sl-option");let label;if(q.type==="reverse"){const option=byId.get(val);b.append(glyph(option,true),el("small","",String(i+1)));label=(i+1)+"番 "+option.label;}else{b.append(document.createTextNode(ROOTS[val]),el("small","",val+" · "+(i+1)));label=ROOTS[val]+" "+val;}const marker=el("span","sl-option-result","");marker.setAttribute("aria-hidden","true");b.append(marker);b.setAttribute("aria-label",label);options.push({b,val,label,marker});grid.append(b)});body.append(grid);
   const feedback=el("div","sl-feedback");body.append(feedback);quizDOM={session:se,question:q,score,bar,fill,panel,grid,options,feedback};
  }
  const {score,bar,fill,options,feedback}=quizDOM;
  score.textContent="正解 "+se.correct+"問";const completed=se.index+Number(answered);fill.style.width=(completed/se.questions.length*100)+"%";bar.setAttribute("aria-valuenow",String(completed));
- for(const {b,val,label} of options){b.disabled=answered;if(answered&&!b.resultMarked){if(val===q.correct||val===se.answer){const right=val===q.correct;b.classList.add(right?"sl-correct":"sl-wrong");b.append(el("span","sl-option-result",right?"✓ 正解":"× 誤答"));b.setAttribute("aria-label",label+(right?" 正解":" 誤答"));}b.resultMarked=true;}}
+ for(const {b,val,label,marker} of options){b.disabled=answered;if(answered&&!b.resultMarked){if(val===q.correct||val===se.answer){const right=val===q.correct;b.classList.add(right?"sl-correct":"sl-wrong");marker.textContent=right?"✓ 正解":"× 誤答";b.setAttribute("aria-label",label+(right?" 正解":" 誤答"));}b.resultMarked=true;}}
  feedback.replaceChildren();feedback.hidden=!answered&&!se.helped;
  const controls=el("div","sl-controls"),back=button("中断",leaveSession,"sl-quiet");
  const action=button(answered?(se.index+1===se.questions.length?"結果を見る":"次の問題 →"):"ヒント",()=>{if(answered)next();else{se.helped=true;renderQuestion()}},answered?"sl-primary":"sl-quiet");controls.append(back,action);

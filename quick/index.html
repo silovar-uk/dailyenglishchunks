@@ -961,4 +961,4 @@ $("typeInput").addEventListener("input",e=>{if(!done){const before=typed;typed=e
 document.addEventListener("keydown",e=>{if(e.isComposing||e.target.closest("#quickAnatomy"))return;if(e.target===$("typeInput")){if(e.key==="Enter"){e.preventDefault();done?next():check()}return}if(e.altKey||e.metaKey||e.ctrlKey||e.target.closest("button"))return;if(e.key==="Enter"){done?next():check()}else if(e.key==="Backspace")erase();else if(/^[a-z]$/i.test(e.key))append(e.key.toUpperCase())});
 $("triviaCount").textContent=TRIVIA.length+"の豆知識";build();showTrivia(dailyTrivia(),"今日の香港豆知識");
 window.QuickShapeLabSound=good=>quickSfx.answer(good,0);
-</script><script src="./shape-lab-data.js?v=20261201-6"></script><script src="./shape-lab.js?v=20261201-6"></script></body></html>
+</script><script src="./shape-lab-data.js?v=20261201-7"></script><script src="./shape-lab.js?v=20261201-7"></script></body></html>

@@ -213,7 +213,7 @@ function base(title){quizDOM=null;header.replaceChildren(el("h2","sl-title",titl
 function setFooter(...nodes){footer.replaceChildren(...nodes);footer.hidden=false;}
 function details(label,...nodes){const d=el("details","sl-details"),summary=el("summary","",label),content=el("div","sl-detail-content");content.append(...nodes);d.append(summary,content);return d;}
 function labNav(active){const n=el("nav","sl-nav");n.setAttribute("aria-label","字形ラボの主要画面");for(const [key,label,fn] of [["home","練習",home],["atlas","図鑑",showAtlas],["analysis","記録",showAnalysis]]){const b=button(label,fn);if(key===active)b.setAttribute("aria-current","page");n.append(b)}setFooter(n);}
-function open(){if(!dialog.open){opener=document.activeElement;window.QuickBeforeShapeLab?.();dialog.showModal()}if(session)renderQuestion();else home()}
+function open(event){if(!dialog.open){opener=event?.currentTarget||entry||document.activeElement;window.QuickBeforeShapeLab?.();dialog.showModal()}if(session)renderQuestion();else home()}
 dialog.addEventListener("close",()=>{if(session?.micro){session=suspended;suspended=null}if(opener?.isConnected!==false)opener?.focus?.({preventScroll:true});else entry?.focus?.({preventScroll:true})});
 function makeQ(shape,type="recognize",example=null){
  if(shape.referenceOnly)return null;
@@ -245,7 +245,7 @@ function startDaily(kind="daily",returnTo=null){
 function start(questions,micro,mode="daily",returnTo=null){questions=questions.filter(Boolean);if(!questions.length){(returnTo||home)();return}session={questions,index:0,correct:0,unassisted:0,answer:null,helped:false,micro,mode,returnTo};renderQuestion()}
 function leaveSession(){const se=session;if(se?.micro){dialog.close();return}session=null;(se?.returnTo||home)()}
 function microQuestions(s,avoid=""){if(s.referenceOnly)return [];if(standalone(s)){const ex=exampleFor(s,avoid),qs=[makeQ(s),makeQ(s,"reverse")];if(ex)qs.push(makeQ(s,"apply",ex));return qs.filter(Boolean)}const candidates=random(s.examples.filter(e=>e.han!==avoid));const distinct=[...new Map(candidates.map(e=>[e.han,e])).values()];return distinct.slice(0,3).map((e,i)=>makeQ(s,i===0&&assetFor(s,e)?"context":"apply",e)).filter(Boolean)}
-function micro(id,avoid=""){const s=byId.get(id);if(!s)return;const qs=microQuestions(s,avoid);if(!qs.length)return;if(!dialog.open){opener=document.activeElement;window.QuickBeforeShapeLab?.();dialog.showModal()}if(session&&!session.micro)suspended=session;start(qs,true)}
+function micro(id,avoid="",trigger=null){const s=byId.get(id);if(!s)return;const qs=microQuestions(s,avoid);if(!qs.length)return;if(!dialog.open){opener=trigger||document.activeElement;window.QuickBeforeShapeLab?.();dialog.showModal()}if(session&&!session.micro)suspended=session;start(qs,true)}
 function home(){view="home";selected=null;base("字形ラボ");
  const cov=coverage(),mastered=quizShapes.filter(s=>get(s.id).level>=3).length,dueCount=quizShapes.filter(due).length,intro=el("div","sl-card sl-hero"),meter=el("div","sl-meter"),fill=el("b");fill.style.width=(mastered/Math.max(1,cov.quizPatterns)*100)+"%";meter.setAttribute("role","progressbar");meter.setAttribute("aria-label","Lv.3以上の字形");meter.setAttribute("aria-valuemin","0");meter.setAttribute("aria-valuemax",String(cov.quizPatterns));meter.setAttribute("aria-valuenow",String(mastered));meter.append(fill);
  append(intro,el("div","sl-kicker","今日のおすすめ"),el("h2","","字形を覚える"),text("10問 · 補助字形と字根をつなげる"),button("今日の10問を始める",()=>startDaily(),"sl-primary"),text("習熟 Lv.3以上 "+mastered+" / "+cov.quizPatterns+" 系統 · 復習 "+dueCount+"件"),meter);body.append(intro);
@@ -340,7 +340,7 @@ const entry=button("✦ 字形ラボ",open);entry.id="shapeLabEntry";entry.appen
 const bridge=el("div");bridge.id="shapeLabMistake";bridge.hidden=true;const nextButton=document.getElementById("next");nextButton?.after(bridge);
 function clearMistake(){bridge.hidden=true;bridge.replaceChildren()}
 function showMistake(q,input){clearMistake();if(!q||q.code.length!==2)return;const matches=[];for(const [i,side] of [[0,"first"],[1,"last"]])if(input[i]!==q.code[i])for(const s of shapes)if(s.key===q.code[i]&&s.examples.some(x=>x.han===q.han&&x.side===side))matches.push(s);
- for(const s of [...new Set(matches)]){const n=microQuestions(s,q.han).length;if(n)bridge.append(button("✦ "+ROOTS[s.key]+"の「"+s.label+"」だけ"+n+"問練習",()=>micro(s.id,q.han)))}
+ for(const s of [...new Set(matches)]){const n=microQuestions(s,q.han).length;if(n)bridge.append(button("✦ "+ROOTS[s.key]+"の「"+s.label+"」だけ"+n+"問練習",event=>micro(s.id,q.han,event?.currentTarget)))}
  if(!bridge.children.length){bridge.append(button("✦ 字形ラボで補助字形を確認",open))}
  bridge.hidden=false;
 }

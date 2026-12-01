@@ -300,10 +300,10 @@ function renderQuestion(){
   else if(q.type==="apply")panel.append(glyph({glyph:q.example.han}),text(q.challenge?"字形ラボ内で未表示の漢字":"強調なしで考えよう"));
   else if(q.type==="context")panel.append(contextualGlyph(s,q.example),el("p","sl-label","金色の筆画を字根に分類"));
   else panel.append(glyph(s),text(s.reviewStatus==="schematic"?"補助字形の模式図":"漢字の部品として判断"));
-  body.append(panel);
+  panel.tabIndex=-1;body.append(panel);
   const grid=el("div","sl-grid"),options=[];grid.setAttribute("role","group");grid.setAttribute("aria-label","回答の選択肢");
   q.options.forEach((val,i)=>{const b=button("",()=>answer(val),"sl-option");let label;if(q.type==="reverse"){const option=byId.get(val);b.append(glyph(option,true),el("small","",String(i+1)));label=(i+1)+"番 "+option.label;}else{b.append(document.createTextNode(ROOTS[val]),el("small","",val+" · "+(i+1)));label=ROOTS[val]+" "+val;}const marker=el("span","sl-option-result","");marker.setAttribute("aria-hidden","true");b.append(marker);b.setAttribute("aria-label",label);options.push({b,val,label,marker});grid.append(b)});body.append(grid);
-  const feedback=el("div","sl-feedback");body.append(feedback);quizDOM={session:se,question:q,score,bar,fill,panel,grid,options,feedback};
+  const feedback=el("div","sl-feedback");body.append(feedback);quizDOM={session:se,question:q,score,bar,fill,panel,grid,options,feedback};if(!answered)panel.focus({preventScroll:true});
  }
  const {score,bar,fill,options,feedback}=quizDOM;
  score.textContent="正解 "+se.correct+"問";const completed=se.index+Number(answered);fill.style.width=(completed/se.questions.length*100)+"%";bar.setAttribute("aria-valuenow",String(completed));

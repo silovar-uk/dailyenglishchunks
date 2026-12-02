@@ -451,6 +451,28 @@
       "addedAt": "2026-12-02T12:15:00+09:00",
       "updatedAt": "2026-12-02T12:15:00+09:00",
       "variants": []
+    },
+    {
+      "id": "my-000041",
+      "text": "呢度好靜",
+      "jyutping": "ni1 dou6 hou2 zing6",
+      "meaning": "ここはとても静かです。",
+      "note": "呢度＝ここ、好＋形容詞＝とても〜。",
+      "category": "日常",
+      "addedAt": "2026-12-02T12:20:00+09:00",
+      "updatedAt": "2026-12-02T12:20:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000042",
+      "text": "呢度有好多學校",
+      "jyutping": "ni1 dou6 jau5 hou2 do1 hok6 haau6",
+      "meaning": "ここには学校がたくさんあります。",
+      "note": "呢度有好多＋名詞＝ここには〜がたくさんある。",
+      "category": "日常",
+      "addedAt": "2026-12-02T12:20:00+09:00",
+      "updatedAt": "2026-12-02T12:20:00+09:00",
+      "variants": []
     }
   ],
   "supplement": {

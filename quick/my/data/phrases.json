@@ -473,6 +473,17 @@
       "addedAt": "2026-12-02T12:20:00+09:00",
       "updatedAt": "2026-12-02T12:20:00+09:00",
       "variants": []
+    },
+    {
+      "id": "my-000043",
+      "text": "唔好意思，遲咗覆你",
+      "jyutping": "m4 hou2 ji3 si3 ci4 zo2 fuk1 nei5",
+      "meaning": "返事が遅くなってごめんなさい。",
+      "note": "唔好意思＝すみません、遲咗＝遅くなった、覆你＝あなたに返信する。",
+      "category": "日常",
+      "addedAt": "2026-12-02T23:35:00+09:00",
+      "updatedAt": "2026-12-02T23:35:00+09:00",
+      "variants": []
     }
   ],
   "supplement": {
@@ -587,6 +598,10 @@
     "急": {
       "cangjie": "NSP",
       "source": "https://gist.github.com/lotem/2335341"
+    },
+    "覆": {
+      "cangjie": "MWHOE",
+      "source": "https://www.hkcards.com/cj/cj-char-%E8%A6%86.html"
     }
   }
 }

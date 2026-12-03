@@ -254,5 +254,13 @@
     "file": "shape-lab-candidate-context.svg",
     "expectedPaths": 3,
     "caution": "屰の下部、伸びた山系形の候補。 独立校閲前の参考図。"
+  },
+  {
+    "id": "e-v5",
+    "han": "犀",
+    "side": "internal",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 5,
+    "caution": "犀の尸と牛の間の5筆画を抽出した参考図。倉頡第5代の内部字根E。速成の字首・字末ではなく、単独出題しない。"
   }
 ]

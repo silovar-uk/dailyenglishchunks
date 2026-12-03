@@ -9294,7 +9294,7 @@ window.QUICK_SHAPE_DATA=[
     "key": "E",
     "label": "第5代で追加された水系の形",
     "glyph": null,
-    "note": "第5代で加わった水系の字形。遲・屬・犀などの内部に現れる。速成の字首・字末として適切な例を未確認のため図鑑専用。",
+    "note": "倉頡第5代で追加された水系の内部字形。犀の尸と牛の間の形がEに当たる。犀の倉頡はSEHQ、速成はSQで、Eは入力しない。第3代では取碼が異なる。参考図の筆画境界は独立校閲前。図鑑専用。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -9305,7 +9305,43 @@ window.QUICK_SHAPE_DATA=[
       "S"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/e",
-    "referenceOnly": true
+    "referenceOnly": true,
+    "previewAsset": {
+      "id": "e-v5",
+      "sourceCharacter": "犀",
+      "side": "internal",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "321 143 442 442",
+      "verification": "existing-highlight-preview",
+      "caution": "犀の尸と牛の間の5筆画を抽出した参考図。倉頡第5代の内部字根E。速成の字首・字末ではなく、単独出題しない。"
+    },
+    "internalExamples": [
+      {
+        "han": "犀",
+        "side": "internal",
+        "code": "SEHQ",
+        "source": "https://www.cangjieworkbook.com/ja/dictionary/char/%E7%8A%80"
+      },
+      {
+        "han": "遲",
+        "side": "internal",
+        "code": "YSEQ",
+        "source": "https://www.cangjieworkbook.com/ja/dictionary/char/%E9%81%B2"
+      },
+      {
+        "han": "屬",
+        "side": "internal",
+        "code": "SEWI",
+        "source": "https://www.cangjieworkbook.com/ja/dictionary/char/%E5%B1%AC"
+      },
+      {
+        "han": "矚",
+        "side": "internal",
+        "code": "BUSEI",
+        "source": "https://www.cangjieworkbook.com/ja/dictionary/char/%E7%9F%9A"
+      }
+    ],
+    "versionSource": "https://zh.wikibooks.org/zh-hk/%E5%80%89%E9%A0%A1%E8%BC%B8%E5%85%A5%E6%B3%95/%E7%89%88%E6%9C%AC%E5%B7%AE%E7%95%B0"
   },
   {
     "id": "f-derived",

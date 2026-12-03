@@ -3,7 +3,7 @@ const fs=require("node:fs"),path=require("node:path");
 function build(manifest,read){
  const symbols=[],assets={};
  for(const x of manifest){
-  if(!/^[a-z0-9-]+$/.test(x.id)||assets[x.id]||!["first","last"].includes(x.side)||[...x.han].length!==1||!["stroke-parts.svg","stroke-parts-extra.svg","stroke-parts-calibrated.svg","shape-lab-candidate-context.svg"].includes(x.file))throw Error("Invalid extraction "+x.id);
+  if(!/^[a-z0-9-]+$/.test(x.id)||assets[x.id]||!["first","last","internal"].includes(x.side)||[...x.han].length!==1||!["stroke-parts.svg","stroke-parts-extra.svg","stroke-parts-calibrated.svg","shape-lab-candidate-context.svg"].includes(x.file))throw Error("Invalid extraction "+x.id);
   const sourceId="s"+x.han.codePointAt(0).toString(16)+"-"+x.side;
   const m=read(x.file).match(new RegExp('<symbol\\s+id="'+sourceId+'"[^>]*>([\\s\\S]*?)<\\/symbol>'));
   if(!m||!m[1].includes('transform="translate(0 900) scale(1 -1)"'))throw Error("Missing source "+x.id);
@@ -26,7 +26,7 @@ function build(manifest,read){
 }
 function buildContext(records){
  const ids=new Set();const symbols=records.map(r=>{
-  if(!/^[a-z0-9-]+$/.test(r.id)||![...r.han].length||[...r.han].length!==1||!["first","last"].includes(r.side)||!Array.isArray(r.strokes)||!Array.isArray(r.indices)||!r.indices.length)throw Error("Invalid record "+r.id);
+  if(!/^[a-z0-9-]+$/.test(r.id)||![...r.han].length||[...r.han].length!==1||!["first","last","internal"].includes(r.side)||!Array.isArray(r.strokes)||!Array.isArray(r.indices)||!r.indices.length)throw Error("Invalid record "+r.id);
   const id="s"+r.han.codePointAt(0).toString(16)+"-"+r.side;
   if(ids.has(id)||new Set(r.indices).size!==r.indices.length||r.indices.some(i=>!Number.isInteger(i)||i<1||i>r.strokes.length)||r.strokes.some(p=>!/^[MLCQZ0-9 .\-]+$/.test(p)))throw Error("Invalid stroke list "+r.id);
   ids.add(id);

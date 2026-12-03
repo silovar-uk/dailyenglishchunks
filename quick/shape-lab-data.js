@@ -9002,7 +9002,7 @@ window.QUICK_SHAPE_DATA=[
     "key": "D",
     "label": "横向きの木系の形",
     "glyph": null,
-    "note": "地・他の末尾に現れる木系の変形。　単独字形の図は準備中。",
+    "note": "地・他の末尾に現れる木系の変形。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -9060,7 +9060,16 @@ window.QUICK_SHAPE_DATA=[
       "V"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/d",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "d-rotated",
+      "sourceCharacter": "地",
+      "side": "last",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "193 -31 1012 1012",
+      "verification": "existing-highlight-preview",
+      "caution": "也のDに当たる縦画・縦折れの候補。 独立校閲前の参考図。"
+    }
   },
   {
     "id": "e-cross",
@@ -9624,7 +9633,7 @@ window.QUICK_SHAPE_DATA=[
     "key": "K",
     "label": "疒の内側に現れる大系の形",
     "glyph": null,
-    "note": "病だれ（疒）を構成する大系の形。病・痛などの字首はK。単独の図は準備中。",
+    "note": "病だれ（疒）を構成する大系の形。病・痛などの字首はK。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -9753,14 +9762,23 @@ window.QUICK_SHAPE_DATA=[
       "Y"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/k",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "k-sick",
+      "sourceCharacter": "病",
+      "side": "first",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "-95 -48 1059 1059",
+      "verification": "existing-highlight-preview",
+      "caution": "病だれ（疒）全体を候補として抽出。 独立校閲前の参考図。"
+    }
   },
   {
     "id": "l-vertical-combo",
     "key": "L",
     "label": "書・畫の中系の縦画",
     "glyph": null,
-    "note": "書・畫などの先頭の中系形。　単独字形の図は準備中。",
+    "note": "書・畫などの先頭の中系形。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -9818,14 +9836,23 @@ window.QUICK_SHAPE_DATA=[
       "M"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/l",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "l-vertical-combo",
+      "sourceCharacter": "書",
+      "side": "first",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "176 -17 704 704",
+      "verification": "existing-highlight-preview",
+      "caution": "書の上部の折れ・縦画候補。横画の分配は再校閲が必要。 独立校閲前の参考図。"
+    }
   },
   {
     "id": "l-clothes",
     "key": "L",
     "label": "衣偏の先頭",
     "glyph": null,
-    "note": "裡の先頭に現れる中系の形。衣偏全体ではない。　単独字形の図は準備中。",
+    "note": "裡の先頭に現れる中系の形。衣偏全体ではない。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -9939,7 +9966,16 @@ window.QUICK_SHAPE_DATA=[
       "V"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/l",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "l-clothes",
+      "sourceCharacter": "衫",
+      "side": "first",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "-233 -37 1059 1059",
+      "verification": "existing-highlight-preview",
+      "caution": "衣偏の周辺筆画を含む候補。厳密なLの境界は未確認。 独立校閲前の参考図。"
+    }
   },
   {
     "id": "m-bent",
@@ -10375,7 +10411,7 @@ window.QUICK_SHAPE_DATA=[
     "key": "O",
     "label": "人の右側に相当する形",
     "glyph": null,
-    "note": "家・隊などの末尾にある人系形。　単独字形の図は準備中。",
+    "note": "家・隊などの末尾にある人系形。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -10448,7 +10484,16 @@ window.QUICK_SHAPE_DATA=[
       "H"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/o",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "o-right",
+      "sourceCharacter": "家",
+      "side": "last",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "465 320 582 582",
+      "verification": "existing-highlight-preview",
+      "caution": "豕の右側の払いの候補。Oの境界を再校閲する。 独立校閲前の参考図。"
+    }
   },
   {
     "id": "o-last-stroke",
@@ -10739,7 +10784,7 @@ window.QUICK_SHAPE_DATA=[
     "key": "P",
     "label": "心系の折れ・払いの変形",
     "glyph": null,
-    "note": "包・隊などの構成要素の心系の形。　単独字形の図は準備中。漢字の字首・字末から練習できます。",
+    "note": "包・隊などの構成要素の心系の形。漢字の字首・字末から練習できます。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -10803,7 +10848,16 @@ window.QUICK_SHAPE_DATA=[
       "N"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/p",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "p-variant",
+      "sourceCharacter": "也",
+      "side": "first",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "-14 50 892 892",
+      "verification": "existing-highlight-preview",
+      "caution": "也の横折れ鉤を候補として抽出。 独立校閲前の参考図。"
+    }
   },
   {
     "id": "q-main",
@@ -10895,7 +10949,7 @@ window.QUICK_SHAPE_DATA=[
     "key": "Q",
     "label": "手の変形",
     "glyph": null,
-    "note": "看・那などに現れる手系の変形。　単独字形の図は準備中。漢字の字首・字末から練習できます。",
+    "note": "看・那などに現れる手系の変形。漢字の字首・字末から練習できます。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -10972,7 +11026,16 @@ window.QUICK_SHAPE_DATA=[
       "L"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/q",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "q-variant",
+      "sourceCharacter": "年",
+      "side": "last",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "-42 46 1102 1102",
+      "verification": "existing-highlight-preview",
+      "caution": "年の下部の横画・縦画候補。 独立校閲前の参考図。"
+    }
   },
   {
     "id": "s-top",
@@ -11183,7 +11246,7 @@ window.QUICK_SHAPE_DATA=[
     "key": "S",
     "label": "耳・長の重なり形",
     "glyph": null,
-    "note": "職・聽・譬などの先頭に現れる尸系形。　単独字形の図は準備中。",
+    "note": "職・聽・譬などの先頭に現れる尸系形。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -11306,14 +11369,23 @@ window.QUICK_SHAPE_DATA=[
       "B"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/s",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "s-overlap",
+      "sourceCharacter": "長",
+      "side": "first",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "209 -17 604 604",
+      "verification": "existing-highlight-preview",
+      "caution": "長の上部の重なり形候補。 独立校閲前の参考図。"
+    }
   },
   {
     "id": "s-v5",
     "key": "S",
     "label": "第5代追加の尸系変形",
     "glyph": null,
-    "note": "第5代の尸系追加形。作の末尾Sを確認。非・假・面では内部にも現れる。",
+    "note": "第5代の尸系追加形。作の末尾Sを確認。非・假・面では内部にも現れる。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -11338,14 +11410,23 @@ window.QUICK_SHAPE_DATA=[
       "H"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/s",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "s-v5",
+      "sourceCharacter": "作",
+      "side": "last",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "355 259 779 779",
+      "verification": "existing-highlight-preview",
+      "caution": "乍の下部、第五代Sの候補。 独立校閲前の参考図。"
+    }
   },
   {
     "id": "t-long",
     "key": "T",
     "label": "廿の縦画を伸ばした形",
     "glyph": null,
-    "note": "其などの先頭に現れる廿系形。　単独字形の図は準備中。",
+    "note": "其などの先頭に現れる廿系形。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -11433,14 +11514,23 @@ window.QUICK_SHAPE_DATA=[
       "G"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/t",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "t-long",
+      "sourceCharacter": "其",
+      "side": "first",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "114 -51 783 783",
+      "verification": "existing-highlight-preview",
+      "caution": "其の上部の横画・縦画候補。 独立校閲前の参考図。"
+    }
   },
   {
     "id": "t-joined",
     "key": "T",
     "label": "並・瓶の左右対称形",
     "glyph": null,
-    "note": "瓶などの先頭に現れる廿系形。　単独字形の図は準備中。",
+    "note": "瓶などの先頭に現れる廿系形。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -11552,7 +11642,16 @@ window.QUICK_SHAPE_DATA=[
       "Q"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/t",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "t-joined",
+      "sourceCharacter": "瓶",
+      "side": "first",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "72 -13 498 498",
+      "verification": "existing-highlight-preview",
+      "caution": "并の上部の左右対称形候補。 独立校閲前の参考図。"
+    }
   },
   {
     "id": "t-variant",
@@ -11622,7 +11721,7 @@ window.QUICK_SHAPE_DATA=[
     "key": "U",
     "label": "上向きの囲み",
     "glyph": null,
-    "note": "目の末尾は山系の上向きの囲み。　単独字形の図は準備中。",
+    "note": "目の末尾は山系の上向きの囲み。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -11702,14 +11801,23 @@ window.QUICK_SHAPE_DATA=[
       "V"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/u",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "u-bowl",
+      "sourceCharacter": "凹",
+      "side": "last",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "35 22 977 977",
+      "verification": "existing-highlight-preview",
+      "caution": "囲みの候補。折れの一部を共有するため、全筆画抽出では余分な線を含む。 独立校閲前の参考図。"
+    }
   },
   {
     "id": "u-extended",
     "key": "U",
     "label": "山の縦画を伸ばした形",
     "glyph": null,
-    "note": "逆・芻などの内部に現れる山系形。　単独字形の図は準備中。漢字の字首・字末から練習できます。",
+    "note": "逆・芻などの内部に現れる山系形。漢字の字首・字末から練習できます。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -11747,7 +11855,16 @@ window.QUICK_SHAPE_DATA=[
       "N"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/u",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "u-extended",
+      "sourceCharacter": "逆",
+      "side": "last",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "308 259 617 617",
+      "verification": "existing-highlight-preview",
+      "caution": "屰の下部、伸びた山系形の候補。 独立校閲前の参考図。"
+    }
   },
   {
     "id": "v-angled",

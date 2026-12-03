@@ -73,14 +73,24 @@ test("curriculum coverage and data integrity",()=>{
 test("candidate standalone diagrams are reproducible and not quiz enabled",()=>{
  const build=require("../build-shape-assets.cjs"),read=p=>fs.readFileSync(path.join(__dirname,"../",p),"utf8");
  const manifest=JSON.parse(read("shape-extraction.json")),result=build(manifest,read),win={};new Function("window",dataset)(win);
- assert.equal(result.svg,read("shape-lab-preview-parts.svg"));assert.equal(manifest.length,19);
+ assert.equal(result.svg,read("shape-lab-preview-parts.svg"));assert.equal(manifest.length,32);
  for(const s of win.QUICK_SHAPE_DATA.filter(x=>x.previewAsset)){assert.equal(s.contextOnly,true);assert.equal(s.referenceOnly,false);assert.deepEqual(s.previewAsset,result.assets[s.id]);assert.ok(s.examples.some(e=>e.han===s.previewAsset.sourceCharacter&&e.side===s.previewAsset.side));}
- assert.equal(win.QUICK_SHAPE_DATA.filter(x=>x.previewAsset).length,19);assert.equal(win.QUICK_SHAPE_DATA.filter(x=>!x.contextOnly&&!x.referenceOnly).length,73);
+ assert.equal(win.QUICK_SHAPE_DATA.filter(x=>x.previewAsset).length,32);assert.equal(win.QUICK_SHAPE_DATA.filter(x=>!x.contextOnly&&!x.referenceOnly).length,73);
 });
 
 
 test("new outline source reproduces candidate context without promoting unreviewed quiz highlights",()=>{
  const read=p=>fs.readFileSync(path.join(__dirname,"../",p),"utf8"),build=require("../build-shape-assets.cjs"),records=JSON.parse(read("shape-candidate-strokes.json"));
- assert.equal(records.length,13);assert.equal(build.buildContext(records),read("shape-lab-candidate-context.svg"));
+ assert.equal(records.length,26);assert.equal(build.buildContext(records),read("shape-lab-candidate-context.svg"));
  const win={};new Function("window",dataset)(win);for(const r of records){const s=win.QUICK_SHAPE_DATA.find(x=>x.id===r.id);assert.equal(s.previewAsset.sourceCharacter,r.han);assert.equal(s.previewAsset.sourceFile,"quick/shape-lab-candidate-context.svg");assert.equal(s.contextOnly,true);assert.ok(r.source.startsWith("https://github.com/chanind/hanzi-writer-data/"));}
+});
+
+
+test("all endpoint-based patterns have standalone or candidate diagrams; only internal E remains",()=>{
+ const win={};new Function("window",dataset)(win);const shapes=win.QUICK_SHAPE_DATA;
+ assert.equal(shapes.filter(s=>!s.contextOnly||s.previewAsset).length,105);
+ assert.deepEqual(shapes.filter(s=>s.contextOnly&&!s.previewAsset).map(s=>s.id),["e-v5"]);
+ assert.equal(shapes.find(s=>s.id==="e-v5").referenceOnly,true);
+ assert.match(shapes.find(s=>s.id==="u-bowl").previewAsset.caution,/余分な線/);
+ assert.equal(shapes.filter(s=>s.previewAsset&&s.contextOnly).length,32);
 });

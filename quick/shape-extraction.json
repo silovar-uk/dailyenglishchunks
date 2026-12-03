@@ -150,5 +150,109 @@
     "file": "shape-lab-candidate-context.svg",
     "expectedPaths": 2,
     "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+  },
+  {
+    "id": "d-rotated",
+    "han": "地",
+    "side": "last",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 2,
+    "caution": "也のDに当たる縦画・縦折れの候補。 独立校閲前の参考図。"
+  },
+  {
+    "id": "k-sick",
+    "han": "病",
+    "side": "first",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 5,
+    "caution": "病だれ（疒）全体を候補として抽出。 独立校閲前の参考図。"
+  },
+  {
+    "id": "l-vertical-combo",
+    "han": "書",
+    "side": "first",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 2,
+    "caution": "書の上部の折れ・縦画候補。横画の分配は再校閲が必要。 独立校閲前の参考図。"
+  },
+  {
+    "id": "l-clothes",
+    "han": "衫",
+    "side": "first",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 5,
+    "caution": "衣偏の周辺筆画を含む候補。厳密なLの境界は未確認。 独立校閲前の参考図。"
+  },
+  {
+    "id": "o-right",
+    "han": "家",
+    "side": "last",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 2,
+    "caution": "豕の右側の払いの候補。Oの境界を再校閲する。 独立校閲前の参考図。"
+  },
+  {
+    "id": "p-variant",
+    "han": "也",
+    "side": "first",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 1,
+    "caution": "也の横折れ鉤を候補として抽出。 独立校閲前の参考図。"
+  },
+  {
+    "id": "q-variant",
+    "han": "年",
+    "side": "last",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 4,
+    "caution": "年の下部の横画・縦画候補。 独立校閲前の参考図。"
+  },
+  {
+    "id": "s-overlap",
+    "han": "長",
+    "side": "first",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 4,
+    "caution": "長の上部の重なり形候補。 独立校閲前の参考図。"
+  },
+  {
+    "id": "s-v5",
+    "han": "作",
+    "side": "last",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 3,
+    "caution": "乍の下部、第五代Sの候補。 独立校閲前の参考図。"
+  },
+  {
+    "id": "t-long",
+    "han": "其",
+    "side": "first",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 3,
+    "caution": "其の上部の横画・縦画候補。 独立校閲前の参考図。"
+  },
+  {
+    "id": "t-joined",
+    "han": "瓶",
+    "side": "first",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 3,
+    "caution": "并の上部の左右対称形候補。 独立校閲前の参考図。"
+  },
+  {
+    "id": "u-bowl",
+    "han": "凹",
+    "side": "last",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 3,
+    "caution": "囲みの候補。折れの一部を共有するため、全筆画抽出では余分な線を含む。 独立校閲前の参考図。"
+  },
+  {
+    "id": "u-extended",
+    "han": "逆",
+    "side": "last",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 3,
+    "caution": "屰の下部、伸びた山系形の候補。 独立校閲前の参考図。"
   }
 ]

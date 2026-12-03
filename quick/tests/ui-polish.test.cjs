@@ -124,7 +124,16 @@ test("every character shows its selected root key, with a single control for one
     assert.equal(options.length,question.code.length,question.han);
     const detail=host.querySelector(".qa-detail");
     assert.equal(detail.dataset.side,question.code.length===1?"basic":"last",question.han);
-    assert.equal(detail.children[0].children.at(-1).textContent,question.code.at(-1),question.han);
+    for(const [i,button] of options.entries()){
+      button.onclick();
+      const chain=detail.querySelector(".qa-chain");
+      assert.ok(chain,question.han+" root chain");
+      const key=chain.children.at(-1);
+      assert.equal(key.tag,"strong",question.han+" key element");
+      assert.equal(key.textContent,question.code[i],question.han+" selected key");
+      assert.equal(button.attrs["aria-pressed"],"true",question.han+" active control");
+      assert.equal(detail.dataset.side,question.code.length===1?"basic":i===0?"first":"last",question.han+" selected side");
+    }
     if(question.code.length===1)assert.equal(host.querySelector(".qa-related").children.length,0);
   }
 });

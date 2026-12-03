@@ -58,6 +58,29 @@ async function check(browser,viewport,reducedMotion){
  await page.keyboard.press("Escape");await dialog.waitFor({state:"hidden"});
  assert.equal(await page.locator("#shapeLabEntry").evaluate(n=>n===document.activeElement),true,"restore modal opener");
  assert.equal(await overflow(),false,"no horizontal overflow after practice");
+ // Inspect the internal E reference: actual external SVG symbols must load in both engines.
+ await page.locator("#shapeLabEntry").click();
+ await dialog.getByRole("button",{name:"中断",exact:true}).click();
+ await dialog.getByRole("button",{name:"図鑑",exact:true}).click();
+ await dialog.getByRole("button",{name:/^水 E 字形図鑑/}).click();
+ await dialog.getByRole("button",{name:/第5代で追加された水系の形/}).click();
+ const xray=dialog.locator(".sl-xray");
+ await xray.scrollIntoViewIfNeeded();
+ assert.ok((await xray.textContent()).includes("倉頡 SEHQ → 速成 SQ"));
+ const checkSvg=async(suffix)=>{
+  const use=xray.locator("svg use");
+  assert.ok((await use.getAttribute("href")).endsWith(suffix));
+  await page.waitForFunction(()=>{const svg=document.querySelector(".sl-xray svg");try{const b=svg?.getBBox();return b&&b.width>0&&b.height>0}catch{return false}});
+ };
+ await checkSvg("#s7280-internal");
+ await xray.getByRole("button",{name:"単独字形",exact:true}).click();
+ await checkSvg("#e-v5");
+ await xray.getByRole("button",{name:"漢字全体",exact:true}).click();
+ assert.equal(await xray.locator(".sl-xray-tap").textContent(),"犀");
+ await xray.getByRole("button",{name:"次の例字 →",exact:true}).click();
+ assert.equal(await xray.getByRole("button",{name:"筆画強調",exact:true}).isDisabled(),true);
+ assert.equal(await overflow(),false,"no horizontal overflow in xray");
+ await page.keyboard.press("Escape");await dialog.waitFor({state:"hidden"});
  assert.deepEqual(errors,[],"uncaught browser errors");
  console.log("PASS",viewport.width+"x"+viewport.height,reducedMotion);
  }finally{await context.close()}

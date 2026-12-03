@@ -66,6 +66,15 @@ const css=el("style");css.textContent=`
 #shapeLabDialog .sl-glyph svg{width:88px;height:88px;display:block}
 #shapeLabDialog .sl-mini{height:48px;font-size:38px}
 #shapeLabDialog .sl-mini svg{width:45px;height:45px}
+#shapeLabDialog .sl-xray-visual{display:grid;place-items:center;min-width:0}
+#shapeLabDialog button.sl-xray-tap{width:100%;background:#0b172b;display:grid;place-items:center;min-height:126px;padding:8px}
+#shapeLabDialog .sl-xray-tap .sl-glyph{height:108px;font-size:88px}
+#shapeLabDialog .sl-xray-tap .sl-glyph svg{width:100px;height:100px}
+#shapeLabDialog .sl-xray-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#shapeLabDialog .sl-xray-modes button{font-size:12px;padding:5px 3px}
+#shapeLabDialog .sl-xray-modes button[aria-pressed="true"]{border-color:#5eead4;background:#134e4a;color:#d6fff8}
+#shapeLabDialog .sl-xray-info{display:grid;gap:5px;min-width:0}
+#shapeLabDialog .sl-xray .sl-row button{font-size:12px;padding:6px}
 #shapeLabDialog .sl-question{text-align:center;min-height:155px}
 #shapeLabDialog .sl-option{min-height:62px;font-size:24px}
 #shapeLabDialog .sl-feedback{min-height:112px;border-top:1px solid #3a506b;padding-top:8px;display:grid;gap:6px}
@@ -272,9 +281,51 @@ function catalog(key,filter="all"){view="catalog";selected=key;base(ROOTS[key]+"
  if(visible.length)body.append(grid);else body.append(text("この条件に当てはまる字形はありません。"));markExposure(seen);
  const practice=button("この字根を練習",()=>{selected=key;startDaily("daily",()=>catalog(key,filter))},"sl-primary");practice.disabled=!playable;setFooter(practice)}
 function exampleCells(exs){const g=el("div","sl-example-grid");for(const ex of exs){const c=el("div","sl-example-cell"),h=el("span","sl-example-han",ex.han);h.lang="zh-HK";c.append(h,text((ex.side==="first"?"字首":"字末")+" · "+ex.code[0]+ex.code.slice(-1)),source(ex.source,"辞典"));g.append(c)}return g}
+
+// X-ray viewer: reference diagrams are never promoted to quiz assets.
+function xrayCard(s, fixedExample=null){
+ const examples=fixedExample?[fixedExample]:[...s.examples,...(s.internalExamples||[])];
+ if(!examples.length)return null;
+ const a=s.previewAsset||s.asset,initial=examples.find(e=>a&&e.han===a.sourceCharacter&&e.side===a.side)||examples.find(e=>assetFor(s,e))||examples[0];
+ let index=examples.indexOf(initial),mode="highlight";
+ const card=el("div","sl-card sl-xray"),visual=el("div","sl-xray-visual"),controls=el("div","sl-xray-modes"),info=el("div","sl-xray-info"),pager=el("div","sl-row");
+ const heading=el("h3","","字形レントゲン"),counter=el("span","sl-muted"),prev=button("← 前の例字",()=>move(-1)),next=button("次の例字 →",()=>move(1));
+ const modes=[["full","漢字全体"],["highlight","筆画強調"],["shape","単独字形"]];
+ const modeButtons=modes.map(([key,label])=>button(label,()=>{mode=key;render()}));
+ controls.setAttribute("role","group");controls.setAttribute("aria-label","字形の表示方法");controls.append(...modeButtons);
+ const tap=button("",()=>{const available=modes.map(x=>x[0]).filter(can);mode=available[(available.indexOf(mode)+1)%available.length];render()},"sl-xray-tap");
+ const pos=e=>e.side==="internal"?"内部字根":e.side==="first"?"字首":"字末";
+ const current=()=>examples[index];
+ const previewMatch=e=>!!s.previewAsset&&e.han===s.previewAsset.sourceCharacter&&e.side===s.previewAsset.side;
+ const canHighlight=e=>previewMatch(e)||!!assetFor(s,e);
+ const can=k=>k!=="highlight"||canHighlight(current());
+ function move(delta){index=(index+delta+examples.length)%examples.length;mode=canHighlight(current())?"highlight":"full";render()}
+ function render(){
+  const e=current(),matched=previewMatch(e),available=canHighlight(e);
+  if(!can(mode))mode="full";
+  const node=mode==="shape"?glyph(s):mode==="highlight"?contextualGlyph(s,e,matched):glyph({glyph:e.han});
+  tap.replaceChildren(node);tap.setAttribute("aria-label",e.han+"・"+modes.find(x=>x[0]===mode)[1]+"。タップで表示を切り替え");
+  visual.replaceChildren(tap);
+  for(let i=0;i<modes.length;i++){const b=modeButtons[i],k=modes[i][0];b.disabled=!can(k);b.setAttribute("aria-pressed",String(k===mode));}
+  const quick=e.code.length===1?e.code:e.code[0]+e.code.slice(-1);
+  const caption=mode==="full"?"漢字全体（端末フォント）":mode==="highlight"?(matched?"参考強調図・未校閲":"登録済み強調図"):(s.previewAsset?"参考単独図・未校閲":"字形ラボの単独図");
+  info.replaceChildren(el("strong","",e.han+" · "+pos(e)+" · "+ROOTS[s.key]+" "+s.key),text("倉頡 "+e.code+" → 速成 "+quick),text(caption));
+  if(!available)info.append(text("この例字の筆画強調図は未整備です。"));
+  if(mode==="shape"&&(!a||e.han!==a.sourceCharacter||e.side!==a.side))info.append(text("共通の字形見本です。この例字から切り出した図ではありません。"));
+  if(matched&&s.previewAsset.caution)info.append(text(s.previewAsset.caution));
+  if(e.side==="internal")info.append(text("内部の字根は速成の入力キーではありません。"));
+  info.append(source(e.source,"例字の辞典"));
+  counter.textContent=(index+1)+" / "+examples.length+" 例字";
+  markExposure([e.han]);
+ }
+ card.append(heading,text("漢字をタップすると、全体・強調・単独図を切り替えられます。"),visual,controls,info);
+ if(examples.length>1){pager.append(prev,counter,next);card.append(pager)}
+ render();return card;
+}
+
 function shapeDetail(id,filter="all",from="atlas"){const s=byId.get(id);if(!s)return;view="detail";selected=s.key;base(ROOTS[s.key]+" "+s.key+" / 字形詳細");const back=from==="analysis"?showAnalysis:()=>catalog(s.key,filter);body.append(button(from==="analysis"?"← 学習分析へ":"← 字形一覧へ",back,"sl-quiet"));
  const pv=previewShape(s,false),p=get(id),c=el("div","sl-card sl-atlas-detail");c.append(el("h2","",s.label),pv.node,el("span","sl-tile-meta",pv.caption),statusLabel(s),text(s.note));body.append(c);markExposure([pv.han,...noteChars(s.note),...noteChars(s.label)].filter(Boolean));
- if(s.previewAsset){const a=s.previewAsset,ex=[...s.examples,...(s.internalExamples||[])].find(e=>e.han===a.sourceCharacter&&e.side===a.side),ref=el("div","sl-card sl-atlas-detail");ref.append(el("h3","","元の漢字で確認"),contextualGlyph(s,ex,true),text(a.sourceCharacter+" · "+(a.side==="internal"?"内部字根":a.side==="first"?"字首":"字末")+" · "+ROOTS[s.key]+" "+s.key),text(a.caution),text("例字の筆画を抽出した参考図です。独立した校閲前のため、単独クイズには出題しません。"),source(ex.source,"例字の辞典"));body.append(ref);markExposure([ex.han]);}
+ const xray=xrayCard(s);if(xray)body.append(xray);
  if(s.internalExamples?.length){const internal=el("div","sl-card"),grid=el("div","sl-example-grid");internal.append(el("h3","","内部字根の例字（第5代）"),text("倉頡の途中のEと、速成の先頭・末尾を区別しましょう。"));for(const e of s.internalExamples){const c=el("div","sl-example-cell"),h=el("span","sl-example-han",e.han);h.lang="zh-HK";c.append(h,text("倉頡 "+e.code+" / 速成 "+e.code[0]+e.code.slice(-1)),source(e.source,"辞典"));grid.append(c)}internal.append(grid,source(s.versionSource,"第3代・第5代の違い"));body.append(internal);markExposure(s.internalExamples.map(e=>e.han));}
  const examples=el("div","sl-card"),first=s.examples.slice(0,3);examples.append(el("h3","","例字 "+s.examples.length+"件"));if(first.length){examples.append(exampleCells(first));markExposure(first.map(e=>e.han));if(s.examples.length>3){const rest=el("div");rest.hidden=true;const label="残りの例字を見る（"+(s.examples.length-3)+"件）",more=button(label,()=>{const opening=rest.hidden;rest.hidden=!opening;more.setAttribute("aria-expanded",String(opening));more.textContent=opening?"残りの例字を閉じる":label;if(opening){rest.replaceChildren(exampleCells(s.examples.slice(3)));markExposure(s.examples.slice(3).map(e=>e.han))}});more.setAttribute("aria-expanded","false");examples.append(more,rest)}}else examples.append(text("字首・字末の例字はありません。"));if(!s.internalExamples?.length||first.length)body.append(examples);
  const stats=el("div","sl-card");stats.append(el("h3","","この字形の記録"),text("Lv."+(p.level||0)+" / 4 · "+p.wins+"/"+p.attempts+" 正解"),text(p.due?"次の復習日 "+p.due:"復習日は未設定"));for(const [k,f] of Object.entries(p.formats||{}))stats.append(statRow(formatNames[k]||k,f));body.append(stats,details("字形の出典・注意事項",text(s.asset?"既存の強調筆画から抽出。独立した再校閲は未実施。":s.reviewStatus==="schematic"?"模式・近似図。":"参考資料による分類。筆画の完全校閲は未完了。"),source(s.source,"形の出典")));

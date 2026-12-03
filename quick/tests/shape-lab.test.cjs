@@ -68,3 +68,12 @@ test("curriculum coverage and data integrity",()=>{
  const slots=new Set();for(const s of shapes){assert.ok(roots[s.key]);assert.ok(s.kind==="basic"||s.kind==="auxiliary");assert.ok(s.source.startsWith("https://"));for(const e of s.examples){const id=e.han+":"+e.side;assert.ok(!slots.has(id),"duplicate "+id);slots.add(id);assert.equal(e.side==="first"?e.code[0]:e.code.at(-1),s.key);if(byHan.has(e.han))assert.equal(e.code,byHan.get(e.han).cangjie);}}
  assert.ok(slots.size>=830);const sprite=fs.readFileSync(path.join(__dirname,"../shape-lab-parts.svg"),"utf8");for(const s of shapes.filter(x=>x.asset)){assert.ok(sprite.includes('id="'+s.asset.id+'"'));assert.equal(s.contextOnly,false);}console.log("Shape Lab coverage:",shapes.length,"patterns,",slots.size,"example slots, 24 roots");
 });
+
+
+test("candidate standalone diagrams are reproducible and not quiz enabled",()=>{
+ const build=require("../build-shape-assets.cjs"),read=p=>fs.readFileSync(path.join(__dirname,"../",p),"utf8");
+ const manifest=JSON.parse(read("shape-extraction.json")),result=build(manifest,read),win={};new Function("window",dataset)(win);
+ assert.equal(result.svg,read("shape-lab-preview-parts.svg"));assert.equal(manifest.length,6);
+ for(const s of win.QUICK_SHAPE_DATA.filter(x=>x.previewAsset)){assert.equal(s.contextOnly,true);assert.equal(s.referenceOnly,false);assert.deepEqual(s.previewAsset,result.assets[s.id]);assert.ok(s.examples.some(e=>e.han===s.previewAsset.sourceCharacter&&e.side===s.previewAsset.side));}
+ assert.equal(win.QUICK_SHAPE_DATA.filter(x=>x.previewAsset).length,6);assert.equal(win.QUICK_SHAPE_DATA.filter(x=>!x.contextOnly&&!x.referenceOnly).length,73);
+});

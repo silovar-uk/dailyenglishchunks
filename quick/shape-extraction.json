@@ -1,0 +1,50 @@
+[
+  {
+    "id": "f-derived",
+    "han": "標",
+    "side": "last",
+    "file": "stroke-parts-extra.svg",
+    "expectedPaths": 3,
+    "caution": "標の末尾の抽出例。小系の形との境界は再校閲が必要。"
+  },
+  {
+    "id": "i-full",
+    "han": "成",
+    "side": "first",
+    "file": "stroke-parts-extra.svg",
+    "expectedPaths": 4,
+    "caution": "成の字首の抽出例。基本の戈との区別は文脈で確認する。"
+  },
+  {
+    "id": "m-stone",
+    "han": "碼",
+    "side": "first",
+    "file": "stroke-parts-extra.svg",
+    "expectedPaths": 1,
+    "caution": "碼の先頭の横画。ほかの一系の横画と単独では区別しにくい。"
+  },
+  {
+    "id": "m-layer",
+    "han": "工",
+    "side": "first",
+    "file": "stroke-parts.svg",
+    "expectedPaths": 1,
+    "caution": "工の字首の抽出例。末尾の例ではない。"
+  },
+  {
+    "id": "p-seven",
+    "han": "比",
+    "side": "first",
+    "file": "stroke-parts-extra.svg",
+    "expectedPaths": 2,
+    "caution": "比の先頭の抽出例。単独の七の入力コードとは区別する。"
+  },
+  {
+    "id": "t-variant",
+    "han": "關",
+    "side": "last",
+    "file": "stroke-parts.svg",
+    "expectedPaths": 5,
+    "caution": "關の末尾の抽出例。字根表の形との厳密な境界は再校閲が必要。"
+  }
+]

@@ -9276,7 +9276,7 @@ window.QUICK_SHAPE_DATA=[
     "key": "F",
     "label": "不・示系の火の変形",
     "glyph": null,
-    "note": "不・杯・視などの火系の変形。小の形そのものとは別。　単独字形の図は準備中。",
+    "note": "不・杯・視などの火系の変形。小の形そのものとは別。　例字の強調筆画から抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -9332,7 +9332,16 @@ window.QUICK_SHAPE_DATA=[
       "Y"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/f",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "f-derived",
+      "sourceCharacter": "標",
+      "side": "last",
+      "sourceFile": "quick/stroke-parts-extra.svg",
+      "viewBox": "311 456 664 664",
+      "verification": "existing-highlight-preview",
+      "caution": "標の末尾の抽出例。小系の形との境界は再校閲が必要。"
+    }
   },
   {
     "id": "g-variant",
@@ -9518,7 +9527,7 @@ window.QUICK_SHAPE_DATA=[
     "key": "I",
     "label": "戈系の形（構成要素）",
     "glyph": null,
-    "note": "成などの戈系の字首。　単独字形の図は準備中。",
+    "note": "成などの戈系の字首。　例字の強調筆画から抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -9563,7 +9572,16 @@ window.QUICK_SHAPE_DATA=[
       "H"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/i",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "i-full",
+      "sourceCharacter": "成",
+      "side": "first",
+      "sourceFile": "quick/stroke-parts-extra.svg",
+      "viewBox": "45 -75 1157 1157",
+      "verification": "existing-highlight-preview",
+      "caution": "成の字首の抽出例。基本の戈との区別は文脈で確認する。"
+    }
   },
   {
     "id": "k-sick",
@@ -9950,7 +9968,7 @@ window.QUICK_SHAPE_DATA=[
     "key": "M",
     "label": "石・豚の先頭の一系形",
     "glyph": null,
-    "note": "石・豬などの先頭に見られる一系の変形。　単独字形の図は準備中。",
+    "note": "石・豬などの先頭に見られる一系の変形。　例字の強調筆画から抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -10019,14 +10037,23 @@ window.QUICK_SHAPE_DATA=[
       "I"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/m",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "m-stone",
+      "sourceCharacter": "碼",
+      "side": "first",
+      "sourceFile": "quick/stroke-parts-extra.svg",
+      "viewBox": "99 33 385 385",
+      "verification": "existing-highlight-preview",
+      "caution": "碼の先頭の横画。ほかの一系の横画と単独では区別しにくい。"
+    }
   },
   {
     "id": "m-layer",
     "key": "M",
     "label": "一と重なる横画",
     "glyph": null,
-    "note": "工の末尾、左・咗などに現れる一系の部分。　単独字形の図は準備中。",
+    "note": "工の末尾、左・咗などに現れる一系の部分。　例字の強調筆画から抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -10121,7 +10148,16 @@ window.QUICK_SHAPE_DATA=[
       "Q"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/m",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "m-layer",
+      "sourceCharacter": "工",
+      "side": "first",
+      "sourceFile": "quick/stroke-parts.svg",
+      "viewBox": "198 -80 654 654",
+      "verification": "existing-highlight-preview",
+      "caution": "工の字首の抽出例。末尾の例ではない。"
+    }
   },
   {
     "id": "n-down",
@@ -10555,7 +10591,7 @@ window.QUICK_SHAPE_DATA=[
     "key": "P",
     "label": "七に似た心系の形",
     "glyph": null,
-    "note": "七に似た部分は心系に分類される場合がある。　単独字形の図は準備中。",
+    "note": "七に似た部分は心系に分類される場合がある。　例字の強調筆画から抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -10615,7 +10651,16 @@ window.QUICK_SHAPE_DATA=[
       "K"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/p",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "p-seven",
+      "sourceCharacter": "比",
+      "side": "first",
+      "sourceFile": "quick/stroke-parts-extra.svg",
+      "viewBox": "-84 159 767 767",
+      "verification": "existing-highlight-preview",
+      "caution": "比の先頭の抽出例。単独の七の入力コードとは区別する。"
+    }
   },
   {
     "id": "p-variant",
@@ -11424,7 +11469,7 @@ window.QUICK_SHAPE_DATA=[
     "key": "T",
     "label": "關などの廿系変形",
     "glyph": null,
-    "note": "關の末尾で廿に分類される形。　単独字形の図は準備中。",
+    "note": "關の末尾で廿に分類される形。　例字の強調筆画から抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -11471,7 +11516,16 @@ window.QUICK_SHAPE_DATA=[
       "L"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/t",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "t-variant",
+      "sourceCharacter": "關",
+      "side": "last",
+      "sourceFile": "quick/stroke-parts.svg",
+      "viewBox": "221 498 539 539",
+      "verification": "existing-highlight-preview",
+      "caution": "關の末尾の抽出例。字根表の形との厳密な境界は再校閲が必要。"
+    }
   },
   {
     "id": "u-bowl",

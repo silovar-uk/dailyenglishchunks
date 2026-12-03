@@ -46,5 +46,109 @@
     "file": "stroke-parts.svg",
     "expectedPaths": 5,
     "caution": "關の末尾の抽出例。字根表の形との厳密な境界は再校閲が必要。"
+  },
+  {
+    "id": "b-flat",
+    "han": "罕",
+    "side": "first",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 2,
+    "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+  },
+  {
+    "id": "b-diagonal",
+    "han": "炙",
+    "side": "first",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 4,
+    "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+  },
+  {
+    "id": "e-bottom",
+    "han": "泰",
+    "side": "last",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 5,
+    "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+  },
+  {
+    "id": "h-derived",
+    "han": "反",
+    "side": "first",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 2,
+    "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+  },
+  {
+    "id": "m-bent",
+    "han": "刁",
+    "side": "last",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 1,
+    "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+  },
+  {
+    "id": "n-down",
+    "han": "乞",
+    "side": "last",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 1,
+    "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+  },
+  {
+    "id": "o-last-stroke",
+    "han": "尺",
+    "side": "last",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 1,
+    "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+  },
+  {
+    "id": "p-bottom",
+    "han": "慕",
+    "side": "last",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 4,
+    "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+  },
+  {
+    "id": "q-main",
+    "han": "牛",
+    "side": "last",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 3,
+    "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+  },
+  {
+    "id": "s-top",
+    "han": "己",
+    "side": "first",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 2,
+    "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+  },
+  {
+    "id": "v-mouse",
+    "han": "鼠",
+    "side": "last",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 1,
+    "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+  },
+  {
+    "id": "w-mother",
+    "han": "母",
+    "side": "first",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 2,
+    "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+  },
+  {
+    "id": "y-turned",
+    "han": "文",
+    "side": "first",
+    "file": "shape-lab-candidate-context.svg",
+    "expectedPaths": 2,
+    "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
   }
 ]

@@ -232,3 +232,11 @@
 - 図鑑の詳細に元の漢字・強調筆画・出典・校閲上の注意を表示。独立した筆画境界の校閲前なので、参考図を正引き・逆引きの新規出題には用いない。
 - `shape-extraction.json` が抽出定義、`node quick/build-shape-assets.cjs` がSVG再生成、`--check` が生成済みファイルとの一致検証。既存素材のライセンスを継承。図鑑での表示数と単独出題数を分離する。
 - 学習ID・保存キー・字首字末の例字対応を変更しない。
+
+
+## 単独字形の整備 Phase 2A（2026-12-03）
+
+- Hanzi Writer Data（Make Me a Hanzi / Arphic）から13例字の筆画データを取得。字根表の例字と既存コードを照合し、候補の筆画番号（1始まり）を `shape-candidate-strokes.json` に記録。外部字根表の画像の転載は行わない。
+- 既存73単独図＋19参考抽出図＝92/106系統。未整備14系統（Phase 2残13、Phase 3特殊形1）。新しい候補図は図鑑のみ。単独出題73系統、通常の強調問題の登録261件、学習履歴は維持する。
+- 生成スクリプトは単独・漢字内強調の両SVGを再現し、`--check` で検証可能。筆画境界の独立校閲前であり、既存の出題用強調図とは別レジストリで扱う。
+- 典拠：[Hanzi Writer Data](https://github.com/chanind/hanzi-writer-data)、[倉頡字根表](https://www.cangjieworkbook.com/ja/reference/radicals)。Arphicライセンスを維持。実機とCIは別途確認する。

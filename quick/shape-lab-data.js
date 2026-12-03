@@ -8650,7 +8650,7 @@ window.QUICK_SHAPE_DATA=[
     "key": "B",
     "label": "横長の覆い形",
     "glyph": null,
-    "note": "平たくなった月系の覆い形。　単独字形の図は準備中。漢字の字首・字末から練習できます。",
+    "note": "平たくなった月系の覆い形。漢字の字首・字末から練習できます。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -8701,14 +8701,23 @@ window.QUICK_SHAPE_DATA=[
       "Y"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/b",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "b-flat",
+      "sourceCharacter": "罕",
+      "side": "first",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "92 -181 865 865",
+      "verification": "existing-highlight-preview",
+      "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+    }
   },
   {
     "id": "b-diagonal",
     "key": "B",
     "label": "斜めの月系の形",
     "glyph": null,
-    "note": "然などの上部にある月系の斜めの形。　単独字形の図は準備中。",
+    "note": "然などの上部にある月系の斜めの形。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -8783,7 +8792,16 @@ window.QUICK_SHAPE_DATA=[
       "O"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/b",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "b-diagonal",
+      "sourceCharacter": "炙",
+      "side": "first",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "158 -37 623 623",
+      "verification": "existing-highlight-preview",
+      "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+    }
   },
   {
     "id": "c-top-dots",
@@ -9139,7 +9157,7 @@ window.QUICK_SHAPE_DATA=[
     "key": "E",
     "label": "水の下部変形",
     "glyph": null,
-    "note": "錄・康などに見られる水系の下部形。ここでは樣などの末尾を例にする。　単独字形の図は準備中。",
+    "note": "錄・康などに見られる水系の下部形。ここでは樣などの末尾を例にする。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -9251,7 +9269,16 @@ window.QUICK_SHAPE_DATA=[
       "Y"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/e",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "e-bottom",
+      "sourceCharacter": "泰",
+      "side": "last",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "149 398 682 682",
+      "verification": "existing-highlight-preview",
+      "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+    }
   },
   {
     "id": "e-v5",
@@ -9443,7 +9470,7 @@ window.QUICK_SHAPE_DATA=[
     "key": "H",
     "label": "爪・斤に現れる竹の変形",
     "glyph": null,
-    "note": "竹から派生した形。析・返などの内部にも現れる。　単独字形の図は準備中。漢字の字首・字末から練習できます。",
+    "note": "竹から派生した形。析・返などの内部にも現れる。漢字の字首・字末から練習できます。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -9520,7 +9547,16 @@ window.QUICK_SHAPE_DATA=[
       "I"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/h",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "h-derived",
+      "sourceCharacter": "反",
+      "side": "first",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "-82 -23 989 989",
+      "verification": "existing-highlight-preview",
+      "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+    }
   },
   {
     "id": "i-full",
@@ -9910,7 +9946,7 @@ window.QUICK_SHAPE_DATA=[
     "key": "M",
     "label": "折れを含む一系の形",
     "glyph": null,
-    "note": "羽・刁などの末尾に現れる一系の折れ形。",
+    "note": "羽・刁などの末尾に現れる一系の折れ形。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -9961,7 +9997,16 @@ window.QUICK_SHAPE_DATA=[
       "L"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/m",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "m-bent",
+      "sourceCharacter": "刁",
+      "side": "last",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "104 196 584 584",
+      "verification": "existing-highlight-preview",
+      "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+    }
   },
   {
     "id": "m-stone",
@@ -10164,7 +10209,7 @@ window.QUICK_SHAPE_DATA=[
     "key": "N",
     "label": "下向きの弓系の折れ形",
     "glyph": null,
-    "note": "乞・乾などの末尾に現れる弓系の形。　単独字形の図は準備中。漢字の字首・字末から練習できます。",
+    "note": "乞・乾などの末尾に現れる弓系の形。漢字の字首・字末から練習できます。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -10228,7 +10273,16 @@ window.QUICK_SHAPE_DATA=[
       "S"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/n",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "n-down",
+      "sourceCharacter": "乞",
+      "side": "last",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "119 211 918 918",
+      "verification": "existing-highlight-preview",
+      "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+    }
   },
   {
     "id": "o-slash-horizontal",
@@ -10401,7 +10455,7 @@ window.QUICK_SHAPE_DATA=[
     "key": "O",
     "label": "人の末尾の払い",
     "glyph": null,
-    "note": "人系の末尾の筆画。　単独字形の図は準備中。",
+    "note": "人系の末尾の筆画。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -10500,14 +10554,23 @@ window.QUICK_SHAPE_DATA=[
       "V"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/o",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "o-last-stroke",
+      "sourceCharacter": "尺",
+      "side": "last",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "259 244 790 790",
+      "verification": "existing-highlight-preview",
+      "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+    }
   },
   {
     "id": "p-bottom",
     "key": "P",
     "label": "心の下部の変形",
     "glyph": null,
-    "note": "心の下部形は恭・慕などに現れる。　単独字形の図は準備中。漢字の字首・字末から練習できます。",
+    "note": "心の下部形は恭・慕などに現れる。漢字の字首・字末から練習できます。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -10584,7 +10647,16 @@ window.QUICK_SHAPE_DATA=[
       "C"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/p",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "p-bottom",
+      "sourceCharacter": "慕",
+      "side": "last",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "187 478 614 614",
+      "verification": "existing-highlight-preview",
+      "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+    }
   },
   {
     "id": "p-seven",
@@ -10738,7 +10810,7 @@ window.QUICK_SHAPE_DATA=[
     "key": "Q",
     "label": "手の横画と縦画の部分",
     "glyph": null,
-    "note": "牛・羊・青などに含まれる手系形。　単独字形の図は準備中。",
+    "note": "牛・羊・青などに含まれる手系形。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -10807,7 +10879,16 @@ window.QUICK_SHAPE_DATA=[
       "G"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/q",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "q-main",
+      "sourceCharacter": "牛",
+      "side": "last",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "-68 -71 1172 1172",
+      "verification": "existing-highlight-preview",
+      "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+    }
   },
   {
     "id": "q-variant",
@@ -10898,7 +10979,7 @@ window.QUICK_SHAPE_DATA=[
     "key": "S",
     "label": "尸の上半分に相当する形",
     "glyph": null,
-    "note": "己・巨・雪などに見られる尸系形。　単独字形の図は準備中。",
+    "note": "己・巨・雪などに見られる尸系形。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -10980,7 +11061,16 @@ window.QUICK_SHAPE_DATA=[
       "U"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/s",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "s-top",
+      "sourceCharacter": "己",
+      "side": "first",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "178 -11 578 578",
+      "verification": "existing-highlight-preview",
+      "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+    }
   },
   {
     "id": "s-short",
@@ -11726,7 +11816,7 @@ window.QUICK_SHAPE_DATA=[
     "key": "V",
     "label": "鼠などの斜めの女系形",
     "glyph": null,
-    "note": "鼠・蠟などの構成要素に現れる形。　単独字形の図は準備中。漢字の字首・字末から練習できます。",
+    "note": "鼠・蠟などの構成要素に現れる形。漢字の字首・字末から練習できます。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -11777,14 +11867,23 @@ window.QUICK_SHAPE_DATA=[
       "L"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/v",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "v-mouse",
+      "sourceCharacter": "鼠",
+      "side": "last",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "488 383 629 629",
+      "verification": "existing-highlight-preview",
+      "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+    }
   },
   {
     "id": "w-mother",
     "key": "W",
     "label": "母・每の田系の変形",
     "glyph": null,
-    "note": "母・毋などに現れる田系の変形。母の原碼WYI、毋の原碼WJH。",
+    "note": "母・毋などに現れる田系の変形。母の原碼WYI、毋の原碼WJH。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -11822,14 +11921,23 @@ window.QUICK_SHAPE_DATA=[
       "R"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/w",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "w-mother",
+      "sourceCharacter": "母",
+      "side": "first",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "-10 -9 1072 1072",
+      "verification": "existing-highlight-preview",
+      "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+    }
   },
   {
     "id": "y-turned",
     "key": "Y",
     "label": "卜を横向きにした形",
     "glyph": null,
-    "note": "文・亡・充の字首に現れる卜系の形。",
+    "note": "文・亡・充の字首に現れる卜系の形。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
     "kind": "auxiliary",
     "reviewStatus": "reference-associated",
     "contextOnly": true,
@@ -11880,7 +11988,16 @@ window.QUICK_SHAPE_DATA=[
       "H"
     ],
     "source": "https://www.cangjieworkbook.com/ja/reference/radical/y",
-    "referenceOnly": false
+    "referenceOnly": false,
+    "previewAsset": {
+      "id": "y-turned",
+      "sourceCharacter": "文",
+      "side": "first",
+      "sourceFile": "quick/shape-lab-candidate-context.svg",
+      "viewBox": "81 -163 773 773",
+      "verification": "existing-highlight-preview",
+      "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+    }
   }
 ];
 window.QUICK_SHAPE_ROOTS={"A":"日","B":"月","C":"金","D":"木","E":"水","F":"火","G":"土","H":"竹","I":"戈","J":"十","K":"大","L":"中","M":"一","N":"弓","O":"人","P":"心","Q":"手","R":"口","S":"尸","T":"廿","U":"山","V":"女","W":"田","Y":"卜"};

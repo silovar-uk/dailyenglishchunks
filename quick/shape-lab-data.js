@@ -8650,10 +8650,10 @@ window.QUICK_SHAPE_DATA=[
     "key": "B",
     "label": "横長の覆い形",
     "glyph": null,
-    "note": "平たくなった月系の覆い形。漢字の字首・字末から練習できます。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
+    "note": "平たくなった月系の覆い形。漢字の字首・字末から練習できます。　罕の上部の冖に相当する2筆画。月系の平たい覆い形。 典拠照合済みの抽出図で練習できます。",
     "kind": "auxiliary",
-    "reviewStatus": "reference-associated",
-    "contextOnly": true,
+    "reviewStatus": "source-crosschecked-extraction",
+    "contextOnly": false,
     "examples": [
       {
         "han": "罕",
@@ -8710,6 +8710,20 @@ window.QUICK_SHAPE_DATA=[
       "viewBox": "92 -181 865 865",
       "verification": "existing-highlight-preview",
       "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+    },
+    "standaloneReview": {
+      "method": "reference-and-stroke-order-crosscheck",
+      "date": "2026-12-03",
+      "sourceCharacter": "罕",
+      "indices": [
+        1,
+        2
+      ],
+      "rootSource": "https://www.cangjieworkbook.com/ja/reference/radical/b",
+      "codeSource": "https://www.hkcards.com/cj/cj-char-%E7%BD%95.html",
+      "basis": "罕の上部の冖に相当する2筆画。月系の平たい覆い形。",
+      "scope": "source-example-only",
+      "humanReview": false
     }
   },
   {
@@ -8717,10 +8731,10 @@ window.QUICK_SHAPE_DATA=[
     "key": "B",
     "label": "斜めの月系の形",
     "glyph": null,
-    "note": "然などの上部にある月系の斜めの形。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
+    "note": "然などの上部にある月系の斜めの形。　炙の火より上の4筆画が月系の斜め形。 典拠照合済みの抽出図で練習できます。",
     "kind": "auxiliary",
-    "reviewStatus": "reference-associated",
-    "contextOnly": true,
+    "reviewStatus": "source-crosschecked-extraction",
+    "contextOnly": false,
     "examples": [
       {
         "han": "然",
@@ -8801,6 +8815,22 @@ window.QUICK_SHAPE_DATA=[
       "viewBox": "158 -37 623 623",
       "verification": "existing-highlight-preview",
       "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+    },
+    "standaloneReview": {
+      "method": "reference-and-stroke-order-crosscheck",
+      "date": "2026-12-03",
+      "sourceCharacter": "炙",
+      "indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rootSource": "https://www.cangjieworkbook.com/ja/reference/radical/b",
+      "codeSource": "https://www.hkcards.com/cj/cj-char-%E7%82%99.html",
+      "basis": "炙の火より上の4筆画が月系の斜め形。",
+      "scope": "source-example-only",
+      "humanReview": false
     }
   },
   {
@@ -10281,10 +10311,10 @@ window.QUICK_SHAPE_DATA=[
     "key": "N",
     "label": "下向きの弓系の折れ形",
     "glyph": null,
-    "note": "乞・乾などの末尾に現れる弓系の形。漢字の字首・字末から練習できます。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
+    "note": "乞・乾などの末尾に現れる弓系の形。漢字の字首・字末から練習できます。　乞の最後の折れ鉤1筆画。弓系の下向き変形。 典拠照合済みの抽出図で練習できます。",
     "kind": "auxiliary",
-    "reviewStatus": "reference-associated",
-    "contextOnly": true,
+    "reviewStatus": "source-crosschecked-extraction",
+    "contextOnly": false,
     "examples": [
       {
         "han": "乞",
@@ -10354,6 +10384,19 @@ window.QUICK_SHAPE_DATA=[
       "viewBox": "119 211 918 918",
       "verification": "existing-highlight-preview",
       "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+    },
+    "standaloneReview": {
+      "method": "reference-and-stroke-order-crosscheck",
+      "date": "2026-12-03",
+      "sourceCharacter": "乞",
+      "indices": [
+        3
+      ],
+      "rootSource": "https://www.cangjieworkbook.com/ja/reference/radical/n",
+      "codeSource": "https://www.hkcards.com/cj/cj-char-%E4%B9%9E.html",
+      "basis": "乞の最後の折れ鉤1筆画。弓系の下向き変形。",
+      "scope": "source-example-only",
+      "humanReview": false
     }
   },
   {
@@ -10651,10 +10694,10 @@ window.QUICK_SHAPE_DATA=[
     "key": "P",
     "label": "心の下部の変形",
     "glyph": null,
-    "note": "心の下部形は恭・慕などに現れる。漢字の字首・字末から練習できます。　例字から筆画を抽出した参考図を掲載（単独出題は未対応）。",
+    "note": "心の下部形は恭・慕などに現れる。漢字の字首・字末から練習できます。　慕の大より下の4筆画が心系の下部形。 典拠照合済みの抽出図で練習できます。",
     "kind": "auxiliary",
-    "reviewStatus": "reference-associated",
-    "contextOnly": true,
+    "reviewStatus": "source-crosschecked-extraction",
+    "contextOnly": false,
     "examples": [
       {
         "han": "恭",
@@ -10737,6 +10780,22 @@ window.QUICK_SHAPE_DATA=[
       "viewBox": "187 478 614 614",
       "verification": "existing-highlight-preview",
       "caution": "字根表と例字を照合し、筆画番号を指定した参考抽出図。境界の独立校閲は未実施。"
+    },
+    "standaloneReview": {
+      "method": "reference-and-stroke-order-crosscheck",
+      "date": "2026-12-03",
+      "sourceCharacter": "慕",
+      "indices": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "rootSource": "https://www.cangjieworkbook.com/ja/reference/radical/p",
+      "codeSource": "https://www.hkcards.com/cj/cj-char-%E6%85%95.html",
+      "basis": "慕の大より下の4筆画が心系の下部形。",
+      "scope": "source-example-only",
+      "humanReview": false
     }
   },
   {

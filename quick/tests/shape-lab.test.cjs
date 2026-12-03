@@ -52,7 +52,8 @@ const smoke=function smoke(source,assert){
  const shown=new Set();for(let i=0;i<10;i++){
  const panel=find(n=>n.className==="sl-card sl-question");const glyph=find(n=>n.className==="sl-glyph"&&panel.children.includes(n)).textContent;
  assert(glyph&&!previously.has(glyph)&&!shown.has(glyph),"transfer question not previously shown");shown.add(glyph);
- if(i===0)clickText("ヒント");const opt=nodes(dialog).filter(n=>n.tagName==="button"&&n.className==="sl-option");opt[0].click();
+ if(i===0){assert(!nodes(dialog).some(n=>n.tagName==="button"&&n.textContent.includes("レントゲン")),"no answer aid before response");clickText("ヒント");}const opt=nodes(dialog).filter(n=>n.tagName==="button"&&n.className==="sl-option");opt[0].click();
+ if(i===0){const record=stored["quick-lab-shapes-v1"],toggle=find(n=>n.tagName==="button"&&n.textContent==="この漢字の字形レントゲンを見る");assert(toggle.attributes["aria-expanded"]==="false","xray collapsed");toggle.click();const xr=find(n=>n.className==="sl-card sl-xray");assert(xr.textContent.includes(glyph),"xray uses current question");assert(!nodes(xr).some(n=>n.tagName==="button"&&n.textContent==="次の例字 →"),"no other examples in challenge");clickText("漢字全体");clickText("単独字形");assert(stored["quick-lab-shapes-v1"]===record,"xray does not change scoring or exposure");toggle.click();assert(toggle.attributes["aria-expanded"]==="false","xray closes");toggle.click();assert(find(n=>n.className==="sl-card sl-xray")===xr,"xray view retained");}
  const nextButton=nodes(dialog).find(n=>n.tagName==="button"&&n.textContent==="次の問題 →");if(!nextButton){clickText("結果を見る");break;}nextButton.click();
  }
  assert(dialog.textContent.includes("ヒントなし正解"),"transfer result");const saved=JSON.parse(stored["quick-lab-shapes-v1"]);assert([...shown].every(h=>saved.exposed.includes(h)),"exposure persisted");assert(Object.values(saved.items).reduce((n,p)=>n+(p.formats?.transfer?.attempts||0),0)===shown.size,"transfer format stats");clickText("字形ラボへ戻る");dialog.close();

@@ -371,6 +371,12 @@ function renderQuestion(){
   markExposure(q.challenge?examples:[...examples,...noteChars(s.note)]);
   if(q.type==="contrast"){const comparison=el("div","sl-grid");for(const other of [q.pair.a,q.pair.b]){const c=el("div","sl-card");append(c,glyph(other,true),text(ROOTS[other.key]+" "+other.key+" · "+other.label));comparison.append(c)}feedback.append(comparison,text(q.pair.note));}
   else if(!q.challenge)feedback.append(text(s.note));
+  if(q.example){
+   const host=el("div","sl-xray-answer"),toggle=button("この漢字の字形レントゲンを見る",()=>{
+    const opening=host.hidden;host.hidden=!opening;toggle.setAttribute("aria-expanded",String(opening));toggle.textContent=opening?"字形レントゲンを閉じる":"この漢字の字形レントゲンを見る";
+    if(opening&&!host.children.length){const card=xrayCard(s,q.example);if(card)host.append(card);}
+   },"sl-quiet");host.hidden=true;toggle.setAttribute("aria-expanded","false");feedback.append(toggle,host);
+  }
   feedback.append(details("例字・出典を見る",el("div","sl-example",examples.join("　")||"例字準備中"),source(q.example?q.example.source:s.source,"分解・字形の出典")));setFooter(summary,controls);
  }else if(se.helped){if(!q.challenge)markExposure(noteChars(s.note));const hint=el("div","sl-card");hint.setAttribute("role","status");hint.append(el("h3","sl-label","ヒント： "+ROOTS[s.key]+" "+s.key),text(q.challenge?"ヒント使用のため自力正答には含まれません。":s.note));feedback.append(hint);setFooter(controls);}
  else setFooter(controls);
@@ -397,7 +403,7 @@ function showMistake(q,input){clearMistake();if(!q||q.code.length!==2)return;con
  if(!bridge.children.length){bridge.append(button("✦ 字形ラボで補助字形を確認",open))}
  bridge.hidden=false;
 }
-window.QuickShapeLab={open,showMistake,clearMistake,version:8,coverage};
+window.QuickShapeLab={open,showMistake,clearMistake,version:9,coverage};
 })(window.QUICK_SHAPE_DATA||[
   {
     "id": "v-tail",

@@ -508,6 +508,28 @@
       "addedAt": "2026-12-03T08:35:00+09:00",
       "updatedAt": "2026-12-03T08:35:00+09:00",
       "variants": []
+    },
+    {
+      "id": "my-000046",
+      "text": "保重身體呀",
+      "jyutping": "bou2 zung6 san1 tai2 aa3",
+      "meaning": "体を大事にしてね！",
+      "note": "保重＝自分を大切にする、身體＝身体・健康。相手を気遣う言葉。",
+      "category": "気遣い",
+      "addedAt": "2026-12-05T12:32:30+09:00",
+      "updatedAt": "2026-12-05T12:32:30+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000047",
+      "text": "身體最緊要呀",
+      "jyutping": "san1 tai2 zeoi3 gan2 jiu3 aa3",
+      "meaning": "何よりも体が大事だよ！",
+      "note": "最＝最も、緊要＝大切・重要。無理をしないでほしいときに使う。",
+      "category": "気遣い",
+      "addedAt": "2026-12-05T12:32:30+09:00",
+      "updatedAt": "2026-12-05T12:32:30+09:00",
+      "variants": []
     }
   ],
   "supplement": {
@@ -626,6 +648,14 @@
     "覆": {
       "cangjie": "MWHOE",
       "source": "https://www.hkcards.com/cj/cj-char-%E8%A6%86.html"
+    },
+    "保": {
+      "cangjie": "ORD",
+      "source": "https://ecj.hk/zh/character/%E4%BF%9D/"
+    },
+    "重": {
+      "cangjie": "HJWG",
+      "source": "https://www.hkcards.com/cj/cj-char-%E9%87%8D.html"
     }
   }
 }

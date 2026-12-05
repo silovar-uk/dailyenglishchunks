@@ -271,7 +271,8 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
 @media(prefers-reduced-motion:reduce){#quickFxOverlay:not(.qfx-test) .qfx-card{animation:none}#quickFxOverlay:not(.qfx-test) .qfx-particle{display:none}}
 @media(hover:hover) and (pointer:fine){#inputKeyboard .keyboard button:hover:not(:active){border-color:#9af5f6;background:#30526e;box-shadow:0 0 10px #83ecf233}}
 /* Learning-mode navigation: compact, labeled and touch-friendly. */
-#quickLearningNav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 4px}
+#quickLearningNav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 4px}
+@media(max-width:350px){#quickLearningNav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #quickLearningNav .learning-mode{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:44px;min-width:0;padding:5px 6px;border:1px solid #425c7b;border-radius:9px;background:#15233b;color:#e1edf9;text-align:center;text-decoration:none;line-height:1.25}
 #quickLearningNav strong{font-size:12px;font-weight:800}
 #quickLearningNav small{font-size:10px;color:#bdd0e0;white-space:nowrap}
@@ -422,6 +423,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
   <span class="learning-mode current" aria-current="page"><strong>基礎編</strong><small>単字・字根</small></span>
   <a class="learning-mode" href="./phrases.html" aria-label="練習編：実用105表現の速成入力"><strong>練習編</strong><small>フレーズ入力 ↗</small></a>
   <a class="learning-mode practical" href="./my/" aria-label="実用編：我的廣東話、自分が学んだ表現"><strong>実用編</strong><small lang="yue-Hant">我的廣東話 ↗</small></a>
+  <a class="learning-mode practical" href="./conversations/" aria-label="会話編：廣東話對話集"><strong>会話編</strong><small>聞く・返す ↗</small></a>
 </nav>
 <details class="route-drawer" id="routeDrawer"><summary>🚉 路線・コースを変更 <span class="route-hint">いつでも切替</span></summary><div class="route-controls"><div class="course-picker"><label for="course">出題コース</label><select id="course" aria-label="出題コース"><option value="hk">★ 香港で使う漢字</option><option value="phrase">挨拶・日常表現</option><option value="rare">日本では見慣れない字</option><option value="starter">入門54字</option><option value="basic100">基本100字</option><option value="daily150">香港日常150字</option><option value="scene200">生活場面200字</option><option value="roots250">字根比較250字</option><option value="anatomy">字根の解剖室・全323字</option><option value="all" selected>すべて</option></select></div><div id="scenePicker" class="course-picker hidden"><label for="scene">学習する場面</label><select id="scene" aria-label="学習する場面"><option value="all">すべて</option><option value="food">食事・カフェ</option><option value="shopping">買い物</option><option value="travel">移動・外出</option></select></div><div class="tabs" role="group" aria-label="学習モード"><button id="modeAll" aria-pressed="true">今日の10問</button><button id="modeReview" aria-pressed="false">苦手を復習</button></div>
 </div></details>

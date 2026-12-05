@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1e"><title>廣東話對話集 | Quick Lab</title><link rel="stylesheet" href="./styles.css?v=1"></head>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1e"><title>廣東話對話集 | Quick Lab</title><link rel="stylesheet" href="./styles.css?v=2"></head>
 <body><main>
 <header><a href="../">‹ Quick Lab</a><a href="../my/">我的廣東話 ↗</a></header>
 <h1 lang="yue-Hant-HK">廣東話對話集</h1><p class="lead">聞いてわかる。すぐに返せる。</p>
 <section id="home">
 <div class="hero"><span class="eyebrow">START HERE</span><h2>今日、疲れた？</h2><p lang="yue-Hant-HK" class="han">今日攰唔攰呀？</p><p class="muted">まずは短い会話を聞いてみよう。</p><button id="recommend" class="primary" disabled>▶ 会話を聞く</button><button id="resume" hidden>前回の続きを開く</button></div>
+<section class="review-home" aria-labelledby="reviewHeading"><div class="eyebrow">RECALL / 復習</div><h2 id="reviewHeading">返事を思い出す</h2><p class="muted">相手の一言を聞き、自力で返せるか試そう。</p><div class="review-stats"><div><strong id="dueCount">0</strong><span>復習時期</span></div><div><strong id="newCount">0</strong><span>未評価</span></div><div><strong id="goodCount">0</strong><span>前回自力で返せた</span></div></div><div class="review-choices"><button id="reviewDue" class="primary" disabled>今日の復習</button><button id="reviewNew" disabled>新しい問題</button><button id="reviewAll" disabled>すべてから練習</button></div></section>
 <h2>場面から探す</h2><div class="filters"><input id="search" type="search" placeholder="日本語・繁体字・粤拼で検索" aria-label="会話を検索"><select id="category" aria-label="カテゴリー"><option value="">すべての場面</option></select><label class="check"><input type="checkbox" id="onlySaved"> 保存した会話のみ</label></div><p id="count" class="muted" aria-live="polite"></p><div id="list" class="lesson-list"><p class="muted">読み込み中…</p></div>
 </section>
 <section id="detail" hidden>
@@ -16,7 +17,12 @@
 <div class="player"><div class="player-top"><span class="eyebrow">会話プレーヤー</span><span id="position">—</span></div><div class="player-actions"><button id="playAll" class="primary">▶ 会話を再生</button><button id="stop">■ 停止</button><button id="nextTurn" class="primary" hidden>次へ →</button></div></div>
 <button id="complete" class="wide">✓ 練習済みにする</button>
 </section>
+<section id="reviewScreen" hidden aria-labelledby="reviewTitle">
+<div class="detail-head"><button id="reviewBack">‹ 一覧へ</button><span id="reviewPosition" class="muted"></span></div>
+<h2 id="reviewTitle">返事を思い出す</h2><div id="reviewProgress" class="review-progress"><div id="reviewBar"></div></div>
+<div id="reviewCard" class="review-card"></div><div id="reviewFinish" class="review-card" hidden><h3>お疲れさま！</h3><p id="reviewResult"></p><p class="muted">次回の復習時期を記録しました。音声や発音の自動採点ではありません。</p><button id="reviewFinishHome" class="primary">ホームへ</button></div>
+</section>
 <p id="status" class="status" role="status" aria-live="polite"></p>
 <details class="settings"><summary>音声・再生設定</summary><p id="voiceStatus" class="muted"></p><label>音声候補<select id="voice"><option value="">自動選択</option></select></label><button id="voiceTest">▶ テスト音声</button><div class="filters"><label>再生速度<select id="rate"><option value="0.65">ゆっくり 0.65×</option><option value="0.85">標準 0.85×</option><option value="1">1.0×</option><option value="1.15">1.15×</option></select></label><label>発言間隔<select id="gap"><option value="0">なし</option><option value="0.8">0.8秒</option><option value="2">2秒</option></select></label></div><p class="muted">端末の合成音声を使用します。音声候補の言語・発音はテストでご確認ください。広東語候補がなければ再生しません。</p></details>
 <footer>学習履歴・設定はこのブラウザに保存します。教材の粤拼は <a href="https://jyutping.org/ja/jyutping/">粤拼方式</a>。速成コードは既存倉頡辞書の先頭・末尾から算出します。音声はネイティブ録音ではありません。</footer>
-</main><script src="../data.js"></script><script src="./audio.js?v=1"></script><script src="./app.js?v=1"></script></body></html>
+</main><script src="../data.js"></script><script src="./audio.js?v=1"></script><script src="./review.js?v=1"></script><script src="./app.js?v=2"></script></body></html>

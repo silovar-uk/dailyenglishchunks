@@ -445,5 +445,47 @@
         }
       ]
     }
-  ]
+  ],
+  "supplement": {
+    "休": {
+      "cangjie": "OD",
+      "source": "https://typechinese.io/zh-TW/blog/quick-character-reference"
+    },
+    "息": {
+      "cangjie": "HUP",
+      "source": "https://gist.github.com/lotem/2335341"
+    },
+    "忙": {
+      "cangjie": "PYV",
+      "source": "https://gist.github.com/lotem/2335341"
+    },
+    "燒": {
+      "cangjie": "FGGU",
+      "source": "https://gist.github.com/lotem/2335341"
+    },
+    "走": {
+      "cangjie": "GYO",
+      "source": "https://gist.github.com/lotem/2335341"
+    },
+    "八": {
+      "cangjie": "HO",
+      "source": "https://www.xn--0vqu8au0tro7d.com/list/char/%E5%85%AB"
+    },
+    "六": {
+      "cangjie": "YC",
+      "source": "https://gist.github.com/lotem/2335341"
+    },
+    "七": {
+      "cangjie": "JU",
+      "source": "https://www.hkcards.com/cj/cj-char-%E4%B8%83%E4%B8%83%E5%85%AB%E5%85%AB.html"
+    },
+    "叻": {
+      "cangjie": "RKS",
+      "source": "https://dict.tw/dict/%E5%8F%BB"
+    },
+    "傾": {
+      "cangjie": "OPMC",
+      "source": "https://www.cns11643.gov.tw/wordView.jsp?ID=90928"
+    }
+  }
 }

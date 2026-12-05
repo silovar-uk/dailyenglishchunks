@@ -1,4 +1,4 @@
-# 廣東話對話集 / Quick Conversations v1
+# 廣東話對話集 / Quick Conversations v2
 
 ## Use
 Open `quick/conversations/` on GitHub Pages. Select a dialogue or tap the recommended one to play it. In reply practice choose role A/B; your own turns wait for the Next button, and the example can be revealed independently. Settings and favorites stay in this browser.
@@ -17,4 +17,15 @@ Add a unique conversation ID, title, category, scene, level and ordered turns wi
 Check all DOM IDs, JavaScript syntax, unique IDs, Jyutping token shape/count, dictionary coverage and navigation. On physical iPhone/Safari, verify voice test, single playback, sequence, stop/restart, switching lessons, role waits, and failure with no Cantonese voice. Speech is synthesized; voice labels do not guarantee pronunciation. No server, microphone, or analytics.
 
 ## Scope
-Initial implementation: 12 dialogues, reading/listening, A/B reply, speed, gap, favorites, completed status and lookup. Future: adaptive review, spaced repetition, branching conversations, recorded audio, export. No automatic import from scheduled chat lessons.
+Initial implementation: 12 dialogues, reading/listening, A/B reply, speed, gap, favorites, completed status and lookup. Phase 4: self-rated spaced reply review. Future: branching conversations, recorded audio, export. No automatic import from scheduled chat lessons.
+
+## Reply review (Phase 4)
+Each adjacent pair of turns creates one recall card, keyed by the response turn ID. The opening turn is not a response card. With 12 four-turn dialogues this yields 36 cards.
+- Home shows due cards, never-rated cards, and cards whose latest self-rating was confident.
+- Today, new and all queues contain up to 10 distinct cards per session. Due cards are ordered oldest first. All includes cards not yet due, so deliberate early practice is possible.
+- Play the prompt, optionally show its text or the Japanese response hint, then reveal an example and self-rate. Different appropriate answers are valid; no automated speech grading.
+- Again: due in 10 minutes, stage reset. Hard: due in 1 day, stage decreased by one (minimum zero). Good: 1, 3, 7, 14, 30, 60 days based on the current stage, then advance; cap at 60 days. These are configurable design defaults, not scientifically validated optimal intervals. Dates are elapsed durations, displayed in JST.
+- In role practice, revealed response turns (except opening turns) can also be rated. Ratings share the same records.
+- Existing localStorage key and fields are preserved; the optional review object is added without migration or server traffic.
+- Only explicit self-ratings create records. Merely opening, listening, revealing or skipping does not mark recall as successful.
+- Review is independent of favorites and conversation completion.

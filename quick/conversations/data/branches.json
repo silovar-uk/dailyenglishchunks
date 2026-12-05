@@ -1,0 +1,445 @@
+{
+  "schemaVersion": 1,
+  "scenarios": [
+    {
+      "id": "tired",
+      "title": "今日、疲れた？",
+      "scene": "一日の終わり、友達からのメッセージ",
+      "start": "q",
+      "nodes": [
+        {
+          "id": "q",
+          "prompt": {
+            "han": "今日攰唔攰呀？",
+            "jy": "gam1 jat6 gui6 m4 gui6 aa3",
+            "ja": "今日、疲れた？"
+          },
+          "choices": [
+            {
+              "id": "tired",
+              "reply": {
+                "han": "有啲攰呀。",
+                "jy": "jau5 di1 gui6 aa3",
+                "ja": "ちょっと疲れたよ。"
+              },
+              "next": "care"
+            },
+            {
+              "id": "fine",
+              "reply": {
+                "han": "唔攰呀。",
+                "jy": "m4 gui6 aa3",
+                "ja": "疲れてないよ。"
+              },
+              "next": "fine"
+            }
+          ]
+        },
+        {
+          "id": "care",
+          "prompt": {
+            "han": "辛苦晒！好好休息呀！",
+            "jy": "san1 fu2 saai3 hou2 hou2 jau1 sik1 aa3",
+            "ja": "お疲れさま！ゆっくり休んでね。"
+          },
+          "choices": [
+            {
+              "id": "thanks",
+              "reply": {
+                "han": "多謝你呀！",
+                "jy": "do1 ze6 nei5 aa3",
+                "ja": "ありがとう！"
+              },
+              "next": "night"
+            },
+            {
+              "id": "tomorrow",
+              "reply": {
+                "han": "聽日再傾啦！",
+                "jy": "ting1 jat6 zoi3 king1 laa1",
+                "ja": "また明日話そう！"
+              },
+              "next": "night"
+            }
+          ]
+        },
+        {
+          "id": "fine",
+          "prompt": {
+            "han": "咁就好啦！想唔想食飯呀？",
+            "jy": "gam2 zau6 hou2 laa1 soeng2 m4 soeng2 sik6 faan6 aa3",
+            "ja": "それならよかった！ご飯食べない？"
+          },
+          "choices": [
+            {
+              "id": "yes",
+              "reply": {
+                "han": "好呀！",
+                "jy": "hou2 aa3",
+                "ja": "いいね！"
+              },
+              "next": "go"
+            },
+            {
+              "id": "full",
+              "reply": {
+                "han": "我好飽呀。",
+                "jy": "ngo5 hou2 baau2 aa3",
+                "ja": "お腹いっぱいだよ。"
+              },
+              "next": "night"
+            }
+          ]
+        },
+        {
+          "id": "night",
+          "prompt": {
+            "han": "好呀，聽日見！",
+            "jy": "hou2 aa3 ting1 jat6 gin3",
+            "ja": "うん、また明日！"
+          },
+          "choices": []
+        },
+        {
+          "id": "go",
+          "prompt": {
+            "han": "好呀，走啦！",
+            "jy": "hou2 aa3 zau2 laa1",
+            "ja": "いいね、行こう！"
+          },
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "invite",
+      "title": "今夜、一緒に飲もう",
+      "scene": "友達からのお誘いに返事する",
+      "start": "q",
+      "nodes": [
+        {
+          "id": "q",
+          "prompt": {
+            "han": "今晚一齊飲酒啦！",
+            "jy": "gam1 maan5 jat1 cai4 jam2 zau2 laa1",
+            "ja": "今夜、一緒に飲もう！"
+          },
+          "choices": [
+            {
+              "id": "yes",
+              "reply": {
+                "han": "好呀！",
+                "jy": "hou2 aa3",
+                "ja": "いいね！"
+              },
+              "next": "time"
+            },
+            {
+              "id": "busy",
+              "reply": {
+                "han": "一陣仲要做嘢。",
+                "jy": "jat1 zan6 zung6 jiu3 zou6 je5",
+                "ja": "あとでまだ仕事しなきゃ。"
+              },
+              "next": "later"
+            }
+          ]
+        },
+        {
+          "id": "time",
+          "prompt": {
+            "han": "八點得唔得呀？",
+            "jy": "baat3 dim2 dak1 m4 dak1 aa3",
+            "ja": "8時で大丈夫？"
+          },
+          "choices": [
+            {
+              "id": "ok",
+              "reply": {
+                "han": "得呀！",
+                "jy": "dak1 aa3",
+                "ja": "大丈夫！"
+              },
+              "next": "meet"
+            },
+            {
+              "id": "late",
+              "reply": {
+                "han": "遲啲得唔得呀？",
+                "jy": "ci4 di1 dak1 m4 dak1 aa3",
+                "ja": "もう少し遅くなら大丈夫？"
+              },
+              "next": "later"
+            }
+          ]
+        },
+        {
+          "id": "later",
+          "prompt": {
+            "han": "九點得唔得呀？",
+            "jy": "gau2 dim2 dak1 m4 dak1 aa3",
+            "ja": "9時で大丈夫？"
+          },
+          "choices": [
+            {
+              "id": "ok",
+              "reply": {
+                "han": "得呀！",
+                "jy": "dak1 aa3",
+                "ja": "大丈夫！"
+              },
+              "next": "meet"
+            },
+            {
+              "id": "no",
+              "reply": {
+                "han": "唔得呀，聽日啦。",
+                "jy": "m4 dak1 aa3 ting1 jat6 laa1",
+                "ja": "無理だよ、明日にしよう。"
+              },
+              "next": "tomorrow"
+            }
+          ]
+        },
+        {
+          "id": "meet",
+          "prompt": {
+            "han": "好呀，今晚見！",
+            "jy": "hou2 aa3 gam1 maan5 gin3",
+            "ja": "うん、今夜会おう！"
+          },
+          "choices": []
+        },
+        {
+          "id": "tomorrow",
+          "prompt": {
+            "han": "冇問題，聽日見！",
+            "jy": "mou5 man6 tai4 ting1 jat6 gin3",
+            "ja": "問題ないよ、また明日！"
+          },
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "cafe",
+      "title": "カフェで注文する",
+      "scene": "香港の店員さんに飲み物を注文する",
+      "start": "q",
+      "nodes": [
+        {
+          "id": "q",
+          "prompt": {
+            "han": "飲咩呀？",
+            "jy": "jam2 me1 aa3",
+            "ja": "何を飲みますか？"
+          },
+          "choices": [
+            {
+              "id": "tea",
+              "reply": {
+                "han": "一杯奶茶，唔該。",
+                "jy": "jat1 bui1 naai5 caa4 m4 goi1",
+                "ja": "ミルクティーを一杯お願いします。"
+              },
+              "next": "temp"
+            },
+            {
+              "id": "coffee",
+              "reply": {
+                "han": "一杯咖啡，唔該。",
+                "jy": "jat1 bui1 gaa3 fe1 m4 goi1",
+                "ja": "コーヒーを一杯お願いします。"
+              },
+              "next": "temp"
+            }
+          ]
+        },
+        {
+          "id": "temp",
+          "prompt": {
+            "han": "熱定凍呀？",
+            "jy": "jit6 ding6 dung3 aa3",
+            "ja": "ホットですか、アイスですか？"
+          },
+          "choices": [
+            {
+              "id": "hot",
+              "reply": {
+                "han": "熱嘅，唔該。",
+                "jy": "jit6 ge3 m4 goi1",
+                "ja": "ホットでお願いします。"
+              },
+              "next": "hot"
+            },
+            {
+              "id": "cold",
+              "reply": {
+                "han": "凍嘅，唔該。",
+                "jy": "dung3 ge3 m4 goi1",
+                "ja": "アイスでお願いします。"
+              },
+              "next": "ice"
+            }
+          ]
+        },
+        {
+          "id": "ice",
+          "prompt": {
+            "han": "要唔要冰呀？",
+            "jy": "jiu3 m4 jiu3 bing1 aa3",
+            "ja": "氷は入れますか？"
+          },
+          "choices": [
+            {
+              "id": "yes",
+              "reply": {
+                "han": "要呀，唔該。",
+                "jy": "jiu3 aa3 m4 goi1",
+                "ja": "お願いします。"
+              },
+              "next": "end"
+            },
+            {
+              "id": "no",
+              "reply": {
+                "han": "走冰，唔該。",
+                "jy": "zau2 bing1 m4 goi1",
+                "ja": "氷なしでお願いします。"
+              },
+              "next": "end"
+            }
+          ]
+        },
+        {
+          "id": "hot",
+          "prompt": {
+            "han": "好，等陣吖。",
+            "jy": "hou2 dang2 zan6 aa1",
+            "ja": "はい、少々お待ちください。"
+          },
+          "choices": []
+        },
+        {
+          "id": "end",
+          "prompt": {
+            "han": "好，等陣吖。",
+            "jy": "hou2 dang2 zan6 aa1",
+            "ja": "はい、少々お待ちください。"
+          },
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "clarify",
+      "title": "聞き取れなかったとき",
+      "scene": "わからない言葉があっても会話を続ける",
+      "start": "q",
+      "nodes": [
+        {
+          "id": "q",
+          "prompt": {
+            "han": "好勁呀！",
+            "jy": "hou2 ging6 aa3",
+            "ja": "すごいね！"
+          },
+          "choices": [
+            {
+              "id": "understand",
+              "reply": {
+                "han": "多謝你呀！",
+                "jy": "do1 ze6 nei5 aa3",
+                "ja": "ありがとう！"
+              },
+              "next": "welcome"
+            },
+            {
+              "id": "ask",
+              "reply": {
+                "han": "咩意思呀？",
+                "jy": "me1 ji3 si1 aa3",
+                "ja": "どういう意味？"
+              },
+              "next": "explain"
+            }
+          ]
+        },
+        {
+          "id": "explain",
+          "prompt": {
+            "han": "即係你好叻呀！",
+            "jy": "zik1 hai6 nei5 hou2 lek1 aa3",
+            "ja": "つまり、君はすごいってこと！"
+          },
+          "choices": [
+            {
+              "id": "got",
+              "reply": {
+                "han": "明白喇，多謝！",
+                "jy": "ming4 baak6 laa3 do1 ze6",
+                "ja": "わかった、ありがとう！"
+              },
+              "next": "welcome"
+            },
+            {
+              "id": "again",
+              "reply": {
+                "han": "可唔可以再講一次呀？",
+                "jy": "ho2 m4 ho2 ji5 zoi3 gong2 jat1 ci3 aa3",
+                "ja": "もう一回言ってもらえる？"
+              },
+              "next": "repeat"
+            }
+          ]
+        },
+        {
+          "id": "repeat",
+          "prompt": {
+            "han": "你好叻呀！",
+            "jy": "nei5 hou2 lek1 aa3",
+            "ja": "君はすごいね！"
+          },
+          "choices": [
+            {
+              "id": "thanks",
+              "reply": {
+                "han": "多謝你呀！",
+                "jy": "do1 ze6 nei5 aa3",
+                "ja": "ありがとう！"
+              },
+              "next": "welcome"
+            },
+            {
+              "id": "learn",
+              "reply": {
+                "han": "我想學廣東話呀！",
+                "jy": "ngo5 soeng2 hok6 gwong2 dung1 waa2 aa3",
+                "ja": "広東語を学びたいよ！"
+              },
+              "next": "encourage"
+            }
+          ]
+        },
+        {
+          "id": "welcome",
+          "prompt": {
+            "han": "唔使客氣！",
+            "jy": "m4 sai2 haak3 hei3",
+            "ja": "どういたしまして！"
+          },
+          "choices": []
+        },
+        {
+          "id": "encourage",
+          "prompt": {
+            "han": "加油呀！",
+            "jy": "gaa1 jau4 aa3",
+            "ja": "頑張ってね！"
+          },
+          "choices": []
+        }
+      ]
+    }
+  ]
+}

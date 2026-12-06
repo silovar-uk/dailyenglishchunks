@@ -552,6 +552,41 @@
       "addedAt": "2026-12-06T16:15:00+09:00",
       "updatedAt": "2026-12-06T16:15:00+09:00",
       "variants": []
+    },
+    {
+      "id": "my-000050",
+      "text": "鴛鴦茶",
+      "jyutping": "jyun1 joeng1 caa4",
+      "meaning": "香港式のコーヒーとミルクティーを混ぜた飲み物。",
+      "category": "飲食",
+      "note": "鴛鴦＝オシドリ。茶餐廳では飲み物を単に鴛鴦と呼ぶことも多い。",
+      "addedAt": "2026-12-06T17:38:01+09:00",
+      "updatedAt": "2026-12-06T17:38:01+09:00",
+      "variants": [
+        "鴛鴦"
+      ]
+    },
+    {
+      "id": "my-000051",
+      "text": "我想飲鴛鴦呀",
+      "jyutping": "ngo5 soeng2 jam2 jyun1 joeng1 aa3",
+      "meaning": "鴛鴦茶が飲みたい！",
+      "category": "飲食",
+      "note": "我＝私、想＝〜したい、飲＝飲む、鴛鴦＝香港式コーヒーミルクティー、呀＝語気。",
+      "addedAt": "2026-12-06T17:38:01+09:00",
+      "updatedAt": "2026-12-06T17:38:01+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000052",
+      "text": "唔該一杯凍鴛鴦",
+      "jyutping": "m4 goi1 jat1 bui1 dung3 jyun1 joeng1",
+      "meaning": "アイス鴛鴦茶を一杯ください。",
+      "category": "飲食",
+      "note": "唔該＝お願いします、一杯＝一杯、凍＝冷たい、鴛鴦＝コーヒーミルクティー。注文時に使う。",
+      "addedAt": "2026-12-06T17:38:01+09:00",
+      "updatedAt": "2026-12-06T17:38:01+09:00",
+      "variants": []
     }
   ],
   "supplement": {
@@ -682,6 +717,14 @@
     "先": {
       "cangjie": "HGHU",
       "source": "https://www.hkcards.com/cj/cj-char-%E5%85%88.html"
+    },
+    "鴛": {
+      "cangjie": "NUHAF",
+      "source": "https://jyut.net/query?q=%E9%B4%9B"
+    },
+    "鴦": {
+      "cangjie": "LKHAF",
+      "source": "https://jyut.net/query?q=%E9%B4%A6"
     }
   }
 }

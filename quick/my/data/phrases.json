@@ -656,6 +656,74 @@
       "addedAt": "2026-12-07T23:32:00+09:00",
       "updatedAt": "2026-12-07T23:32:00+09:00",
       "variants": []
+    },
+    {
+      "id": "my-000059",
+      "text": "命運就算顛沛流離",
+      "jyutping": "ming6 wan6 zau6 syun3 din1 pui3 lau4 lei4",
+      "meaning": "たとえ運命に翻弄され、苦難の中をさまよっても",
+      "category": "歌詞",
+      "note": "紅日（李克勤）。就算＝たとえ〜でも、顛沛流離＝困難に遭い、落ち着く場所もなくさまようこと。",
+      "addedAt": "2026-12-07T23:42:04+09:00",
+      "updatedAt": "2026-12-07T23:42:04+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000060",
+      "text": "命運就算曲折離奇",
+      "jyutping": "ming6 wan6 zau6 syun3 kuk1 zit3 lei4 kei4",
+      "meaning": "たとえ運命が波乱に満ち、思いもよらないものでも",
+      "category": "歌詞",
+      "note": "紅日（李克勤）。曲折＝紆余曲折、離奇＝奇妙で予想外であること。",
+      "addedAt": "2026-12-07T23:42:04+09:00",
+      "updatedAt": "2026-12-07T23:42:04+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000061",
+      "text": "命運就算恐嚇你",
+      "jyutping": "ming6 wan6 zau6 syun3 hung2 haak3 nei5",
+      "meaning": "たとえ運命があなたを脅しても",
+      "category": "歌詞",
+      "note": "紅日（李克勤）。恐嚇＝脅す。次の「做人沒趣味」と意味がつながる。",
+      "addedAt": "2026-12-07T23:42:04+09:00",
+      "updatedAt": "2026-12-07T23:42:04+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000062",
+      "text": "做人沒趣味",
+      "jyutping": "zou6 jan4 mut6 ceoi3 mei6",
+      "meaning": "生きることに楽しみがない",
+      "category": "歌詞",
+      "note": "紅日（李克勤）。做人＝人として生きる、沒＝ない（書き言葉寄り）、趣味＝楽しみ・面白み。",
+      "addedAt": "2026-12-07T23:42:04+09:00",
+      "updatedAt": "2026-12-07T23:42:04+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000063",
+      "text": "別流淚心酸更不應捨棄",
+      "jyutping": "bit6 lau4 leoi6 sam1 syun1 gang3 bat1 jing1 se2 hei3",
+      "meaning": "涙を流さないで、悲しまないで、まして諦めないで",
+      "category": "歌詞",
+      "note": "紅日（李克勤）。別＝〜するな、流淚＝涙を流す、心酸＝心が痛む、更不應＝まして〜すべきではない、捨棄＝手放す・諦める。",
+      "addedAt": "2026-12-07T23:42:04+09:00",
+      "updatedAt": "2026-12-07T23:42:04+09:00",
+      "variants": [],
+      "speechText": "別流淚，心酸，更不應捨棄"
+    },
+    {
+      "id": "my-000064",
+      "text": "我願能一生永遠陪伴你",
+      "jyutping": "ngo5 jyun6 nang4 jat1 sang1 wing5 jyun5 pui4 bun6 nei5",
+      "meaning": "一生ずっとあなたのそばにいられたらと願う",
+      "category": "歌詞",
+      "note": "紅日（李克勤）。願能＝〜できるよう願う、一生＝生涯、永遠＝永遠に、陪伴＝そばにいる。",
+      "addedAt": "2026-12-07T23:42:04+09:00",
+      "updatedAt": "2026-12-07T23:42:04+09:00",
+      "variants": [],
+      "speechText": "我願能，一生永遠陪伴你"
     }
   ],
   "supplement": {
@@ -813,6 +881,86 @@
     },
     "籃": {
       "cangjie": "HSIT",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "顛": {
+      "cangjie": "JCMBC",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "沛": {
+      "cangjie": "EJB",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "流": {
+      "cangjie": "EYIU",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "離": {
+      "cangjie": "YBOG",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "曲": {
+      "cangjie": "TW",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "折": {
+      "cangjie": "QHML",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "奇": {
+      "cangjie": "KMNR",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "恐": {
+      "cangjie": "MNP",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "嚇": {
+      "cangjie": "RGCC",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "趣": {
+      "cangjie": "GOSJE",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "淚": {
+      "cangjie": "EHSK",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "酸": {
+      "cangjie": "MWICE",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "更": {
+      "cangjie": "MLWK",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "捨": {
+      "cangjie": "QOMR",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "棄": {
+      "cangjie": "YITD",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "願": {
+      "cangjie": "MFMBC",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "永": {
+      "cangjie": "INE",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "遠": {
+      "cangjie": "YGRV",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "陪": {
+      "cangjie": "NLYTR",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "伴": {
+      "cangjie": "OFQ",
       "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
     }
   }

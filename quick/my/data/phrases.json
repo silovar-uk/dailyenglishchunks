@@ -620,6 +620,39 @@
       "addedAt": "2026-12-07T22:41:00+09:00",
       "updatedAt": "2026-12-07T22:41:00+09:00",
       "variants": []
+    },
+    {
+      "id": "my-000056",
+      "text": "嘩",
+      "jyutping": "waa1",
+      "meaning": "うわあ！／わあ！",
+      "category": "リアクション",
+      "note": "驚きや感心を表す感嘆詞。Wow! 原文：嘩！",
+      "addedAt": "2026-12-07T23:32:00+09:00",
+      "updatedAt": "2026-12-07T23:32:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000057",
+      "text": "廣東話用得好好",
+      "jyutping": "gwong2 dung1 waa2 jung6 dak1 hou2 hou2",
+      "meaning": "広東語をすごく上手に使えてるね！",
+      "category": "リアクション",
+      "note": "廣東話＝広東語、用＝使う、得＝動作の程度を示す、好好＝とても上手に。Your Cantonese is really good!",
+      "addedAt": "2026-12-07T23:32:00+09:00",
+      "updatedAt": "2026-12-07T23:32:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000058",
+      "text": "每日都進化緊",
+      "jyutping": "mui5 jat6 dou1 zeon3 faa3 gan2",
+      "meaning": "毎日進化してるね！／日に日に上達してるね！",
+      "category": "リアクション",
+      "note": "每日＝毎日、都＝いつも・毎回、進化＝進化する、緊＝動作が進行中であることを表す。You're getting better every day!",
+      "addedAt": "2026-12-07T23:32:00+09:00",
+      "updatedAt": "2026-12-07T23:32:00+09:00",
+      "variants": []
     }
   ],
   "supplement": {
@@ -758,6 +791,22 @@
     "鴦": {
       "cangjie": "LKHAF",
       "source": "https://jyut.net/query?q=%E9%B4%A6"
+    },
+    "嘩": {
+      "cangjie": "RTMJ",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "用": {
+      "cangjie": "BQ",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "進": {
+      "cangjie": "YOG",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "化": {
+      "cangjie": "OP",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
     }
   }
 }

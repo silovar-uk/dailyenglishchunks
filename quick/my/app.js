@@ -11,6 +11,43 @@ const toneNames=["","高平調","高上昇調","中平調","低下降調","低�
 const tonePaths=["","M5 5 L65 5","M5 20 Q37 18 65 5","M5 13 L65 13","M5 20 L65 25","M5 25 Q37 24 65 13","M5 20 L65 20"];
 const base=new Map((window.QUICK_DATA||[]).map(q=>[q.han,q]));
 let phrases=[],supplement={},current=null,serial=0;
+let viewMode="ordered",drawKey=null,drawBag=[],drawn=null,drawCount=0;
+const modeBar=el("div","filters");
+modeBar.setAttribute("role","group");modeBar.setAttribute("aria-label","学習モード");
+const orderedBtn=button("一覧（順番）","",()=>setMode("ordered"));
+const randomBtn=button("🎲 ランダムに引く","",()=>setMode("random"));
+const nextBtn=button("次を引く →","",()=>render(true));
+nextBtn.hidden=true;
+modeBar.style.margin="12px 0 8px";
+modeBar.append(orderedBtn,randomBtn);
+$("count").before(modeBar,nextBtn);
+function setMode(mode){if(viewMode===mode)return;viewMode=mode;render()}
+function updateMode(){
+ for(const [btn,active] of [[orderedBtn,viewMode==="ordered"],[randomBtn,viewMode==="random"]]){
+  btn.setAttribute("aria-pressed",String(active));
+  btn.style.background=active?"#21433e":"";
+  btn.style.borderColor=active?"#82e4cf":"";
+  btn.style.fontWeight=active?"700":"";
+ }
+ nextBtn.hidden=viewMode!=="random";nextBtn.style.width="100%";
+}
+function shuffled(items,previous){
+ const bag=items.slice();
+ for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
+ if(bag.length>1&&bag[bag.length-1].id===previous?.id){[bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[0]]}
+ return bag;
+}
+function randomCard(items,advance){
+ const key=JSON.stringify(items.map(p=>p.id).sort());
+ if(key!==drawKey){drawKey=key;drawBag=[];drawn=null;drawCount=0}
+ if(!items.length)return null;
+ if(!drawn||advance){
+  if(!drawBag.length){drawBag=shuffled(items,drawn);drawCount=0}
+  drawn=drawBag.pop();drawCount++;
+ }
+ return drawn;
+}
+updateMode();
 const speech=window.speechSynthesis;
 const voice=()=>{try{return (speech?.getVoices()||[]).find(v=>/^yue(?:[-_]|$)/i.test(v.lang)||/^(zh[-_]HK)$/i.test(v.lang)||/Cantonese|粵語|粤语|廣東話|广东话/i.test(v.name))||null}catch{return null}};
 function updateVoice(){const v=voice();$("voiceInfo").textContent=v?"音声： "+v.name+"（香港広東語・端末音声）":"広東語音声が見つかりません。端末の読み上げ設定で香港広東語の音声を追加し、ページを再読み込みしてください。"}
@@ -43,10 +80,18 @@ function makeCard(p){
  const detail=el("details","detail");detail.append(el("summary","","字根・声調・使い方を詳しく見る"));if(p.note)detail.append(el("p","muted",p.note));if(p.variants?.length)detail.append(el("p","muted","別表記： "+p.variants.join(" / ")));
  const chars=el("div","chars");[...p.text].forEach((h,i)=>{const q=charData(h);const t=Number(syl[i]?.slice(-1));const c=el("div","char");const han=el("strong","",h);han.lang="yue-Hant";c.append(han,el("div","reading",syl[i]||"—"),el("div","tone",(toneEmoji[t]||"")+" "+(t||"—")+"声"),toneGraphic(t),el("div","root",q?q.code+" · "+[...q.code].map(k=>rootNames[k]||k).join(""):"速成未登録"),el("div","muted",q?"倉頡 "+q.cj:""));if(q?.source&&/^https:\/\//.test(q.source)){const a=el("a","","出典");a.href=q.source;a.target="_blank";a.rel="noopener noreferrer";c.append(a)}chars.append(c)});detail.append(chars);card.append(detail);return card;
 }
-function render(){
+function render(advance=false){
  stop();const query=normalize($("search").value).split(/\s+/).filter(Boolean);const category=$("category").value;const newest=$("sort").value==="new";
  const items=phrases.filter(p=>(!category||p.category===category)&&query.every(q=>searchText(p).includes(q))).sort((a,b)=>{const order=Date.parse(b.addedAt)-Date.parse(a.addedAt)||b.id.localeCompare(a.id);return newest?order:-order});
+ updateMode();
  $("count").textContent=items.length+" / "+phrases.length+" 表現";const list=$("list");list.replaceChildren();
+ nextBtn.disabled=items.length<2;
+ if(viewMode==="random"){
+  const p=randomCard(items,advance===true);
+  if(!p){list.append(el("p","empty","該当する表現がありません。検索条件を変更してください。"));return}
+  $("count").textContent="ランダム復習 "+drawCount+" / "+items.length+" 枚（対象 "+items.length+" / "+phrases.length+" 表現）";
+  list.append(makeCard(p));return;
+ }
  if(!items.length){list.append(el("p","empty","該当する表現がありません。検索条件を変更してください。"));return}
  let day="";for(const p of items){const d=dateFmt.format(new Date(p.addedAt));if(d!==day){list.append(el("h2","day",d));day=d}list.append(makeCard(p))}
 }

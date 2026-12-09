@@ -11,25 +11,42 @@ const toneNames=["","高平調","高上昇調","中平調","低下降調","低�
 const tonePaths=["","M5 5 L65 5","M5 20 Q37 18 65 5","M5 13 L65 13","M5 20 L65 25","M5 25 Q37 24 65 13","M5 20 L65 20"];
 const base=new Map((window.QUICK_DATA||[]).map(q=>[q.han,q]));
 let phrases=[],supplement={},current=null,serial=0;
-let viewMode="ordered",drawKey=null,drawBag=[],drawn=null,drawCount=0;
-const modeBar=el("div","filters");
+let viewMode="ordered",drawKey=null,drawBag=[],drawn=null,drawCount=0,round=0;
+let ready=false,quiz=false,revealed=false;
+const modeBar=el("div","mode-bar");
 modeBar.setAttribute("role","group");modeBar.setAttribute("aria-label","学習モード");
-const orderedBtn=button("一覧（順番）","",()=>setMode("ordered"));
-const randomBtn=button("🎲 ランダムに引く","",()=>setMode("random"));
-const nextBtn=button("次を引く →","",()=>render(true));
-nextBtn.hidden=true;
-modeBar.style.margin="12px 0 8px";
+function modeButton(symbol,title,subtitle,mode){
+ const btn=button("","mode-tile mode-"+mode,()=>setMode(mode));
+ const mark=el("span","mode-symbol",symbol);mark.setAttribute("aria-hidden","true");
+ const copy=el("span","mode-copy");copy.append(el("strong","mode-title",title),el("span","mode-subtitle",subtitle));
+ const state=el("span","mode-state","");state.setAttribute("aria-hidden","true");btn.append(mark,copy,state);
+ return btn;
+}
+const orderedBtn=modeButton("冊","順番に読む","新しい表現から復習","ordered");
+const randomBtn=modeButton("抽","ランダムに引く","今日の一枚に出会う","random");
 modeBar.append(orderedBtn,randomBtn);
-$("count").before(modeBar,nextBtn);
-function setMode(mode){if(viewMode===mode)return;viewMode=mode;render()}
+document.querySelector(".stats").before(modeBar);
+const review=el("section","review-head");review.setAttribute("aria-label","ランダム復習の設定");
+const reviewTop=el("div","review-top");
+const roundLabel=el("span","round-label","ROUND 01");
+const quizBtn=button("答えを隠す","quiz-toggle",()=>{quiz=!quiz;revealed=false;render()});
+reviewTop.append(roundLabel,quizBtn);
+const meter=el("progress","review-meter");meter.max=1;meter.value=0;meter.setAttribute("aria-label","一巡の進捗");
+const reviewNote=el("p","review-note");review.append(reviewTop,meter,reviewNote);
+$("count").after(review);
+const dock=el("div","draw-dock");
+const nextBtn=button("次のカードを引く","draw-next",()=>render(true));
+dock.append(nextBtn);$("list").after(dock);
+function setMode(mode){if(!ready||viewMode===mode)return;viewMode=mode;render()}
 function updateMode(){
  for(const [btn,active] of [[orderedBtn,viewMode==="ordered"],[randomBtn,viewMode==="random"]]){
-  btn.setAttribute("aria-pressed",String(active));
-  btn.style.background=active?"#21433e":"";
-  btn.style.borderColor=active?"#82e4cf":"";
-  btn.style.fontWeight=active?"700":"";
+  btn.setAttribute("aria-pressed",String(active));btn.disabled=!ready;
+  btn.querySelector(".mode-state").textContent=active?"●":"○";
  }
- nextBtn.hidden=viewMode!=="random";nextBtn.style.width="100%";
+ const random=viewMode==="random";
+ review.hidden=!random;dock.hidden=!random;
+ $("sort").disabled=random;
+ quizBtn.setAttribute("aria-pressed",String(quiz));quizBtn.textContent=quiz?"答えを隠す：ON":"答えを隠す：OFF";
 }
 function shuffled(items,previous){
  const bag=items.slice();
@@ -39,11 +56,11 @@ function shuffled(items,previous){
 }
 function randomCard(items,advance){
  const key=JSON.stringify(items.map(p=>p.id).sort());
- if(key!==drawKey){drawKey=key;drawBag=[];drawn=null;drawCount=0}
+ if(key!==drawKey){drawKey=key;drawBag=[];drawn=null;drawCount=0;round=0;revealed=false}
  if(!items.length)return null;
  if(!drawn||advance){
-  if(!drawBag.length){drawBag=shuffled(items,drawn);drawCount=0}
-  drawn=drawBag.pop();drawCount++;
+  if(!drawBag.length){drawBag=shuffled(items,drawn);drawCount=0;round++}
+  drawn=drawBag.pop();drawCount++;revealed=false;
  }
  return drawn;
 }
@@ -80,6 +97,19 @@ function makeCard(p){
  const detail=el("details","detail");detail.append(el("summary","","字根・声調・使い方を詳しく見る"));if(p.note)detail.append(el("p","muted",p.note));if(p.variants?.length)detail.append(el("p","muted","別表記： "+p.variants.join(" / ")));
  const chars=el("div","chars");[...p.text].forEach((h,i)=>{const q=charData(h);const t=Number(syl[i]?.slice(-1));const c=el("div","char");const han=el("strong","",h);han.lang="yue-Hant";c.append(han,el("div","reading",syl[i]||"—"),el("div","tone",(toneEmoji[t]||"")+" "+(t||"—")+"声"),toneGraphic(t),el("div","root",q?q.code+" · "+[...q.code].map(k=>rootNames[k]||k).join(""):"速成未登録"),el("div","muted",q?"倉頡 "+q.cj:""));if(q?.source&&/^https:\/\//.test(q.source)){const a=el("a","","出典");a.href=q.source;a.target="_blank";a.rel="noopener noreferrer";c.append(a)}chars.append(c)});detail.append(chars);card.append(detail);return card;
 }
+function randomFace(p){
+ const card=makeCard(p);card.classList.add("draw-card");
+ if(!quiz||revealed)return card;
+ const back=el("article","phrase draw-card card-back");
+ const prompt=el("p","card-kicker","HOW DO YOU SAY IT?");
+ const meaning=el("h2","recall-meaning",p.meaning);
+ const hint=el("p","muted","広東語で言ってみよう");
+ const reveal=button("カードをめくる ↻","reveal-btn",()=>{
+  revealed=true;stop();const face=makeCard(p);face.classList.add("draw-card","draw-enter");
+  back.replaceWith(face);face.tabIndex=-1;face.focus({preventScroll:true});
+ });
+ back.append(prompt,meaning,hint,reveal);return back;
+}
 function render(advance=false){
  stop();const query=normalize($("search").value).split(/\s+/).filter(Boolean);const category=$("category").value;const newest=$("sort").value==="new";
  const items=phrases.filter(p=>(!category||p.category===category)&&query.every(q=>searchText(p).includes(q))).sort((a,b)=>{const order=Date.parse(b.addedAt)-Date.parse(a.addedAt)||b.id.localeCompare(a.id);return newest?order:-order});
@@ -87,10 +117,15 @@ function render(advance=false){
  $("count").textContent=items.length+" / "+phrases.length+" 表現";const list=$("list");list.replaceChildren();
  nextBtn.disabled=items.length<2;
  if(viewMode==="random"){
+  const old=drawn;
   const p=randomCard(items,advance===true);
+  meter.max=Math.max(1,items.length);meter.value=drawCount;
+  roundLabel.textContent="ROUND "+String(Math.max(1,round)).padStart(2,"0")+"  ·  "+drawCount+" / "+items.length;
+  const complete=items.length>0&&drawCount===items.length;
+  reviewNote.textContent=!items.length?"検索条件を変えてカードを探そう。":complete?"全カードを引いた！ 一巡クリア。": "あと "+(items.length-drawCount)+" 枚で一巡。重複なしで引けるよ。";
+  nextBtn.textContent=complete&&items.length>1?"↻  もう一巡する":"✦  次のカードを引く  →";
   if(!p){list.append(el("p","empty","該当する表現がありません。検索条件を変更してください。"));return}
-  $("count").textContent="ランダム復習 "+drawCount+" / "+items.length+" 枚（対象 "+items.length+" / "+phrases.length+" 表現）";
-  list.append(makeCard(p));return;
+  const card=randomFace(p);if(old!==p||advance===true)card.classList.add("draw-enter");list.append(card);return;
  }
  if(!items.length){list.append(el("p","empty","該当する表現がありません。検索条件を変更してください。"));return}
  let day="";for(const p of items){const d=dateFmt.format(new Date(p.addedAt));if(d!==day){list.append(el("h2","day",d));day=d}list.append(makeCard(p))}
@@ -101,7 +136,7 @@ function validate(data){
  for(const p of data.phrases){if(!p.id||!p.text||!p.meaning||!p.category||!p.jyutping||!Number.isFinite(Date.parse(p.addedAt))||ids.has(p.id)||texts.has(p.text.normalize("NFC"))||tokens(p).length!==[...p.text].length||!tokens(p).every(s=>/^[a-z]+[1-6]$/.test(s)))throw Error("Invalid phrase: "+p.id);ids.add(p.id);texts.add(p.text.normalize("NFC"))}
 }
 async function init(){
- try{const res=await fetch("./data/phrases.json",{cache:"no-store"});if(!res.ok)throw Error("HTTP "+res.status);const data=await res.json();validate(data);supplement=data.supplement||{};phrases=data.phrases;$("total").textContent=phrases.length;const today=dateFmt.format(new Date());$("today").textContent=phrases.filter(p=>dateFmt.format(new Date(p.addedAt))===today).length;for(const cat of [...new Set(phrases.map(p=>p.category))].sort()){const opt=el("option","",cat);opt.value=cat;$("category").append(opt)}$("search").addEventListener("input",render);$("category").addEventListener("change",render);$("sort").addEventListener("change",render);render()}catch(e){$("list").replaceChildren(el("p","empty","表現データを読み込めませんでした。ページを再読み込みしてください。"));console.error(e)}
+ try{const res=await fetch("./data/phrases.json",{cache:"no-store"});if(!res.ok)throw Error("HTTP "+res.status);const data=await res.json();validate(data);supplement=data.supplement||{};phrases=data.phrases;ready=true;$("total").textContent=phrases.length;const today=dateFmt.format(new Date());$("today").textContent=phrases.filter(p=>dateFmt.format(new Date(p.addedAt))===today).length;for(const cat of [...new Set(phrases.map(p=>p.category))].sort()){const opt=el("option","",cat);opt.value=cat;$("category").append(opt)}$("search").addEventListener("input",render);$("category").addEventListener("change",render);$("sort").addEventListener("change",render);render()}catch(e){$("list").replaceChildren(el("p","empty","表現データを読み込めませんでした。ページを再読み込みしてください。"));console.error(e)}
 }
 updateVoice();speech?.addEventListener?.("voiceschanged",updateVoice);document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});init();
 })();

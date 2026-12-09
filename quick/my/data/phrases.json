@@ -735,6 +735,17 @@
       "addedAt": "2026-12-09T09:31:00+09:00",
       "updatedAt": "2026-12-09T09:31:00+09:00",
       "variants": []
+    },
+    {
+      "id": "my-000066",
+      "text": "笑死朕",
+      "jyutping": "siu3 sei2 zam6",
+      "meaning": "笑い死ぬわ！／めっちゃウケる（笑）",
+      "category": "リアクション",
+      "note": "朕は古代皇帝の一人称。笑死我（笑い死ぬ）を皇帝風に言った冗談めいた表現。陳奕迅の同名曲もある。速成：竹大（HK）、一心（MP）、月大（BK）。",
+      "addedAt": "2026-12-09T00:00:00+09:00",
+      "updatedAt": "2026-12-09T00:00:00+09:00",
+      "variants": []
     }
   ],
   "supplement": {
@@ -973,6 +984,18 @@
     "伴": {
       "cangjie": "OFQ",
       "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "笑": {
+      "cangjie": "HHK",
+      "source": "https://www.hkcards.com/cj/cj-char-%E7%AC%91%E6%AD%BB.html"
+    },
+    "死": {
+      "cangjie": "MNP",
+      "source": "https://www.hkcards.com/cj/cj-char-%E7%AC%91%E6%AD%BB.html"
+    },
+    "朕": {
+      "cangjie": "BTK",
+      "source": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E6%9C%95"
     }
   }
 }

@@ -37,12 +37,64 @@
 @keyframes draw-in{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(min-width:600px){.mode-tile{min-height:115px;flex-direction:row;justify-content:flex-start;align-items:center;gap:13px;padding:18px}.mode-tile[aria-pressed=true]{padding:17px}.mode-symbol{width:49px;height:49px;font-size:25px}}
 @media(prefers-reduced-motion:reduce){.mode-tile,.draw-next{transition:none}.draw-enter{animation:none}}
+
+/* Hong Kong night arcade: bright signs, collectible tickets, and tactile controls. */
+:root{--bg:#131c2e;--panel:#202c40;--line:#46546b;--mint:#9df4d4;--gold:#ffe386;--muted:#c1cbd9;--ink:#fff9ed}
+body{background:radial-gradient(ellipse at 10% 0%,#233b4c 0,transparent 33%),radial-gradient(ellipse at 95% 5%,#442744 0,transparent 32%),var(--bg)}
+.hero-sign{position:relative;margin:17px 0 0;padding:15px 15px 17px;border:2px solid #f4be76;border-radius:6px 22px 6px 22px;background:linear-gradient(140deg,#31273e,#1b3344);box-shadow:3px 4px 0 #0c1524,0 0 16px #f6c78020;overflow:hidden}
+.hero-sign:before,.hero-sign:after{content:"✦";position:absolute;color:#ffe386;font-size:29px;line-height:1;pointer-events:none}.hero-sign:before{right:20px;top:13px}.hero-sign:after{right:9px;top:46px;font-size:13px;color:#fca9d4}
+.hero-sign .eyebrow{margin:0 0 5px;color:#ffcb91;font-weight:800;letter-spacing:.13em;font-size:.65rem}
+.hero-sign h1{font-size:clamp(33px,9vw,54px);margin:0;line-height:1.16;letter-spacing:.025em;color:#fff0b6;text-shadow:2px 2px #a9426d,4px 4px #18233a}
+.hero-sign .muted{margin:8px 0 0;color:#e3d5e6;font-size:.77rem}
+.mode-bar{gap:12px;margin:16px 0 12px}
+.mode-ordered{--tile-accent:#163e43;--tile-line:#81e5c7;--tile-bg:linear-gradient(145deg,#c3f9de,#7ad5bc)}
+.mode-random{--tile-accent:#54263d;--tile-line:#f9a3d1;--tile-bg:linear-gradient(145deg,#ffdf91,#f5a1bc)}
+.mode-tile{isolation:isolate;min-height:150px;gap:8px;padding:14px 12px;border:2px solid var(--tile-line);border-radius:17px;box-shadow:0 5px 0 #101221,0 8px 12px #060e2040;overflow:hidden}
+.mode-tile:after{content:"";position:absolute;right:-14px;top:10px;width:92px;height:92px;z-index:-1;opacity:.2;border-radius:50%;background:repeating-linear-gradient(45deg,transparent 0 6px,#fff 6px 9px);transform:rotate(-15deg)}
+.mode-tile[aria-pressed=true]{border:3px solid #fff7d8;padding:13px 11px;box-shadow:0 0 0 2px #202d41,0 5px 0 #101221,0 0 16px #ffd7a640}
+.mode-tile:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #101221}
+.mode-symbol{width:45px;height:45px;border:1px solid #ffffff94;border-radius:13px;background:#ffffff65;font-size:27px;box-shadow:1px 2px 0 #24334c33}
+.mode-en{font-size:.59rem;letter-spacing:.08em;font-weight:900;color:var(--tile-accent);line-height:1.25}
+.mode-title{color:var(--tile-accent);font-size:clamp(15px,4.2vw,22px);font-weight:900}
+.mode-subtitle{color:var(--tile-accent);font-size:.72rem;font-weight:650}
+.mode-state{color:var(--tile-accent);top:10px;right:11px}
+.stat{background:#202d42;border-color:#506077}.stat strong{color:#a8f5d7}
+input,select,button{background-color:#243248;border-color:#68768c}.notice{background:#25364b;border-color:#52637c}
+.review-head{background:linear-gradient(130deg,#322b42,#27384b);border:1px solid #b382ac;padding:12px 14px}
+.round-label{color:#fff1a9}.quiz-toggle{background:#3e3653;border-color:#c79fca;color:#fff0f8}.quiz-toggle[aria-pressed=true]{background:#f8b8dc;color:#432940;border-color:#f8b8dc}
+.review-meter{height:9px;background:#182136}.review-meter::-webkit-progress-bar{background:#182136}.review-meter::-webkit-progress-value{background:linear-gradient(90deg,#8bf1d3,#ffe68b,#ffadd7)}.review-meter::-moz-progress-bar{background:#ffe68b}
+.review-note{color:#f6e4c2;font-weight:700}
+.stamp-ticket{margin-top:11px;padding:9px 10px;border:1px dashed #bca4c1;border-radius:10px;background:#1b2438}
+.stamp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.76rem;color:#ffe6af}
+.stamp-count{color:#ded8ed;font-variant-numeric:tabular-nums;font-size:.68rem}
+.stamp-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:6px}
+.stamp{display:grid;place-items:center;min-height:30px;border:1px dashed #7c7791;border-radius:7px;font-size:20px;color:#aba7c1;line-height:1}
+.stamp.earned{background:#ffdf8c;color:#5e3435;border:1px solid #fff0bd;box-shadow:0 2px 0 #9c7547}
+.milestone .stamp-ticket{border-color:#ffe386}
+.draw-card{--card-accent:#99efcb;position:relative;background:linear-gradient(150deg,#29394b,#202d41);border:2px solid var(--card-accent);border-radius:17px;box-shadow:3px 4px 0 #0f1728,6px 7px 0 #48506a;overflow:hidden;padding-top:0}
+.draw-card[data-theme="1"]{--card-accent:#fbb0d9}.draw-card[data-theme="2"]{--card-accent:#ffe08e}.draw-card[data-theme="3"]{--card-accent:#a7c9ff}
+.draw-ticket-strip{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 -15px 15px;padding:8px 12px;background:var(--card-accent);color:#23304a;font-size:.69rem;font-weight:900;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.draw-card .word{color:#fff8e9}.draw-card .reading{color:var(--card-accent)}.draw-card .code{background:#182438}
+.draw-card.card-back{justify-content:flex-start;min-height:230px;background:radial-gradient(ellipse at 50% 30%,#434060,#222b40 78%);padding-bottom:20px}
+.card-back .draw-ticket-strip{align-self:stretch;margin-left:-16px;margin-right:-16px;margin-bottom:12px}
+.card-back .card-kicker{margin:12px 0 0;color:var(--card-accent)}
+.card-back .recall-meaning{margin:10px 0}
+.reveal-btn{background:var(--card-accent);border-color:var(--card-accent);color:#283049;box-shadow:0 3px 0 #101a2c}
+.draw-dock{padding-top:14px}
+.draw-next{background:linear-gradient(110deg,#ffe386,#ffb3d9);border:2px solid #fff2ba;border-radius:14px;color:#442c42;min-height:59px;box-shadow:0 5px 0 #a05d82,0 8px 10px #121a2b80;letter-spacing:.035em}
+.draw-next:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #a05d82}
+@keyframes draw-in{0%{opacity:0;transform:translateY(13px) rotate(-2deg) scale(.96)}70%{opacity:1;transform:translateY(-2px) rotate(.6deg) scale(1.01)}100%{opacity:1;transform:none}}
+.draw-enter{animation:draw-in .32s cubic-bezier(.2,.7,.2,1) both}
+.draw-celebrate{animation:draw-in .32s ease both,win-flash .6s ease .25s both}
+@keyframes win-flash{50%{box-shadow:3px 4px 0 #0f1728,6px 7px 0 #48506a,0 0 24px #ffe386a0}}
+@media(min-width:600px){.mode-tile{min-height:126px;padding:18px;gap:15px}.mode-tile[aria-pressed=true]{padding:17px}.mode-symbol{width:58px;height:58px;font-size:34px}.mode-subtitle{font-size:.84rem}.mode-en{font-size:.66rem}}
+@media(prefers-reduced-motion:reduce){.draw-enter,.draw-celebrate{animation:none}.mode-tile,.draw-next{transition:none}}
 </style></head><body><main>
 <header><a href="../">← 霓虹漢字・速成クイズ</a><a href="../phrases.html">実用表現 →</a></header>
-<p class="eyebrow">QUICK LAB / PERSONAL PHRASE LIBRARY</p><h1 lang="yue-Hant">我的廣東話</h1><p class="muted">My Cantonese · 学んだ表現を、もう一度使える言葉に。</p>
+<div class="hero-sign"><p class="eyebrow">QUICK LAB · 香港語言遊樂場</p><h1 lang="yue-Hant">我的廣東話</h1><p class="muted">My Cantonese · 今日も、ひとこと香港気分。</p></div>
 <div class="stats"><div class="stat"><strong id="total">—</strong><span class="muted">登録表現</span></div><div class="stat"><strong id="today">—</strong><span class="muted">今日の追加（日本時間）</span></div></div>
 <div class="controls"><input id="search" type="search" placeholder="漢字・日本語・粤拼・速成で検索" aria-label="表現を検索"><div class="filters"><select id="category" aria-label="カテゴリー"><option value="">すべての場面</option></select><select id="sort" aria-label="並び順"><option value="new">追加が新しい順</option><option value="old">追加が古い順</option></select></div></div>
 <div id="voiceInfo" class="notice" role="status">音声：香港広東語の端末音声を確認中。</div>
 <p class="muted" id="count" aria-live="polite"></p><section id="list" aria-label="登録表現"><p class="empty">読み込み中…</p></section>
 <footer class="footer">追加日時は日本時間で表示。速成は倉頡コードの先頭・末尾（IMEでの候補選択は別）。音声は端末の香港広東語音声を使用します。<br><a href="https://www.hkcards.com/b1/qk-menu">速成の出典・取碼規則</a> · <a href="https://lshk.org/jyutping-scheme/">粤拼の出典</a></footer>
-</main><script src="../data.js"></script><script src="./app.js?v=20261210-card-deck"></script></body></html>
+</main><script src="../data.js"></script><script src="./app.js?v=20261210-night-arcade"></script></body></html>

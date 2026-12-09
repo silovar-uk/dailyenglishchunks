@@ -2,6 +2,41 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102323"><title>我的廣東話 | Quick Lab</title>
 <style>
 :root{color-scheme:dark;--bg:#101b1e;--panel:#192a2e;--line:#35494e;--mint:#82e4cf;--gold:#ffd58b;--muted:#b3c5c7;--ink:#f3faf8;font-family:system-ui,-apple-system,"PingFang TC","Noto Sans",sans-serif;background:var(--bg);color:var(--ink)}*{box-sizing:border-box}body{margin:0}main{max-width:760px;margin:auto;padding:20px 16px 72px}header{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}a{color:var(--mint)}header a{font-size:.85rem}h1{font-size:clamp(30px,7vw,46px);color:var(--mint);margin:22px 0 2px;letter-spacing:.03em}p{line-height:1.55;margin:8px 0}.muted{color:var(--muted);font-size:.85rem}.eyebrow{letter-spacing:.14em;font-size:.7rem;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:18px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}.stat strong{font-size:1.7rem;color:var(--mint);display:block}.controls{display:grid;gap:8px;margin:12px 0}.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}button,input,select{font:inherit;color:var(--ink);background:#142427;border:1px solid #52676a;border-radius:10px;min-height:44px;padding:9px 12px}input,select{width:100%;min-width:0}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:3px}button:disabled{opacity:.5;cursor:not-allowed}.day{font-size:.84rem;color:var(--muted);font-weight:650;margin:22px 0 8px}.phrase{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:0 0 10px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.word{font-size:clamp(27px,7vw,37px);line-height:1.2;margin:0 0 4px;overflow-wrap:anywhere}.reading{color:var(--mint);font-size:1rem;line-height:1.5}.play{border-color:#5c9b90;background:#21433e;color:#b8f8e8;min-width:48px;padding:8px 10px;font-weight:700;flex-shrink:0}.play[aria-pressed=true]{background:#42766a;color:white}.meaning{font-size:1.04rem;margin:8px 0}.code-line{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}.code{background:#102022;border-radius:8px;padding:6px 9px;min-width:40px;text-align:center;display:grid;gap:2px}.code b{color:var(--gold);font-family:ui-monospace,monospace;letter-spacing:.04em}.code span{font-size:.8rem;color:var(--muted)}.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}.meta time{font-size:.75rem;color:var(--muted)}.tag{font-size:.75rem;color:var(--muted);background:#263b3f;padding:3px 7px;border-radius:5px}.actions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.actions button{font-size:.82rem}.detail{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;color:var(--mint);padding:6px 0;min-height:36px}.chars{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:6px;margin-top:8px}.char{border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;background:#122326;overflow:hidden}.char strong{display:block;font-size:1.65rem}.char .tone{font-size:.8rem;color:var(--muted)}.char .root{font-size:.8rem;color:var(--gold)}.char svg{display:block;width:70px;max-width:100%;height:29px;margin:4px auto}.char a{font-size:.72rem}.audio-status{font-size:.78rem;color:var(--muted);min-height:1.2em;margin-top:4px}.notice{background:#1b3034;border:1px solid var(--line);padding:10px 12px;border-radius:10px;font-size:.82rem}.empty{padding:24px;text-align:center;color:var(--muted)}.footer{margin-top:24px;font-size:.76rem;color:var(--muted)}@media(min-width:600px){.controls{grid-template-columns:1.2fr 1fr}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Equal-weight study entrances, with a tactile card-drawing experience. */
+[hidden]{display:none!important}
+.mode-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 12px}
+.mode-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;gap:10px;min-width:0;min-height:122px;padding:13px 12px 12px;border:1px solid var(--tile-line);border-radius:17px;background:var(--tile-bg);box-shadow:0 3px 0 #080f11;transition:transform .15s,box-shadow .15s,border-color .15s}
+.mode-ordered{--tile-accent:#a7e9d9;--tile-line:#4f8a7f;--tile-bg:linear-gradient(145deg,#203c39,#172b2d)}
+.mode-random{--tile-accent:#ffda98;--tile-line:#a47e48;--tile-bg:linear-gradient(145deg,#403528,#292a28)}
+.mode-tile[aria-pressed=true]{border:2px solid var(--tile-accent);padding:12px 11px 11px;box-shadow:0 3px 0 #080f11,0 0 0 2px color-mix(in srgb,var(--tile-accent) 12%,transparent)}
+.mode-tile:active:not(:disabled){transform:translateY(2px);box-shadow:none}
+.mode-symbol{display:grid;place-items:center;width:35px;height:35px;border:1px solid var(--tile-line);border-radius:10px;color:var(--tile-accent);font-weight:850;font-size:20px;background:#101b1e70;line-height:1}
+.mode-copy{display:grid;gap:4px;min-width:0}
+.mode-title{color:var(--tile-accent);font-size:clamp(15px,4.2vw,21px);line-height:1.25;font-weight:850;overflow-wrap:anywhere}
+.mode-subtitle{font-size:clamp(10px,2.7vw,13px);line-height:1.4;color:var(--ink)}
+.mode-state{position:absolute;right:12px;top:12px;font-size:13px;color:var(--tile-accent)}
+.stats{margin:12px 0}.stat{padding:10px 12px}.stat strong{font-size:1.45rem}
+.review-head{padding:12px 14px;margin:8px 0 15px;border:1px solid #806844;border-radius:14px;background:#2a2924}
+.review-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.round-label{font-weight:800;font-size:.86rem;letter-spacing:.06em;color:var(--gold);font-variant-numeric:tabular-nums}
+.quiz-toggle{min-height:44px;padding:7px 10px;font-size:.79rem;border-color:#806844;background:#242823;color:#f5dfb5}
+.quiz-toggle[aria-pressed=true]{background:#ffd58b;color:#282419;border-color:#ffd58b;font-weight:750}
+.review-meter{width:100%;height:8px;display:block;margin:10px 0;appearance:none;border:0;border-radius:999px;background:#141d1e;overflow:hidden;accent-color:var(--gold)}
+.review-meter::-webkit-progress-bar{background:#141d1e;border-radius:999px}.review-meter::-webkit-progress-value{background:#ffd58b;border-radius:999px}.review-meter::-moz-progress-bar{background:#ffd58b;border-radius:999px}
+.review-note{font-size:.77rem;color:#e9d7b5;margin:6px 0 0}
+.draw-card{border-color:#97784c;box-shadow:0 4px 0 #352e22,0 12px 24px #080f1150;scroll-margin-top:12px}
+.card-back{min-height:230px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px 16px;background:radial-gradient(ellipse at top,#42372a,#1d2d2e 72%)}
+.card-kicker{font-size:.72rem;letter-spacing:.14em;color:var(--gold);font-weight:800}
+.recall-meaning{font-size:clamp(21px,5.5vw,32px);line-height:1.35;margin:10px 0;overflow-wrap:anywhere}
+.reveal-btn{min-height:48px;padding:10px 20px;margin-top:12px;background:#f2d29d;color:#30271b;border-color:#f2d29d;font-weight:800}
+.draw-dock{position:sticky;bottom:0;z-index:2;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,var(--bg) 75%,transparent)}
+.draw-next{display:block;width:100%;min-height:56px;border-radius:14px;background:#ffd58b;border-color:#ffe5b7;color:#2a251c;font-size:1.02rem;font-weight:850;box-shadow:0 3px 0 #9c7947;transition:transform .15s,box-shadow .15s}
+.draw-next:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #9c7947}
+.draw-enter{animation:draw-in .24s cubic-bezier(.18,.8,.25,1) both}
+@keyframes draw-in{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(min-width:600px){.mode-tile{min-height:115px;flex-direction:row;justify-content:flex-start;align-items:center;gap:13px;padding:18px}.mode-tile[aria-pressed=true]{padding:17px}.mode-symbol{width:49px;height:49px;font-size:25px}}
+@media(prefers-reduced-motion:reduce){.mode-tile,.draw-next{transition:none}.draw-enter{animation:none}}
 </style></head><body><main>
 <header><a href="../">← 霓虹漢字・速成クイズ</a><a href="../phrases.html">実用表現 →</a></header>
 <p class="eyebrow">QUICK LAB / PERSONAL PHRASE LIBRARY</p><h1 lang="yue-Hant">我的廣東話</h1><p class="muted">My Cantonese · 学んだ表現を、もう一度使える言葉に。</p>
@@ -10,4 +45,4 @@
 <div id="voiceInfo" class="notice" role="status">音声：香港広東語の端末音声を確認中。</div>
 <p class="muted" id="count" aria-live="polite"></p><section id="list" aria-label="登録表現"><p class="empty">読み込み中…</p></section>
 <footer class="footer">追加日時は日本時間で表示。速成は倉頡コードの先頭・末尾（IMEでの候補選択は別）。音声は端末の香港広東語音声を使用します。<br><a href="https://www.hkcards.com/b1/qk-menu">速成の出典・取碼規則</a> · <a href="https://lshk.org/jyutping-scheme/">粤拼の出典</a></footer>
-</main><script src="../data.js"></script><script src="./app.js?v=20261210-random"></script></body></html>
+</main><script src="../data.js"></script><script src="./app.js?v=20261210-card-deck"></script></body></html>

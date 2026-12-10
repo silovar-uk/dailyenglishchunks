@@ -46,7 +46,7 @@ function create(ctx){
  function syncDay(){const d=day();if(d!==historyDay){historyDay=d;history.clear()}const h=read("-history");if(h?.day===d&&Array.isArray(h.keys))h.keys.filter(x=>typeof x==="string").forEach(x=>history.add(x))}
  syncDay();
  function setPref(key,value){settings[key]=value;save("-settings",settings)}
- function load(data,phrases){all=new Map(phrases.map(p=>[p.id,p]));index=indexData(data,phrases,moods);dataState=index.size?"ready":"fallback"}
+ function load(data,phrases){all=new Map(phrases.map(p=>[p.id,p]));index=indexData(data,phrases,moods);dataState=index.size?"ready":"fallback";poolKey=null}
  function lesson(p){
   if(index.has(p.id))return {...index.get(p.id),curated:true};
   const keys=p.category==="歌詞"?["neutral","longing"]:recommend(p);

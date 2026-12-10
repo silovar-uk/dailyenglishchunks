@@ -107,18 +107,20 @@ function emotionCard(p,status){
  function change(){stop();chosenMoods.set(p.id,select.value);paint()}
  select.addEventListener("change",change);head.append(badge);actions.append(listen,next,done);box.append(head,select,cue,hint,actions);paint();return box;
 }
-const modeBar=el("div","mode-bar");
+const acting=window.MyActingStudio?.create({el,button,play,stop,moods,recommend,day:practiceDay,select:moodSelect,rerender:(advance=false)=>render(advance)});
+const modeBar=el("div",acting?"mode-bar mode-three":"mode-bar");
 modeBar.setAttribute("role","group");modeBar.setAttribute("aria-label","学習モード");
 function modeButton(symbol,title,subtitle,mode){
  const btn=button("","mode-tile mode-"+mode,()=>setMode(mode));
  const mark=el("span","mode-symbol",symbol);mark.setAttribute("aria-hidden","true");
- const copy=el("span","mode-copy");copy.append(el("span","mode-en",mode==="ordered"?"01 / STORY MODE":"02 / LUCKY DRAW"),el("strong","mode-title",title),el("span","mode-subtitle",subtitle));
+ const copy=el("span","mode-copy");copy.append(el("span","mode-en",mode==="ordered"?"01 / STORY":mode==="random"?"02 / LUCKY DRAW":"03 / THEATER"),el("strong","mode-title",title),el("span","mode-subtitle",subtitle));
  const state=el("span","mode-state","");state.setAttribute("aria-hidden","true");btn.append(mark,copy,state);
  return btn;
 }
 const orderedBtn=modeButton("📚","順番に読む","コツコツ、ことばの旅","ordered");
 const randomBtn=modeButton("🎰","ランダムに引く","何が出るかな？","random");
-modeBar.append(orderedBtn,randomBtn);
+const actingBtn=acting?modeButton("🎭","なりきる","香港小劇場","acting"):null;
+modeBar.append(orderedBtn,randomBtn);if(actingBtn)modeBar.append(actingBtn);
 document.querySelector(".stats").before(modeBar);
 const review=el("section","review-head");review.setAttribute("aria-label","ランダム復習の設定");
 const reviewTop=el("div","review-top");
@@ -136,12 +138,12 @@ const nextBtn=button("もう１枚引く！","draw-next",()=>render(true));
 dock.append(nextBtn);$("list").after(dock);
 function setMode(mode){if(!ready||viewMode===mode)return;viewMode=mode;render()}
 function updateMode(){
- for(const [btn,active] of [[orderedBtn,viewMode==="ordered"],[randomBtn,viewMode==="random"]]){
+ for(const [btn,active] of [[orderedBtn,viewMode==="ordered"],[randomBtn,viewMode==="random"],...(actingBtn?[[actingBtn,viewMode==="acting"]]:[])]){
   btn.setAttribute("aria-pressed",String(active));btn.disabled=!ready;
   btn.querySelector(".mode-state").textContent=active?"●":"○";
  }
  const random=viewMode==="random";
- review.hidden=!random;dock.hidden=!random;
+ review.hidden=!random;dock.hidden=!random;studio.hidden=viewMode==="acting";
  $("sort").disabled=random;
  quizBtn.setAttribute("aria-pressed",String(quiz));quizBtn.textContent=quiz?"答えを隠す：ON":"答えを隠す：OFF";
 }
@@ -216,6 +218,7 @@ function render(advance=false){
  updateMode();
  $("count").textContent=items.length+" / "+phrases.length+" 表現";const list=$("list");list.replaceChildren();
  nextBtn.disabled=items.length<2;
+ if(viewMode==="acting"&&acting){list.append(acting.render(items,advance===true));return}
  if(viewMode==="random"){
   const old=drawn;
   const p=randomCard(items,advance===true);
@@ -242,7 +245,9 @@ function validate(data){
  for(const p of data.phrases){if(!p.id||!p.text||!p.meaning||!p.category||!p.jyutping||!Number.isFinite(Date.parse(p.addedAt))||ids.has(p.id)||texts.has(p.text.normalize("NFC"))||tokens(p).length!==[...p.text].length||!tokens(p).every(s=>/^[a-z]+[1-6]$/.test(s)))throw Error("Invalid phrase: "+p.id);ids.add(p.id);texts.add(p.text.normalize("NFC"))}
 }
 async function init(){
- try{const res=await fetch("./data/phrases.json",{cache:"no-store"});if(!res.ok)throw Error("HTTP "+res.status);const data=await res.json();validate(data);supplement=data.supplement||{};phrases=data.phrases;ready=true;$("total").textContent=phrases.length;const today=dateFmt.format(new Date());$("today").textContent=phrases.filter(p=>dateFmt.format(new Date(p.addedAt))===today).length;for(const cat of [...new Set(phrases.map(p=>p.category))].sort()){const opt=el("option","",cat);opt.value=cat;$("category").append(opt)}$("search").addEventListener("input",render);$("category").addEventListener("change",render);$("sort").addEventListener("change",render);render()}catch(e){$("list").replaceChildren(el("p","empty","表現データを読み込めませんでした。ページを再読み込みしてください。"));console.error(e)}
+ try{const res=await fetch("./data/phrases.json",{cache:"no-store"});if(!res.ok)throw Error("HTTP "+res.status);const data=await res.json();validate(data);supplement=data.supplement||{};phrases=data.phrases;
+ if(acting){acting.load(null,phrases);fetch("./data/acting-scenes.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Acting scenes HTTP "+r.status);return r.json()}).then(d=>{acting.load(d,phrases);if(viewMode==="acting")render()}).catch(e=>console.warn("Acting scene templates used",e))}
+ ready=true;$("total").textContent=phrases.length;const today=dateFmt.format(new Date());$("today").textContent=phrases.filter(p=>dateFmt.format(new Date(p.addedAt))===today).length;for(const cat of [...new Set(phrases.map(p=>p.category))].sort()){const opt=el("option","",cat);opt.value=cat;$("category").append(opt)}$("search").addEventListener("input",render);$("category").addEventListener("change",render);$("sort").addEventListener("change",render);render()}catch(e){$("list").replaceChildren(el("p","empty","表現データを読み込めませんでした。ページを再読み込みしてください。"));console.error(e)}
 }
 updateVoice();speech?.addEventListener?.("voiceschanged",updateVoice);document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});init();
 })();

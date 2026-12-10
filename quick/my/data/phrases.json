@@ -746,6 +746,39 @@
       "addedAt": "2026-12-09T00:00:00+09:00",
       "updatedAt": "2026-12-09T00:00:00+09:00",
       "variants": []
+    },
+    {
+      "id": "my-000067",
+      "text": "晚上好",
+      "jyutping": "maan5 soeng6 hou2",
+      "meaning": "こんばんは！",
+      "category": "挨拶",
+      "note": "やや改まった挨拶。香港の日常会話では夜でも你好や哈囉が自然。",
+      "addedAt": "2026-12-10T09:29:05+09:00",
+      "updatedAt": "2026-12-10T09:29:05+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000068",
+      "text": "你好",
+      "jyutping": "nei5 hou2",
+      "meaning": "こんにちは！・こんばんは！",
+      "category": "挨拶",
+      "note": "時間帯を問わず使える一般的な挨拶。",
+      "addedAt": "2026-12-10T09:29:05+09:00",
+      "updatedAt": "2026-12-10T09:29:05+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000069",
+      "text": "晚安",
+      "jyutping": "maan5 on1",
+      "meaning": "おやすみなさい！",
+      "category": "挨拶",
+      "note": "夜の別れ際や就寝前の挨拶。口語では早唞も自然。",
+      "addedAt": "2026-12-10T09:29:05+09:00",
+      "updatedAt": "2026-12-10T09:29:05+09:00",
+      "variants": []
     }
   ],
   "supplement": {
@@ -996,6 +1029,10 @@
     "朕": {
       "cangjie": "BTK",
       "source": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E6%9C%95"
+    },
+    "安": {
+      "cangjie": "JV",
+      "source": "https://jyut.net/query?q=%E5%AE%89"
     }
   }
 }

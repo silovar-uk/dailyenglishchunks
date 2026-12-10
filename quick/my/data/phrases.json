@@ -936,6 +936,193 @@
       "variants": [
         "中上環金鐘所有嘢"
       ]
+    },
+    {
+      "id": "my-000084",
+      "text": "你鍾意食咩呀",
+      "jyutping": "nei5 zung1 ji3 sik6 me1 aa3",
+      "meaning": "何を食べるのが好き？",
+      "category": "食事",
+      "note": "鍾意＝好き、食＝食べる、咩＝何。",
+      "addedAt": "2026-12-11T01:26:00+09:00",
+      "updatedAt": "2026-12-11T01:26:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000085",
+      "text": "我都鍾意呀",
+      "jyutping": "ngo5 dou1 zung1 ji3 aa3",
+      "meaning": "私も好きだよ！",
+      "category": "リアクション",
+      "note": "都＝〜も。相手と好みが同じときに。",
+      "addedAt": "2026-12-11T01:26:00+09:00",
+      "updatedAt": "2026-12-11T01:26:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000086",
+      "text": "一齊睇書啦",
+      "jyutping": "jat1 cai4 tai2 syu1 laa1",
+      "meaning": "一緒に本を読もう！",
+      "category": "趣味",
+      "note": "一齊＝一緒に、睇書＝読書する、啦＝誘い。",
+      "addedAt": "2026-12-11T01:26:00+09:00",
+      "updatedAt": "2026-12-11T01:26:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000087",
+      "text": "我鍾意食魚",
+      "jyutping": "ngo5 zung1 ji3 sik6 jyu4",
+      "meaning": "魚を食べるのが好き！",
+      "category": "食事",
+      "note": "我鍾意＋動作＝私は〜するのが好き。",
+      "addedAt": "2026-12-11T01:26:00+09:00",
+      "updatedAt": "2026-12-11T01:26:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000088",
+      "text": "好呀",
+      "jyutping": "hou2 aa3",
+      "meaning": "いいね！／いいよ！",
+      "category": "リアクション",
+      "note": "誘いや提案に肯定的に応じる。",
+      "addedAt": "2026-12-11T01:26:00+09:00",
+      "updatedAt": "2026-12-11T01:26:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000089",
+      "text": "一齊食啦",
+      "jyutping": "jat1 cai4 sik6 laa1",
+      "meaning": "一緒に食べよう！",
+      "category": "食事",
+      "note": "一齊＝一緒に、食＝食べる。",
+      "addedAt": "2026-12-11T01:26:00+09:00",
+      "updatedAt": "2026-12-11T01:26:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000090",
+      "text": "辛苦晒",
+      "jyutping": "san1 fu2 saai3",
+      "meaning": "お疲れさま！／ご苦労さま！",
+      "category": "気遣い",
+      "note": "相手の労力や苦労をねぎらう表現。",
+      "addedAt": "2026-12-11T01:26:00+09:00",
+      "updatedAt": "2026-12-11T01:26:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000091",
+      "text": "同你傾偈好開心",
+      "jyutping": "tung4 nei5 king1 gai2 hou2 hoi1 sam1",
+      "meaning": "あなたとおしゃべりできて楽しい！",
+      "category": "気持ち",
+      "note": "同你＝あなたと、傾偈＝おしゃべりする、好開心＝とてもうれしい。",
+      "addedAt": "2026-12-11T01:26:00+09:00",
+      "updatedAt": "2026-12-11T01:26:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000092",
+      "text": "睇書",
+      "jyutping": "tai2 syu1",
+      "meaning": "本を読む",
+      "category": "趣味",
+      "note": "睇＝見る・読む、書＝本。",
+      "addedAt": "2026-12-11T01:26:00+09:00",
+      "updatedAt": "2026-12-11T01:26:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000093",
+      "text": "睇波",
+      "jyutping": "tai2 bo1",
+      "meaning": "球技を観戦する",
+      "category": "趣味",
+      "note": "サッカーなどの試合を見る。",
+      "addedAt": "2026-12-11T01:26:00+09:00",
+      "updatedAt": "2026-12-11T01:26:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000094",
+      "text": "睇戲",
+      "jyutping": "tai2 hei3",
+      "meaning": "映画を見る",
+      "category": "趣味",
+      "note": "睇＝見る、戲＝映画・芝居。",
+      "addedAt": "2026-12-11T01:26:00+09:00",
+      "updatedAt": "2026-12-11T01:26:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000095",
+      "text": "飲咖啡",
+      "jyutping": "jam2 gaa3 fe1",
+      "meaning": "コーヒーを飲む",
+      "category": "食事",
+      "note": "飲＝飲む、咖啡＝コーヒー。",
+      "addedAt": "2026-12-11T01:26:00+09:00",
+      "updatedAt": "2026-12-11T01:26:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000096",
+      "text": "食魚",
+      "jyutping": "sik6 jyu4",
+      "meaning": "魚を食べる",
+      "category": "食事",
+      "note": "食＝食べる、魚＝魚。",
+      "addedAt": "2026-12-11T01:26:00+09:00",
+      "updatedAt": "2026-12-11T01:26:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000097",
+      "text": "我鍾意睇書",
+      "jyutping": "ngo5 zung1 ji3 tai2 syu1",
+      "meaning": "読書が好き！",
+      "category": "趣味",
+      "note": "我鍾意＋睇書＝読書が好き。",
+      "addedAt": "2026-12-11T01:26:00+09:00",
+      "updatedAt": "2026-12-11T01:26:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000098",
+      "text": "我鍾意睇波",
+      "jyutping": "ngo5 zung1 ji3 tai2 bo1",
+      "meaning": "スポーツ観戦が好き！",
+      "category": "趣味",
+      "note": "特に球技の観戦について。",
+      "addedAt": "2026-12-11T01:26:00+09:00",
+      "updatedAt": "2026-12-11T01:26:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000099",
+      "text": "我鍾意睇戲",
+      "jyutping": "ngo5 zung1 ji3 tai2 hei3",
+      "meaning": "映画鑑賞が好き！",
+      "category": "趣味",
+      "note": "我鍾意＋睇戲。",
+      "addedAt": "2026-12-11T01:26:00+09:00",
+      "updatedAt": "2026-12-11T01:26:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000100",
+      "text": "我鍾意飲咖啡",
+      "jyutping": "ngo5 zung1 ji3 jam2 gaa3 fe1",
+      "meaning": "コーヒーを飲むのが好き！",
+      "category": "趣味",
+      "note": "我鍾意＋飲咖啡。",
+      "addedAt": "2026-12-11T01:26:00+09:00",
+      "updatedAt": "2026-12-11T01:26:00+09:00",
+      "variants": []
     }
   ],
   "supplement": {
@@ -1214,6 +1401,26 @@
     "野": {
       "cangjie": "WGNIN",
       "source": "https://www.hkcards.com/cj/cj-char-%E9%87%8E.html"
+    },
+    "鍾": {
+      "cangjie": "CHJG",
+      "source": "https://zh.wiktionary.org/zh-hant/鍾"
+    },
+    "傾": {
+      "cangjie": "OPMC",
+      "source": "https://www.cns11643.gov.tw/wordView.jsp?ID=90928"
+    },
+    "偈": {
+      "cangjie": "OAPV",
+      "source": "https://gist.github.com/lotem/2335341"
+    },
+    "波": {
+      "cangjie": "EDHE",
+      "source": "https://www.cangjieworkbook.com/dictionary/char/波"
+    },
+    "戲": {
+      "cangjie": "YTI",
+      "source": "https://dict.tw/dict/戲"
     }
   }
 }

@@ -13,6 +13,100 @@ const base=new Map((window.QUICK_DATA||[]).map(q=>[q.han,q]));
 let phrases=[],supplement={},current=null,serial=0;
 let viewMode="ordered",drawKey=null,drawBag=[],drawn=null,drawCount=0,round=0;
 let ready=false,quiz=false,revealed=false,sessionDraws=0;
+/* Emotion studio: practice acting intention, not altering lexical tones. */
+const moods={
+ neutral:{name:"🙂 自然に",rate:.88,cue:"いつもの会話の声で、相手の顔を思い浮かべて。"},
+ joy:{name:"😆 喜び",rate:1.02,cue:"笑顔で、うれしさを相手に分けるつもりで。"},
+ warmth:{name:"🥰 優しさ",rate:.82,cue:"相手を安心させるように、柔らかく丁寧に。"},
+ surprise:{name:"😳 驚き",rate:1.0,cue:"思わず言葉が出た場面を想像。最初の反応を生き生きと。"},
+ playful:{name:"🤣 おちゃめ",rate:.96,cue:"仲の良い友達に冗談を言うように、軽やかに。"},
+ support:{name:"🔥 応援",rate:.94,cue:"相手の背中を押す気持ちで、はっきり力強く。"},
+ longing:{name:"🥹 恋しさ",rate:.76,cue:"大切な人や場所を思い浮かべ、言葉を急がずに。"},
+ tired:{name:"😮‍💨 疲れ・眠気",rate:.75,cue:"一日の終わりに、力を抜いてひと息つくように。"},
+ apology:{name:"🙇 申し訳なさ",rate:.79,cue:"言い訳せず、相手に誠意が伝わるように。"},
+ curiosity:{name:"🤔 興味・疑問",rate:.87,cue:"相手の答えを本当に知りたい気持ちで、聞き終えるまで待つ。"}
+};
+const moodKeys=Object.keys(moods);
+const prefKey="quick-my-emotion-v1";
+let moodPref={enabled:true,mode:"auto",intensity:"1",pace:"1",showCue:true};
+try{const x=JSON.parse(localStorage.getItem(prefKey)||"null");if(x&&typeof x==="object"){moodPref={enabled:x.enabled!==false,mode:["auto","random",...moodKeys].includes(x.mode)?x.mode:"auto",intensity:["0.5","1","1.5"].includes(x.intensity)?x.intensity:"1",pace:["0.8","1","1.15"].includes(x.pace)?x.pace:"1",showCue:x.showCue!==false}}}catch{}
+const practiceByDay=new Set();const chosenMoods=new Map(),randomMoods=new Map();
+function practiceDay(){return dateFmt.format(new Date())}
+let dayKey=practiceDay();
+function loadPractice(){try{const a=JSON.parse(localStorage.getItem(prefKey+"-practice")||"null");if(a?.day===dayKey&&Array.isArray(a.keys))a.keys.filter(k=>typeof k==="string").forEach(k=>practiceByDay.add(k))}catch{}}
+loadPractice();
+function syncPracticeDay(){const d=practiceDay();if(d!==dayKey){dayKey=d;practiceByDay.clear();loadPractice()}}
+function saveMood(){try{localStorage.setItem(prefKey,JSON.stringify(moodPref))}catch{}}
+function recommend(p){
+ const t=p.text,c=p.category;
+ if(/唔好意思|對唔住/.test(t))return ["apology","warmth","neutral"];
+ if(/掛住|陪伴|流淚/.test(t))return ["longing","warmth","neutral"];
+ if(/眼瞓|好攰|做到好夜/.test(t))return ["tired","playful","neutral"];
+ if(/加油/.test(t)||c==="応援")return ["support","warmth","joy"];
+ if(/咩|幾點|點講|點啊|點呀|你呢|可唔可以|未呀/.test(t))return ["curiosity","playful","neutral"];
+ if(/笑死/.test(t))return ["playful","surprise","joy"];
+ if(/嘩|好勁/.test(t))return ["surprise","joy","playful"];
+ if(/開心|好好食|生日|歡迎/.test(t))return ["joy","warmth","playful"];
+ if(/多謝|唔該|辛苦/.test(t)||["気遣い","感謝"].includes(c))return ["warmth","neutral","joy"];
+ if(/早唞|晚安|拜拜/.test(t))return ["warmth","neutral","playful"];
+ if(c==="歌詞")return ["longing","support","neutral"];
+ if(c==="リアクション")return ["joy","playful","neutral"];
+ if(c==="挨拶"||c==="お祝い")return ["joy","warmth","neutral"];
+ if(c==="気持ち")return ["warmth","joy","longing"];
+ return ["neutral","joy","playful"];
+}
+function selectedMood(p){if(chosenMoods.has(p.id))return chosenMoods.get(p.id);
+ if(moodPref.mode==="random"){if(!randomMoods.has(p.id)){const a=recommend(p);randomMoods.set(p.id,a[Math.floor(Math.random()*a.length)])}return randomMoods.get(p.id)}
+ return moodPref.mode==="auto"?recommend(p)[0]:moodPref.mode;
+}
+function moodRate(key){return Math.max(.55,Math.min(1.2,(.88+(moods[key].rate-.88)*Number(moodPref.intensity))*Number(moodPref.pace)))}
+function moodSelect(options,value,label){const n=el("select");n.setAttribute("aria-label",label);for(const [v,t] of options){const o=el("option","",t);o.value=v;n.append(o)}n.value=value;return n}
+const moodOptions=moodKeys.map(k=>[k,moods[k].name]);
+const moodStyle=el("style");moodStyle.textContent=`
+.emotion-studio{margin:14px 0;padding:14px;border:1px solid #d693ba;border-radius:17px;background:linear-gradient(135deg,#392c48,#263b50);box-shadow:0 3px 0 #151a2b}
+.emotion-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.emotion-head strong{color:#ffd7a4;font-size:1.08rem}.emotion-studio .eyebrow{color:#f8b8dc;font-weight:800}
+.emotion-toggle[aria-pressed=true]{background:#f8b8dc;color:#432940;border-color:#f8b8dc;font-weight:800}
+.emotion-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:9px 0}.emotion-settings label{display:grid;gap:4px;font-size:.78rem;color:#f0dcec}.emotion-settings select{font-size:.85rem}
+.emotion-card{margin:12px 0 3px;padding:12px;background:#1b263b;border:1px solid #b38ebd;border-radius:12px}
+.emotion-card-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;color:#ffcfeb;font-weight:800;font-size:.85rem}
+.emotion-card select{margin:8px 0;font-size:.9rem}.emotion-cue{font-size:.88rem;line-height:1.6;color:#f2d9bd;margin:7px 0}
+.emotion-actions{display:flex;gap:6px;flex-wrap:wrap}.emotion-actions button{flex:1 1 125px;font-size:.82rem}
+.emotion-play{background:#f8b8dc;color:#432940;font-weight:800;border-color:#f8b8dc}.emotion-play[aria-pressed=true]{background:#a34f86;color:#fff}.emotion-done[aria-pressed=true]{background:#a8f5d7;color:#173c36;border-color:#a8f5d7;font-weight:800}
+.emotion-count{color:#a8f5d7;font-size:.79rem;font-weight:750}
+`;document.head.append(moodStyle);
+const studio=el("section","emotion-studio");studio.setAttribute("aria-label","感情を込めて読む設定");
+const studioHead=el("div","emotion-head");const studioTitle=el("div");studioTitle.append(el("div","eyebrow","EMOTION STUDIO · 情感練習"),el("strong","","🎭 感情を込めて読む"));
+const toggleMood=button("","emotion-toggle",()=>{moodPref.enabled=!moodPref.enabled;saveMood();refreshStudio();if(ready)render()});
+studioHead.append(studioTitle,toggleMood);
+const studioBody=el("div");const practiceCount=el("p","emotion-count");
+const setup=el("details");setup.append(el("summary","","感情・強さ・速度の設定"));
+const settingsGrid=el("div","emotion-settings");
+function setting(label,key,options){const l=el("label","",label);const n=moodSelect(options,moodPref[key],label);n.addEventListener("change",()=>{moodPref[key]=n.value;if(key==="mode"){chosenMoods.clear();randomMoods.clear()}saveMood();if(ready)render()});l.append(n);settingsGrid.append(l)}
+setting("感情の選び方","mode",[["auto","表現に合う感情"],["random","感情をおまかせ"],...moodOptions]);
+setting("感情の強さ（速度差）","intensity",[["0.5","控えめ"],["1","自然"],["1.5","大きめ"]]);
+setting("全体の速度","pace",[["0.8","ゆっくり"],["1","標準"],["1.15","会話テンポ"]]);
+const cueLabel=el("label","");const cueCheck=el("input");cueCheck.type="checkbox";cueCheck.checked=moodPref.showCue;cueCheck.style.cssText="width:20px;height:20px;min-height:0;vertical-align:middle;margin-right:8px;accent-color:#f8b8dc";cueCheck.addEventListener("change",()=>{moodPref.showCue=cueCheck.checked;saveMood();if(ready)render()});cueLabel.append(cueCheck,document.createTextNode("演技ヒントを表示"));
+setup.append(settingsGrid,cueLabel,el("p","muted","端末音声は速度の違いを試す補助。感情を再現する音声モデルではありません。声調を守るためピッチは固定します。"));
+studioBody.append(el("p","muted","聞く → 気持ちを想像 → 自分の声で届ける。声調は保ったまま、間・強さ・表情を工夫しよう。"),practiceCount,setup);
+studio.append(studioHead,studioBody);$("voiceInfo").before(studio);
+function refreshPractice(){syncPracticeDay();practiceCount.textContent="今日の演技練習： "+practiceByDay.size+" パターン（表現 × 感情）"}
+function refreshStudio(){toggleMood.textContent=moodPref.enabled?"ON":"OFF";toggleMood.setAttribute("aria-pressed",String(moodPref.enabled));studioBody.hidden=!moodPref.enabled;refreshPractice()}
+refreshStudio();
+function emotionCard(p,status){
+ syncPracticeDay();
+ const box=el("div","emotion-card"),head=el("div","emotion-card-head"),badge=el("span","","🎭 SAY IT WITH FEELING");
+ const select=moodSelect(moodOptions,selectedMood(p),"この表現の感情");
+ const cue=el("p","emotion-cue");cue.hidden=!moodPref.showCue;
+ const hint=el("p","muted","声調を変えず、相手に伝えるつもりで声に出す。");
+ const actions=el("div","emotion-actions");
+ const listen=button("▶ テンポ見本","emotion-play",()=>play(p.speechText||p.text,moodRate(select.value),listen,status));listen.setAttribute("aria-pressed","false");
+ const next=button("🎲 別の気持ち","",()=>{const pool=recommend(p).filter(k=>k!==select.value);select.value=pool[Math.floor(Math.random()*pool.length)]||"neutral";change()});
+ const done=button("✓ 声に出した","emotion-done",()=>{syncPracticeDay();const key=p.id+"|"+select.value;if(practiceByDay.has(key))practiceByDay.delete(key);else practiceByDay.add(key);try{localStorage.setItem(prefKey+"-practice",JSON.stringify({day:dayKey,keys:[...practiceByDay]}))}catch{}refreshPractice();paint()});
+ function paint(){const key=select.value;badge.textContent="🎭 "+moods[key].name+"で読む";cue.textContent=moods[key].cue;const checked=practiceByDay.has(p.id+"|"+key);done.setAttribute("aria-pressed",String(checked));done.textContent=checked?"✓ 練習済み":"✓ 声に出した"}
+ function change(){stop();chosenMoods.set(p.id,select.value);paint()}
+ select.addEventListener("change",change);head.append(badge);actions.append(listen,next,done);box.append(head,select,cue,hint,actions);paint();return box;
+}
 const modeBar=el("div","mode-bar");
 modeBar.setAttribute("role","group");modeBar.setAttribute("aria-label","学習モード");
 function modeButton(symbol,title,subtitle,mode){
@@ -76,7 +170,7 @@ function play(text,rate,btn,status){
  if(current?.btn===btn){stop();return}
  stop();const v=voice();
  if(!v||!speech||!window.SpeechSynthesisUtterance){status.textContent="広東語音声を利用できません（普通話への代替は行いません）。";updateVoice();return}
- const token=serial;const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang||"zh-HK";u.rate=rate;
+ const token=serial;const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang||"zh-HK";u.rate=rate;u.pitch=1;
  current={u,btn,status};btn.setAttribute("aria-pressed","true");status.textContent="再生中…";
  const finish=(msg)=>{if(token!==serial)return;btn.setAttribute("aria-pressed","false");status.textContent=msg;current=null};
  u.onend=()=>finish("");u.onerror=()=>finish("再生できませんでした。音声設定を確認してください。");
@@ -96,7 +190,7 @@ function makeCard(p){
  const codes=el("div","code-line");codes.setAttribute("aria-label","文字別の速成コードと声調");const syl=tokens(p);
  [...p.text].forEach((h,i)=>{const q=charData(h);const t=Number(syl[i]?.slice(-1));const item=el("div","code");item.append(el("span","",h+" "+(toneEmoji[t]||"")),el("b","",q?.code||"未登録"),el("span","",syl[i]||""));codes.append(item)});card.append(codes);
  const meta=el("div","meta");const dt=new Date(p.addedAt);const time=el("time","",dateFmt.format(dt)+" "+timeFmt.format(dt)+" 追加");time.dateTime=p.addedAt;meta.append(time,el("span","tag",p.category));card.append(meta);
- const actions=el("div","actions");const slow=button("ゆっくり再生","",()=>play(p.speechText||p.text,.63,slow,status));slow.setAttribute("aria-pressed","false");actions.append(slow,button("表現をコピー","",()=>copy(p.text,status)));card.append(actions,status);
+ const actions=el("div","actions");const slow=button("ゆっくり再生","",()=>play(p.speechText||p.text,.63,slow,status));slow.setAttribute("aria-pressed","false");actions.append(slow,button("表現をコピー","",()=>copy(p.text,status)));card.append(actions,status);if(moodPref.enabled)card.append(emotionCard(p,status));
  const detail=el("details","detail");detail.append(el("summary","","字根・声調・使い方を詳しく見る"));if(p.note)detail.append(el("p","muted",p.note));if(p.variants?.length)detail.append(el("p","muted","別表記： "+p.variants.join(" / ")));
  const chars=el("div","chars");[...p.text].forEach((h,i)=>{const q=charData(h);const t=Number(syl[i]?.slice(-1));const c=el("div","char");const han=el("strong","",h);han.lang="yue-Hant";c.append(han,el("div","reading",syl[i]||"—"),el("div","tone",(toneEmoji[t]||"")+" "+(t||"—")+"声"),toneGraphic(t),el("div","root",q?q.code+" · "+[...q.code].map(k=>rootNames[k]||k).join(""):"速成未登録"),el("div","muted",q?"倉頡 "+q.cj:""));if(q?.source&&/^https:\/\//.test(q.source)){const a=el("a","","出典");a.href=q.source;a.target="_blank";a.rel="noopener noreferrer";c.append(a)}chars.append(c)});detail.append(chars);card.append(detail);return card;
 }
@@ -117,7 +211,7 @@ function randomFace(p){
  back.append(prompt,meaning,hint,reveal);return back;
 }
 function render(advance=false){
- stop();const query=normalize($("search").value).split(/\s+/).filter(Boolean);const category=$("category").value;const newest=$("sort").value==="new";
+ stop();refreshPractice();const query=normalize($("search").value).split(/\s+/).filter(Boolean);const category=$("category").value;const newest=$("sort").value==="new";
  const items=phrases.filter(p=>(!category||p.category===category)&&query.every(q=>searchText(p).includes(q))).sort((a,b)=>{const order=Date.parse(b.addedAt)-Date.parse(a.addedAt)||b.id.localeCompare(a.id);return newest?order:-order});
  updateMode();
  $("count").textContent=items.length+" / "+phrases.length+" 表現";const list=$("list");list.replaceChildren();

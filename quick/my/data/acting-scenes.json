@@ -1,0 +1,641 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "phraseId": "my-000088",
+      "parts": [
+        "好",
+        "呀"
+      ],
+      "scenes": [
+        {
+          "emotion": "joy",
+          "scene": "ずっと行きたかった場所に誘われた。",
+          "subtext": "待ってました！",
+          "intention": "喜んで誘いを受ける",
+          "emphasis": 0,
+          "partnerId": "my-000073"
+        },
+        {
+          "emotion": "warmth",
+          "scene": "友達が遠慮しながら頼み事をした。",
+          "subtext": "遠慮しなくていいよ。",
+          "intention": "安心してもらう",
+          "emphasis": 0
+        },
+        {
+          "emotion": "playful",
+          "scene": "友達が面白そうな計画を提案した。",
+          "subtext": "その話、乗った！",
+          "intention": "一緒に楽しむ",
+          "emphasis": 0
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000090",
+      "parts": [
+        "辛苦",
+        "晒"
+      ],
+      "scenes": [
+        {
+          "emotion": "warmth",
+          "scene": "友達が長い仕事を終えて帰ってきた。",
+          "subtext": "今日もよく頑張ったね。",
+          "intention": "疲れをいたわる",
+          "emphasis": 0,
+          "partnerId": "my-000026"
+        },
+        {
+          "emotion": "joy",
+          "scene": "仲間と大きな仕事をやり遂げた。",
+          "subtext": "やったね！",
+          "intention": "達成感を分かち合う",
+          "emphasis": 0
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000048",
+      "parts": [
+        "好",
+        "開心呀"
+      ],
+      "scenes": [
+        {
+          "emotion": "joy",
+          "scene": "楽しみにしていた予定が決まった。",
+          "subtext": "待ちきれない！",
+          "intention": "喜びを共有する",
+          "emphasis": 1
+        },
+        {
+          "emotion": "warmth",
+          "scene": "大切な友達とゆっくり話せた。",
+          "subtext": "今日の時間が宝物だな。",
+          "intention": "幸せを伝える",
+          "emphasis": 1
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000077",
+      "parts": [
+        "同你一齊",
+        "好開心呀"
+      ],
+      "scenes": [
+        {
+          "emotion": "warmth",
+          "scene": "楽しい一日を過ごした帰り道。",
+          "subtext": "一緒に過ごせてよかった。",
+          "intention": "感謝と親しみを伝える",
+          "emphasis": 1
+        },
+        {
+          "emotion": "joy",
+          "scene": "一緒に遊んで大笑いした直後。",
+          "subtext": "最高に楽しい！",
+          "intention": "楽しさを共有する",
+          "emphasis": 1
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000091",
+      "parts": [
+        "同你傾偈",
+        "好開心"
+      ],
+      "scenes": [
+        {
+          "emotion": "warmth",
+          "scene": "長い電話を終える直前。",
+          "subtext": "もっと話していたいな。",
+          "intention": "会話の楽しさを伝える",
+          "emphasis": 1
+        },
+        {
+          "emotion": "joy",
+          "scene": "共通の趣味が次々見つかった。",
+          "subtext": "話が止まらない！",
+          "intention": "意気投合を喜ぶ",
+          "emphasis": 1
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000003",
+      "parts": [
+        "多謝"
+      ],
+      "scenes": [
+        {
+          "emotion": "warmth",
+          "scene": "友達が忙しい中、手伝ってくれた。",
+          "subtext": "本当に助かった。",
+          "intention": "感謝を伝える",
+          "emphasis": 0
+        },
+        {
+          "emotion": "joy",
+          "scene": "思いがけないプレゼントをもらった。",
+          "subtext": "うれしい！",
+          "intention": "喜びと感謝を伝える",
+          "emphasis": 0
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000001",
+      "parts": [
+        "好",
+        "勁呀"
+      ],
+      "scenes": [
+        {
+          "emotion": "surprise",
+          "scene": "友達が難しいことを一度で成功させた。",
+          "subtext": "えっ、できたの！？",
+          "intention": "驚きと称賛を届ける",
+          "emphasis": 1
+        },
+        {
+          "emotion": "support",
+          "scene": "練習していた友達が少し上達した。",
+          "subtext": "その調子！",
+          "intention": "努力を認める",
+          "emphasis": 1
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000002",
+      "parts": [
+        "加油"
+      ],
+      "scenes": [
+        {
+          "emotion": "support",
+          "scene": "友達が本番直前で緊張している。",
+          "subtext": "きっとできる！",
+          "intention": "背中を押す",
+          "emphasis": 0
+        },
+        {
+          "emotion": "warmth",
+          "scene": "疲れている友達がもう少し頑張ろうとしている。",
+          "subtext": "無理せず、応援しているよ。",
+          "intention": "寄り添って励ます",
+          "emphasis": 0
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000012",
+      "parts": [
+        "小心",
+        "身體呀"
+      ],
+      "scenes": [
+        {
+          "emotion": "warmth",
+          "scene": "友達が連日忙しいと聞いた。",
+          "subtext": "体が一番大切だよ。",
+          "intention": "体調を気遣う",
+          "emphasis": 1,
+          "partnerId": "my-000026"
+        },
+        {
+          "emotion": "support",
+          "scene": "友達が忙しい出張に出る。",
+          "subtext": "元気に帰ってきてね。",
+          "intention": "健康を願う",
+          "emphasis": 1
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000018",
+      "parts": [
+        "唔緊要",
+        "呀"
+      ],
+      "scenes": [
+        {
+          "emotion": "warmth",
+          "scene": "友達が小さなミスを謝った。",
+          "subtext": "気にしなくていいよ。",
+          "intention": "安心させる",
+          "emphasis": 0,
+          "partnerId": "my-000017"
+        },
+        {
+          "emotion": "neutral",
+          "scene": "待ち合わせの予定が少し変わった。",
+          "subtext": "問題ないよ。",
+          "intention": "状況を受け入れる",
+          "emphasis": 0
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000017",
+      "parts": [
+        "唔好意思",
+        "呀"
+      ],
+      "scenes": [
+        {
+          "emotion": "apology",
+          "scene": "友達を少し待たせてしまった。",
+          "subtext": "待たせてごめん。",
+          "intention": "誠意を伝える",
+          "emphasis": 0
+        },
+        {
+          "emotion": "warmth",
+          "scene": "人混みで誰かの前を通りたい。",
+          "subtext": "ちょっと失礼します。",
+          "intention": "丁寧に声をかける",
+          "emphasis": 0
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000019",
+      "parts": [
+        "唔使急",
+        "呀"
+      ],
+      "scenes": [
+        {
+          "emotion": "warmth",
+          "scene": "友達が慌てて準備している。",
+          "subtext": "落ち着いて大丈夫。",
+          "intention": "焦りを和らげる",
+          "emphasis": 0
+        },
+        {
+          "emotion": "neutral",
+          "scene": "時間に余裕がある待ち合わせ。",
+          "subtext": "まだ間に合うよ。",
+          "intention": "状況を伝える",
+          "emphasis": 0
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000023",
+      "parts": [
+        "早唞",
+        "呀"
+      ],
+      "scenes": [
+        {
+          "emotion": "warmth",
+          "scene": "夜遅くまで話した友達に別れを告げる。",
+          "subtext": "ゆっくり休んでね。",
+          "intention": "安らかな夜を願う",
+          "emphasis": 0
+        },
+        {
+          "emotion": "playful",
+          "scene": "眠そうな友達がまだ話し続けている。",
+          "subtext": "そろそろ寝ようよ！",
+          "intention": "親しみを込めて促す",
+          "emphasis": 0,
+          "partnerId": "my-000025"
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000025",
+      "parts": [
+        "我",
+        "好眼瞓呀"
+      ],
+      "scenes": [
+        {
+          "emotion": "tired",
+          "scene": "夜遅くまで作業している。",
+          "subtext": "もう眠くて限界。",
+          "intention": "眠気を伝える",
+          "emphasis": 1
+        },
+        {
+          "emotion": "playful",
+          "scene": "友達と話しながらあくびが出た。",
+          "subtext": "まぶたが閉じちゃう！",
+          "intention": "眠気を笑いに変える",
+          "emphasis": 1
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000026",
+      "parts": [
+        "我",
+        "好攰呀"
+      ],
+      "scenes": [
+        {
+          "emotion": "tired",
+          "scene": "長い一日を終えて椅子に座った。",
+          "subtext": "やっと休める。",
+          "intention": "疲れを伝える",
+          "emphasis": 1
+        },
+        {
+          "emotion": "playful",
+          "scene": "友達とたくさん歩いた帰り道。",
+          "subtext": "足がもう動かない！",
+          "intention": "疲れを笑いに変える",
+          "emphasis": 1
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000032",
+      "parts": [
+        "想",
+        "一齊去呀"
+      ],
+      "scenes": [
+        {
+          "emotion": "joy",
+          "scene": "友達が面白そうな展示を見つけた。",
+          "subtext": "一緒に行けたら最高！",
+          "intention": "誘いに乗る",
+          "emphasis": 1
+        },
+        {
+          "emotion": "warmth",
+          "scene": "友達が一人で行こうか迷っている。",
+          "subtext": "よかったら一緒に行こう。",
+          "intention": "親しみを伝える",
+          "emphasis": 1
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000070",
+      "parts": [
+        "好開心",
+        "見到你"
+      ],
+      "scenes": [
+        {
+          "emotion": "joy",
+          "scene": "久しぶりに友達と再会した。",
+          "subtext": "会いたかった！",
+          "intention": "再会を喜ぶ",
+          "emphasis": 0
+        },
+        {
+          "emotion": "warmth",
+          "scene": "仕事終わりに友達と会えた。",
+          "subtext": "顔を見られてよかった。",
+          "intention": "親しみを伝える",
+          "emphasis": 1
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000071",
+      "parts": [
+        "今日",
+        "點呀"
+      ],
+      "scenes": [
+        {
+          "emotion": "curiosity",
+          "scene": "友達が楽しみにしていた予定から帰ってきた。",
+          "subtext": "どうだった？聞きたい！",
+          "intention": "体験を尋ねる",
+          "emphasis": 1
+        },
+        {
+          "emotion": "warmth",
+          "scene": "忙しかった友達と夜に話す。",
+          "subtext": "今日は大丈夫だった？",
+          "intention": "様子を気遣う",
+          "emphasis": 1
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000073",
+      "parts": [
+        "我哋",
+        "去食飯啦"
+      ],
+      "scenes": [
+        {
+          "emotion": "joy",
+          "scene": "友達とお腹をすかせて街を歩いている。",
+          "subtext": "おいしいもの食べよう！",
+          "intention": "食事に誘う",
+          "emphasis": 1,
+          "partnerId": "my-000072"
+        },
+        {
+          "emotion": "warmth",
+          "scene": "友達が仕事を頑張っている。",
+          "subtext": "そろそろ休憩しよう。",
+          "intention": "気分転換に誘う",
+          "emphasis": 1
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000075",
+      "parts": [
+        "好好食",
+        "呀"
+      ],
+      "scenes": [
+        {
+          "emotion": "surprise",
+          "scene": "初めての料理が想像以上においしい。",
+          "subtext": "えっ、すごくおいしい！",
+          "intention": "驚きを伝える",
+          "emphasis": 0,
+          "partnerId": "my-000076"
+        },
+        {
+          "emotion": "joy",
+          "scene": "好きな料理を友達と食べている。",
+          "subtext": "幸せだなあ。",
+          "intention": "おいしさを分かち合う",
+          "emphasis": 0
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000078",
+      "parts": [
+        "時間",
+        "過得好快呀"
+      ],
+      "scenes": [
+        {
+          "emotion": "longing",
+          "scene": "楽しい会話が終わり、帰る時間になった。",
+          "subtext": "もう帰る時間か。",
+          "intention": "名残惜しさを伝える",
+          "emphasis": 1
+        },
+        {
+          "emotion": "surprise",
+          "scene": "時計を見て何時間も経っていた。",
+          "subtext": "えっ、もうこんな時間？",
+          "intention": "驚きを伝える",
+          "emphasis": 1
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000079",
+      "parts": [
+        "下次",
+        "再一齊食飯啦"
+      ],
+      "scenes": [
+        {
+          "emotion": "warmth",
+          "scene": "友達と夕食を終えて別れる。",
+          "subtext": "また会いたいな。",
+          "intention": "次の約束につなげる",
+          "emphasis": 1
+        },
+        {
+          "emotion": "joy",
+          "scene": "新しいお店で楽しく食事をした。",
+          "subtext": "次も楽しみ！",
+          "intention": "再会を楽しみにする",
+          "emphasis": 1
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000080",
+      "parts": [
+        "你",
+        "都係呀"
+      ],
+      "scenes": [
+        {
+          "emotion": "warmth",
+          "scene": "友達が体を大切にしてねと言った。",
+          "subtext": "あなたも元気でね。",
+          "intention": "気遣いを返す",
+          "emphasis": 0,
+          "partnerId": "my-000012"
+        },
+        {
+          "emotion": "neutral",
+          "scene": "別れ際に友達が気をつけてと言った。",
+          "subtext": "そっちもね。",
+          "intention": "自然に返す",
+          "emphasis": 0
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000082",
+      "parts": [
+        "好掛住",
+        "香港"
+      ],
+      "scenes": [
+        {
+          "emotion": "longing",
+          "scene": "昔よく歩いた香港の街並みの写真を見た。",
+          "subtext": "またあの街に行きたい。",
+          "intention": "懐かしさを伝える",
+          "emphasis": 1
+        },
+        {
+          "emotion": "warmth",
+          "scene": "友達に故郷の楽しい思い出を話す。",
+          "subtext": "大切な場所なんだ。",
+          "intention": "愛着を伝える",
+          "emphasis": 1
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000085",
+      "parts": [
+        "我都",
+        "鍾意呀"
+      ],
+      "scenes": [
+        {
+          "emotion": "joy",
+          "scene": "友達と同じ趣味だと分かった。",
+          "subtext": "私も好き！",
+          "intention": "共通点を喜ぶ",
+          "emphasis": 0,
+          "partnerId": "my-000097"
+        },
+        {
+          "emotion": "warmth",
+          "scene": "友達が好きなものを話してくれた。",
+          "subtext": "その気持ち、分かるよ。",
+          "intention": "共感を伝える",
+          "emphasis": 0
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000066",
+      "parts": [
+        "笑死",
+        "朕"
+      ],
+      "scenes": [
+        {
+          "emotion": "playful",
+          "scene": "親しい友達がとんでもない冗談を言った。",
+          "subtext": "これは笑うしかない！",
+          "intention": "冗談で返す",
+          "emphasis": 1
+        },
+        {
+          "emotion": "surprise",
+          "scene": "予想外のオチに思わず笑った。",
+          "subtext": "まさかそう来るとは！",
+          "intention": "面白さを伝える",
+          "emphasis": 0
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000054",
+      "parts": [
+        "得",
+        "呀"
+      ],
+      "scenes": [
+        {
+          "emotion": "joy",
+          "scene": "友達から楽しそうな誘いが来た。",
+          "subtext": "もちろん！",
+          "intention": "誘いを受ける",
+          "emphasis": 0,
+          "partnerId": "my-000073"
+        },
+        {
+          "emotion": "warmth",
+          "scene": "友達が遠慮しながら確認してきた。",
+          "subtext": "大丈夫だよ。",
+          "intention": "安心させる",
+          "emphasis": 0
+        }
+      ]
+    }
+  ]
+}

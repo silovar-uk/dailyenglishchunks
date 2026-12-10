@@ -779,6 +779,116 @@
       "addedAt": "2026-12-10T09:29:05+09:00",
       "updatedAt": "2026-12-10T09:29:05+09:00",
       "variants": []
+    },
+    {
+      "id": "my-000070",
+      "text": "好開心見到你",
+      "jyutping": "hou2 hoi1 sam1 gin3 dou2 nei5",
+      "meaning": "会えてうれしい！",
+      "category": "挨拶",
+      "note": "好開心＝とてもうれしい、見到你＝あなたに会う。I'm happy to see you!",
+      "addedAt": "2026-12-10T19:45:01+09:00",
+      "updatedAt": "2026-12-10T19:45:01+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000071",
+      "text": "今日點呀",
+      "jyutping": "gam1 jat6 dim2 aa3",
+      "meaning": "今日どうだった？",
+      "category": "日常",
+      "note": "今日＝今日、點＝どう、呀＝柔らかい語気。How was your day?",
+      "addedAt": "2026-12-10T19:45:01+09:00",
+      "updatedAt": "2026-12-10T19:45:01+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000072",
+      "text": "肚餓未呀",
+      "jyutping": "tou5 ngo6 mei6 aa3",
+      "meaning": "お腹すいた？",
+      "category": "食事",
+      "note": "肚餓＝お腹がすく、未＝もう〜した？という問い。Are you hungry yet?",
+      "addedAt": "2026-12-10T19:45:01+09:00",
+      "updatedAt": "2026-12-10T19:45:01+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000073",
+      "text": "我哋去食飯啦",
+      "jyutping": "ngo5 dei6 heoi3 sik6 faan6 laa1",
+      "meaning": "ご飯食べに行こう！",
+      "category": "食事",
+      "note": "我哋＝私たち、去食飯＝食事に行く、啦＝誘いの語気。Let's go eat!",
+      "addedAt": "2026-12-10T19:45:01+09:00",
+      "updatedAt": "2026-12-10T19:45:01+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000074",
+      "text": "乾杯",
+      "jyutping": "gon1 bui1",
+      "meaning": "乾杯！",
+      "category": "食事",
+      "note": "乾杯の乾は gon1 と読む。Cheers!",
+      "addedAt": "2026-12-10T19:45:01+09:00",
+      "updatedAt": "2026-12-10T19:45:01+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000075",
+      "text": "好好食呀",
+      "jyutping": "hou2 hou2 sik6 aa3",
+      "meaning": "めっちゃおいしい！",
+      "category": "食事",
+      "note": "最初の好＝とても、好食＝おいしい。It's so delicious!",
+      "addedAt": "2026-12-10T19:45:01+09:00",
+      "updatedAt": "2026-12-10T19:45:01+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000076",
+      "text": "你試吓",
+      "jyutping": "nei5 si3 haa5",
+      "meaning": "食べてみて！／試してみて！",
+      "category": "食事",
+      "note": "試吓＝ちょっと試す。食事以外にも使える。Try this!",
+      "addedAt": "2026-12-10T19:45:01+09:00",
+      "updatedAt": "2026-12-10T19:45:01+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000077",
+      "text": "同你一齊好開心呀",
+      "jyutping": "tung4 nei5 jat1 cai4 hou2 hoi1 sam1 aa3",
+      "meaning": "一緒にいると楽しい！",
+      "category": "気持ち",
+      "note": "同你一齊＝あなたと一緒に、好開心＝とてもうれしい。I'm happy when I'm with you.",
+      "addedAt": "2026-12-10T19:45:01+09:00",
+      "updatedAt": "2026-12-10T19:45:01+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000078",
+      "text": "時間過得好快呀",
+      "jyutping": "si4 gaan3 gwo3 dak1 hou2 faai3 aa3",
+      "meaning": "時間が経つの早いね！",
+      "category": "日常",
+      "note": "時間過得好快＝時間がとても早く過ぎる。Time flies!",
+      "addedAt": "2026-12-10T19:45:01+09:00",
+      "updatedAt": "2026-12-10T19:45:01+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000079",
+      "text": "下次再一齊食飯啦",
+      "jyutping": "haa6 ci3 zoi3 jat1 cai4 sik6 faan6 laa1",
+      "meaning": "また一緒にご飯食べようね！",
+      "category": "食事",
+      "note": "下次＝次回、再＝また、一齊＝一緒に。Let's eat together again!",
+      "addedAt": "2026-12-10T19:45:01+09:00",
+      "updatedAt": "2026-12-10T19:45:01+09:00",
+      "variants": []
     }
   ],
   "supplement": {
@@ -1033,6 +1143,14 @@
     "安": {
       "cangjie": "JV",
       "source": "https://jyut.net/query?q=%E5%AE%89"
+    },
+    "乾": {
+      "cangjie": "JJON",
+      "source": "https://www.hkcards.com/cj/cj-char-%E4%B9%BE.html"
+    },
+    "試": {
+      "cangjie": "YRIPM",
+      "source": "https://www.hkcards.com/cj/cj-char-%E8%A9%A6.html"
     }
   }
 }

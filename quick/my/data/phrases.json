@@ -900,6 +900,42 @@
       "addedAt": "2026-12-11T00:26:04+09:00",
       "updatedAt": "2026-12-11T00:26:04+09:00",
       "variants": []
+    },
+    {
+      "id": "my-000081",
+      "text": "拍得好好",
+      "jyutping": "paak3 dak1 hou2 hou2",
+      "meaning": "すごく上手に撮れてる！",
+      "category": "リアクション",
+      "note": "拍＝撮る、得＝動作の程度をつなぐ、好好＝とても上手に。It's shot really well!",
+      "addedAt": "2026-12-11T00:25:00+09:00",
+      "updatedAt": "2026-12-11T00:25:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000082",
+      "text": "好掛住香港",
+      "jyutping": "hou2 gwaa3 zyu6 hoeng1 gong2",
+      "meaning": "香港がめっちゃ恋しい。",
+      "category": "気持ち",
+      "note": "掛住＝恋しく思う、会いたいと思う。I really miss Hong Kong.",
+      "addedAt": "2026-12-11T00:25:00+09:00",
+      "updatedAt": "2026-12-11T00:25:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000083",
+      "text": "中上環金鐘所有野",
+      "jyutping": "zung1 soeng6 waan4 gam1 zung1 so2 jau5 je5",
+      "meaning": "中環・上環・金鐘のすべて。",
+      "category": "香港",
+      "note": "中上環＝中環・上環、金鐘＝Admiralty、所有野＝すべてのもの。野は嘢のチャット表記。前文の好掛住香港に続く表現。Everything in Central, Sheung Wan and Admiralty.",
+      "addedAt": "2026-12-11T00:25:00+09:00",
+      "updatedAt": "2026-12-11T00:25:00+09:00",
+      "speechText": "中上環金鐘所有嘢",
+      "variants": [
+        "中上環金鐘所有嘢"
+      ]
     }
   ],
   "supplement": {
@@ -1162,6 +1198,22 @@
     "試": {
       "cangjie": "YRIPM",
       "source": "https://www.hkcards.com/cj/cj-char-%E8%A9%A6.html"
+    },
+    "掛": {
+      "cangjie": "QGGY",
+      "source": "https://www.hkcards.com/cj/cj-char-%E6%8E%9B.html"
+    },
+    "環": {
+      "cangjie": "MGWLV",
+      "source": "https://www.hkcards.com/cj/cj-char-%E7%92%B0.html"
+    },
+    "鐘": {
+      "cangjie": "CYTG",
+      "source": "https://www.hkcards.com/cj/cj-char-%E9%90%98.html"
+    },
+    "野": {
+      "cangjie": "WGNIN",
+      "source": "https://www.hkcards.com/cj/cj-char-%E9%87%8E.html"
     }
   }
 }

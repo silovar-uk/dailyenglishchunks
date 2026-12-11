@@ -1134,6 +1134,19 @@
       "addedAt": "2026-12-11T10:04:00+09:00",
       "updatedAt": "2026-12-11T10:04:00+09:00",
       "variants": []
+    },
+    {
+      "id": "my-000102",
+      "text": "今日又好凍呀，對手郁唔到喇",
+      "jyutping": "gam1 jat6 jau6 hou2 dung3 aa3, deoi3 sau2 juk1 m4 dou2 laa3",
+      "meaning": "今日も寒いー、手が動かないー🥶",
+      "category": "天気",
+      "note": "今日又好凍呀＝今日も寒いね、對手＝両手、郁唔到＝動かせない、喇＝状態の変化を表す文末助詞。動詞＋唔到＝〜できない（例：睇唔到＝見えない）。寒さを友達に大げさに伝えるカジュアルな表現。",
+      "addedAt": "2026-12-11T10:05:00+09:00",
+      "updatedAt": "2026-12-11T10:05:00+09:00",
+      "variants": [
+        "今日又好凍呀～對手郁唔到喇🥶"
+      ]
     }
   ],
   "supplement": {
@@ -1436,6 +1449,14 @@
     "暖": {
       "cangjie": "ABME",
       "source": "https://jyut.net/query?q=%E6%9A%96"
+    },
+    "手": {
+      "cangjie": "Q",
+      "source": "https://typechinese.io/zh-TW/blog/quick-character-reference"
+    },
+    "郁": {
+      "cangjie": "KBNL",
+      "source": "https://www.cangjieworkbook.com/ja/dictionary/char/%E9%83%81"
     }
   }
 }

@@ -1147,6 +1147,17 @@
       "variants": [
         "今日又好凍呀～對手郁唔到喇🥶"
       ]
+    },
+    {
+      "id": "my-000103",
+      "text": "你終於咁叫我啦",
+      "jyutping": "nei5 zung1 jyu1 gam2 giu3 ngo5 laa1",
+      "meaning": "やっとそう呼んでもらえたー！",
+      "category": "感情",
+      "note": "終於＝ついに、咁＝そういうふうに、叫我＝私を呼ぶ、啦＝実現したことを表す文末助詞。希望していた呼び方で呼んでもらえた喜びを表す。終於には待っていたニュアンスがある。",
+      "addedAt": "2026-12-11T10:19:00+09:00",
+      "updatedAt": "2026-12-11T10:19:00+09:00",
+      "variants": []
     }
   ],
   "supplement": {
@@ -1457,6 +1468,14 @@
     "郁": {
       "cangjie": "KBNL",
       "source": "https://www.cangjieworkbook.com/ja/dictionary/char/%E9%83%81"
+    },
+    "終": {
+      "cangjie": "VFHEY",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "於": {
+      "cangjie": "YSOY",
+      "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
     }
   }
 }

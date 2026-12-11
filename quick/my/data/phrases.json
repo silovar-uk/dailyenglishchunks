@@ -1123,6 +1123,17 @@
       "addedAt": "2026-12-11T01:26:00+09:00",
       "updatedAt": "2026-12-11T01:26:00+09:00",
       "variants": []
+    },
+    {
+      "id": "my-000101",
+      "text": "保暖保暖飲水飲水",
+      "jyutping": "bou2 nyun5 bou2 nyun5 jam2 seoi2 jam2 seoi2",
+      "meaning": "暖かくしてね、暖かくしてね。お水飲んでね、お水飲んでね。",
+      "category": "気遣い",
+      "note": "保暖＝暖かくする、飲水＝水を飲む。繰り返すことで、親しい相手に優しく念押しする感じ。",
+      "addedAt": "2026-12-11T10:04:00+09:00",
+      "updatedAt": "2026-12-11T10:04:00+09:00",
+      "variants": []
     }
   ],
   "supplement": {
@@ -1421,6 +1432,10 @@
     "戲": {
       "cangjie": "YTI",
       "source": "https://dict.tw/dict/戲"
+    },
+    "暖": {
+      "cangjie": "ABME",
+      "source": "https://jyut.net/query?q=%E6%9A%96"
     }
   }
 }

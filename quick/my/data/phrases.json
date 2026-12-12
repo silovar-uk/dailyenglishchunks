@@ -1158,6 +1158,17 @@
       "addedAt": "2026-12-11T10:19:00+09:00",
       "updatedAt": "2026-12-11T10:19:00+09:00",
       "variants": []
+    },
+    {
+      "id": "my-000104",
+      "text": "好好享受",
+      "jyutping": "hou2 hou2 hoeng2 sau6",
+      "meaning": "思いっきり楽しんでね！／存分に楽しんで！",
+      "category": "気遣い",
+      "note": "好好＝十分に・存分に、享受＝楽しむ・満喫する。旅行やイベントなどに出かける相手に、楽しい時間を過ごしてねと伝える表現。",
+      "addedAt": "2026-12-12T09:52:48+09:00",
+      "updatedAt": "2026-12-12T09:52:48+09:00",
+      "variants": []
     }
   ],
   "supplement": {
@@ -1476,6 +1487,14 @@
     "於": {
       "cangjie": "YSOY",
       "source": "https://github.com/rime/rime-cangjie/blob/master/cangjie5.base.dict.yaml"
+    },
+    "享": {
+      "cangjie": "YRND",
+      "source": "https://jyut.net/query?q=%E4%BA%AB"
+    },
+    "受": {
+      "cangjie": "BBE",
+      "source": "https://jyut.net/query?q=%E5%8F%97"
     }
   }
 }

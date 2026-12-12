@@ -636,6 +636,57 @@
           "emphasis": 0
         }
       ]
+    },
+    {
+      "phraseId": "my-000105",
+      "parts": [
+        "我今日",
+        "都",
+        "大冒險"
+      ],
+      "scenes": [
+        {
+          "emotion": "joy",
+          "scene": "友達が今日の楽しい予定を話してくれた。自分もこれから出かける。",
+          "subtext": "私も今日はワクワクする一日だよ！",
+          "intention": "自分も冒険することを明るく伝える",
+          "emphasis": 2
+        },
+        {
+          "emotion": "playful",
+          "scene": "友達とお互いの予定を話し、普通の外出を大冒険と呼んでいる。",
+          "subtext": "私も冒険者だー！",
+          "intention": "冗談っぽく盛り上げる",
+          "emphasis": 2
+        }
+      ]
+    },
+    {
+      "phraseId": "my-000106",
+      "parts": [
+        "你去",
+        "邊度",
+        "冒險",
+        "呀"
+      ],
+      "scenes": [
+        {
+          "emotion": "curiosity",
+          "scene": "友達が「我今日都大冒險」と楽しそうにメッセージを送ってきた。",
+          "subtext": "えっ、どこに行くんだろう？",
+          "intention": "行き先に興味を示して会話を広げる",
+          "emphasis": 1,
+          "partnerId": "my-000105"
+        },
+        {
+          "emotion": "playful",
+          "scene": "友達が大冒険だと冗談っぽく宣言した。",
+          "subtext": "おっ、冒険者さん、今日はどこへ？",
+          "intention": "相手のノリに合わせて楽しく聞き返す",
+          "emphasis": 2,
+          "partnerId": "my-000105"
+        }
+      ]
     }
   ]
 }

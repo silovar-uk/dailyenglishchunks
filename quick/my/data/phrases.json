@@ -1169,6 +1169,32 @@
       "addedAt": "2026-12-12T09:52:48+09:00",
       "updatedAt": "2026-12-12T09:52:48+09:00",
       "variants": []
+    },
+    {
+      "id": "my-000105",
+      "text": "我今日都大冒險",
+      "jyutping": "ngo5 gam1 jat6 dou1 daai6 mou6 him2",
+      "meaning": "私も今日は大冒険だー！",
+      "category": "日常",
+      "note": "我＝私、今日＝今日、都＝〜も、大冒險＝大冒険。親しい相手とのチャットで、今日の予定を楽しそうに大げさに伝える。都は前の話題を受けて共通点を示す。より明示的には「我今日都要去冒險喇」。I'm going on a big adventure today too!",
+      "addedAt": "2026-12-12T10:16:00+09:00",
+      "updatedAt": "2026-12-12T10:16:00+09:00",
+      "variants": [
+        "我今日都大冒險🏃‍♀️‍➡️🏃‍♀️‍➡️🏃🏃‍♀️‍➡️"
+      ]
+    },
+    {
+      "id": "my-000106",
+      "text": "你去邊度冒險呀",
+      "jyutping": "nei5 heoi3 bin1 dou6 mou6 him2 aa3",
+      "meaning": "どこに冒険しに行くの？😂",
+      "category": "日常",
+      "note": "你＝あなた、去＝行く、邊度＝どこ、冒險＝冒険する、呀＝柔らかい問いかけ。相手の楽しそうな報告を受けて、興味を示しながら会話を広げる。Where are you going on your adventure?",
+      "addedAt": "2026-12-12T10:16:00+09:00",
+      "updatedAt": "2026-12-12T10:16:00+09:00",
+      "variants": [
+        "你去邊度冒險呀？😂"
+      ]
     }
   ],
   "supplement": {

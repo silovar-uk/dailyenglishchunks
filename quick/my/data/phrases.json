@@ -1210,6 +1210,138 @@
       "variants": [
         "去邊呢？"
       ]
+    },
+    {
+      "id": "my-000108",
+      "text": "你想食咩呀",
+      "jyutping": "nei5 soeng2 sik6 me1 aa3",
+      "meaning": "何食べたい？",
+      "category": "食事",
+      "note": "你＝あなた、想＝〜したい、食＝食べる、咩＝何、呀＝語気。",
+      "addedAt": "2026-12-13T12:47:00+09:00",
+      "updatedAt": "2026-12-13T12:47:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000109",
+      "text": "我想食飯",
+      "jyutping": "ngo5 soeng2 sik6 faan6",
+      "meaning": "ご飯が食べたい！",
+      "category": "食事",
+      "note": "我想＋動作＝私は〜したい。食飯＝食事する。",
+      "addedAt": "2026-12-13T12:47:00+09:00",
+      "updatedAt": "2026-12-13T12:47:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000110",
+      "text": "咩都得呀",
+      "jyutping": "me1 dou1 dak1 aa3",
+      "meaning": "何でもいいよ！",
+      "category": "リアクション",
+      "note": "咩＝何、都＝〜でも、得＝大丈夫・OK。選択を相手に任せるときに。",
+      "addedAt": "2026-12-13T12:47:00+09:00",
+      "updatedAt": "2026-12-13T12:47:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000111",
+      "text": "今日想食飯",
+      "jyutping": "gam1 jat6 soeng2 sik6 faan6",
+      "meaning": "今日はご飯が食べたい！",
+      "category": "食事",
+      "note": "今日＝今日、想＝〜したい、食飯＝食事する。主語は文脈から補う。",
+      "addedAt": "2026-12-13T12:47:00+09:00",
+      "updatedAt": "2026-12-13T12:47:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000112",
+      "text": "我想食麵",
+      "jyutping": "ngo5 soeng2 sik6 min6",
+      "meaning": "麺が食べたい！",
+      "category": "食事",
+      "note": "我想＝私は〜したい、食麵＝麺を食べる。",
+      "addedAt": "2026-12-13T12:47:00+09:00",
+      "updatedAt": "2026-12-13T12:47:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000113",
+      "text": "我想飲咖啡",
+      "jyutping": "ngo5 soeng2 jam2 gaa3 fe1",
+      "meaning": "コーヒーが飲みたい！",
+      "category": "食事",
+      "note": "我想＝私は〜したい、飲咖啡＝コーヒーを飲む。",
+      "addedAt": "2026-12-13T12:47:00+09:00",
+      "updatedAt": "2026-12-13T12:47:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000114",
+      "text": "我想飲茶",
+      "jyutping": "ngo5 soeng2 jam2 caa4",
+      "meaning": "飲茶に行きたい！／お茶を飲みたい！",
+      "category": "食事",
+      "note": "飲茶は香港では点心などを楽しむ食事の意味でも使う。",
+      "addedAt": "2026-12-13T12:47:00+09:00",
+      "updatedAt": "2026-12-13T12:47:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000115",
+      "text": "飲茶啦",
+      "jyutping": "jam2 caa4 laa1",
+      "meaning": "飲茶に行こう！",
+      "category": "食事",
+      "note": "飲茶＝お茶を飲む・飲茶をする、啦＝誘いの語気。",
+      "addedAt": "2026-12-13T12:47:00+09:00",
+      "updatedAt": "2026-12-13T12:47:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000116",
+      "text": "食麵",
+      "jyutping": "sik6 min6",
+      "meaning": "麺を食べる",
+      "category": "食事",
+      "note": "食＝食べる、麵＝麺。",
+      "addedAt": "2026-12-13T12:47:00+09:00",
+      "updatedAt": "2026-12-13T12:47:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000117",
+      "text": "飲茶",
+      "jyutping": "jam2 caa4",
+      "meaning": "お茶を飲む／飲茶をする",
+      "category": "食事",
+      "note": "香港では点心を食べながらお茶を楽しむ食事も指す。",
+      "addedAt": "2026-12-13T12:47:00+09:00",
+      "updatedAt": "2026-12-13T12:47:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000118",
+      "text": "食飯",
+      "jyutping": "sik6 faan6",
+      "meaning": "ご飯を食べる／食事する",
+      "category": "食事",
+      "note": "食＝食べる、飯＝ご飯。米飯以外の食事にも使える。",
+      "addedAt": "2026-12-13T12:47:00+09:00",
+      "updatedAt": "2026-12-13T12:47:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000119",
+      "text": "今日",
+      "jyutping": "gam1 jat6",
+      "meaning": "今日",
+      "category": "日常",
+      "note": "今＝今、日＝日。今の末尾 m は唇を閉じる。",
+      "addedAt": "2026-12-13T12:47:00+09:00",
+      "updatedAt": "2026-12-13T12:47:00+09:00",
+      "variants": []
     }
   ],
   "supplement": {

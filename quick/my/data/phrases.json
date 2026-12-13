@@ -1342,6 +1342,17 @@
       "addedAt": "2026-12-13T12:47:00+09:00",
       "updatedAt": "2026-12-13T12:47:00+09:00",
       "variants": []
+    },
+    {
+      "id": "my-000120",
+      "text": "大家一定會好開心㗎",
+      "jyutping": "daai6 gaa1 jat1 ding6 wui5 hou2 hoi1 sam1 gaa3",
+      "meaning": "きっとみんな喜んでくれるよ！",
+      "category": "応援",
+      "note": "大家＝みんな、一定＝きっと・必ず、會＝〜するだろう、好＝とても、開心＝うれしい、㗎＝確信を込めて伝える語気助詞。I'm sure everyone will be happy!",
+      "addedAt": "2026-12-13T22:37:00+09:00",
+      "updatedAt": "2026-12-13T22:37:00+09:00",
+      "variants": []
     }
   ],
   "supplement": {
@@ -1668,6 +1679,10 @@
     "受": {
       "cangjie": "BBE",
       "source": "https://jyut.net/query?q=%E5%8F%97"
+    },
+    "㗎": {
+      "cangjie": "RKRD",
+      "source": "https://www.hkcards.com/cj/cj-char-%E3%97%8E.html"
     }
   }
 }

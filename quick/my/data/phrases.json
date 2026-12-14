@@ -1364,6 +1364,61 @@
       "addedAt": "2026-12-14T20:36:00+09:00",
       "updatedAt": "2026-12-14T20:36:00+09:00",
       "variants": []
+    },
+    {
+      "id": "my-000122",
+      "text": "希望感謝祭順順利利",
+      "jyutping": "hei1 mong6 gam2 ze6 zai3 seon6 seon6 lei6 lei6",
+      "meaning": "感謝祭がうまくいきますように！",
+      "category": "応援",
+      "note": "希望＝〜を願う、感謝祭＝イベント名、順順利利＝何事もなく順調に。Hope the appreciation event goes smoothly!",
+      "addedAt": "2026-12-15T08:27:00+09:00",
+      "updatedAt": "2026-12-15T08:27:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000123",
+      "text": "感謝祭加油呀",
+      "jyutping": "gam2 ze6 zai3 gaa1 jau4 aa3",
+      "meaning": "感謝祭、頑張ってね！",
+      "category": "応援",
+      "note": "加油＝頑張って、呀＝親しみのある語気。Good luck with the event!",
+      "addedAt": "2026-12-15T08:27:00+09:00",
+      "updatedAt": "2026-12-15T08:27:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000124",
+      "text": "我有啲緊張",
+      "jyutping": "ngo5 jau5 di1 gan2 zoeng1",
+      "meaning": "ちょっと緊張してる",
+      "category": "日常",
+      "note": "有啲＝少し、緊張＝緊張する。I'm a little nervous.",
+      "addedAt": "2026-12-15T08:27:00+09:00",
+      "updatedAt": "2026-12-15T08:27:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000125",
+      "text": "好順利呀",
+      "jyutping": "hou2 seon6 lei6 aa3",
+      "meaning": "すごく順調だったよ！",
+      "category": "応援",
+      "note": "好＝とても、順利＝順調。文脈により現在・過去を表す。It went really well!",
+      "addedAt": "2026-12-15T08:27:00+09:00",
+      "updatedAt": "2026-12-15T08:27:00+09:00",
+      "variants": []
+    },
+    {
+      "id": "my-000126",
+      "text": "終於可以休息啦",
+      "jyutping": "zung1 jyu1 ho2 ji5 jau1 sik1 laa1",
+      "meaning": "やっと休めるね！",
+      "category": "気遣い",
+      "note": "終於＝ようやく、可以＝〜できる、休息＝休む、啦＝状況の変化。Finally, I can rest!",
+      "addedAt": "2026-12-15T08:27:00+09:00",
+      "updatedAt": "2026-12-15T08:27:00+09:00",
+      "variants": []
     }
   ],
   "supplement": {
@@ -1694,6 +1749,30 @@
     "㗎": {
       "cangjie": "RKRD",
       "source": "https://www.hkcards.com/cj/cj-char-%E3%97%8E.html"
+    },
+    "希": {
+      "cangjie": "KKLB",
+      "source": "https://www.xn--0vqu8au0tro7d.com/list/char/%E5%B8%8C"
+    },
+    "望": {
+      "cangjie": "YBHG",
+      "source": "https://ecj.hk/zh/character/%E6%9C%9B/"
+    },
+    "感": {
+      "cangjie": "IRP",
+      "source": "https://www.hkcards.com/cj/cj-char-%E6%84%9F.html"
+    },
+    "祭": {
+      "cangjie": "BOMMF",
+      "source": "https://www.xn--0vqu8au0tro7d.com/list/char/%E7%A5%AD"
+    },
+    "順": {
+      "cangjie": "LLLC",
+      "source": "https://gist.github.com/lotem/2335341"
+    },
+    "張": {
+      "cangjie": "NSMV",
+      "source": "https://ecj.hk/zh/character/%E5%BC%B5/"
     }
   }
 }

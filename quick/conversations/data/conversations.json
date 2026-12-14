@@ -444,6 +444,80 @@
           "ja": "おやすみ！"
         }
       ]
+    },
+    {
+      "id": "appreciation-before",
+      "title": "感謝祭、うまくいきますように！",
+      "category": "応援",
+      "scene": "感謝祭の本番を迎える友達を励ます",
+      "level": 1,
+      "turns": [
+        {
+          "id": "appreciation-before-1",
+          "speaker": "A",
+          "han": "今日係感謝祭呀！",
+          "jyutping": "gam1 jat6 hai6 gam2 ze6 zai3 aa3",
+          "ja": "今日が感謝祭だよ！"
+        },
+        {
+          "id": "appreciation-before-2",
+          "speaker": "B",
+          "han": "希望感謝祭順順利利！加油呀！",
+          "jyutping": "hei1 mong6 gam2 ze6 zai3 seon6 seon6 lei6 lei6 gaa1 jau4 aa3",
+          "ja": "感謝祭がうまくいきますように！頑張ってね！"
+        },
+        {
+          "id": "appreciation-before-3",
+          "speaker": "A",
+          "han": "多謝你呀，我有啲緊張。",
+          "jyutping": "do1 ze6 nei5 aa3 ngo5 jau5 di1 gan2 zoeng1",
+          "ja": "ありがとう、ちょっと緊張してる。"
+        },
+        {
+          "id": "appreciation-before-4",
+          "speaker": "B",
+          "han": "大家一定會好開心㗎！",
+          "jyutping": "daai6 gaa1 jat1 ding6 wui5 hou2 hoi1 sam1 gaa3",
+          "ja": "きっとみんな喜んでくれるよ！"
+        }
+      ]
+    },
+    {
+      "id": "appreciation-after",
+      "title": "感謝祭どうだった？お疲れさま！",
+      "category": "気遣い",
+      "scene": "感謝祭が終わった友達に感想を聞いてねぎらう",
+      "level": 1,
+      "turns": [
+        {
+          "id": "appreciation-after-1",
+          "speaker": "A",
+          "han": "今日個感謝祭點呀？",
+          "jyutping": "gam1 jat6 go3 gam2 ze6 zai3 dim2 aa3",
+          "ja": "今日の感謝祭どうだった？"
+        },
+        {
+          "id": "appreciation-after-2",
+          "speaker": "B",
+          "han": "好順利呀！大家都好開心。",
+          "jyutping": "hou2 seon6 lei6 aa3 daai6 gaa1 dou1 hou2 hoi1 sam1",
+          "ja": "すごく順調だったよ！みんな喜んでた。"
+        },
+        {
+          "id": "appreciation-after-3",
+          "speaker": "A",
+          "han": "太好啦！辛苦晒！",
+          "jyutping": "taai3 hou2 laa1 san1 fu2 saai3",
+          "ja": "よかった！お疲れさま！"
+        },
+        {
+          "id": "appreciation-after-4",
+          "speaker": "B",
+          "han": "多謝呀！終於可以休息啦。",
+          "jyutping": "do1 ze6 aa3 zung1 jyu1 ho2 ji5 jau1 sik1 laa1",
+          "ja": "ありがとう！やっと休めるよ。"
+        }
+      ]
     }
   ],
   "supplement": {

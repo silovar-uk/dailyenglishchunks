@@ -79,3 +79,38 @@ body.hk-chat{color-scheme:light;--bg:#fff7e8;--panel:#fffefa;--line:#ded7c6;--mi
 .hk-chat .grade-hard{color:#79501d;border-color:#bca673}
 .hk-chat .grade-good{color:#205e42;background:#e2f3da;border-color:#8dbb9e}
 @media(max-width:360px){.hk-chat main{padding-inline:9px}.hk-chat .hero-actions{grid-template-columns:1fr}.hk-chat #turns{padding-inline:8px}.hk-chat .bubble{padding:9px}.hk-chat .review-choices{grid-template-columns:1fr}}
+
+/* Chat Market — responsive Hong Kong shop-sign category directory. */
+.hk-chat .market-browse{scroll-margin-top:12px;margin:24px 0 8px;padding:14px 12px 8px;background:#fffcf3;border:1px solid #dfcbaa;border-radius:18px;box-shadow:0 3px 0 #e9dcc4}
+.hk-chat .market-heading .eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.08em;color:#9b343c;margin:0}
+.hk-chat .market-heading h2{margin:3px 0 0;font-size:1.32rem;color:#4f3529}
+.hk-chat .market-heading p.muted{margin:3px 0 12px}
+.hk-chat .market-search{display:grid;gap:5px;margin-bottom:11px}
+.hk-chat .search-label{font-size:.76rem;font-weight:700;color:#5f6657}
+.hk-chat .market-search input{border:1px solid #c8cbb7;border-radius:12px;background:#fff;padding:11px 12px;font-size:16px}
+.hk-chat .category-signs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:3px 0 6px}
+.hk-chat .category-sign{--sign-bg:#d9f0dd;--sign-ink:#24563e;--sign-edge:#81b392;position:relative;display:grid;gap:2px;align-content:start;text-align:left;min-height:95px;padding:8px 7px 9px;border:2px solid var(--sign-edge);border-radius:9px;background:var(--sign-bg);color:var(--sign-ink);box-shadow:0 3px 0 var(--sign-edge);overflow:hidden}
+.hk-chat .category-sign[data-theme=all]{--sign-bg:#a22b38;--sign-ink:#fff1cb;--sign-edge:#7f2631}
+.hk-chat .category-sign[data-theme=gold]{--sign-bg:#ffe4a7;--sign-ink:#734519;--sign-edge:#d2a14e}
+.hk-chat .category-sign[data-theme=blue]{--sign-bg:#d9edf3;--sign-ink:#244f61;--sign-edge:#89b3c2}
+.hk-chat .category-sign[data-theme=rose]{--sign-bg:#f9d9df;--sign-ink:#802f43;--sign-edge:#c78d9b}
+.hk-chat .category-sign[data-theme=violet]{--sign-bg:#e9e0f3;--sign-ink:#59416c;--sign-edge:#b0a0c8}
+.hk-chat .category-sign[aria-pressed=true]{outline:2px solid #193e32;outline-offset:1px;box-shadow:0 3px 0 var(--sign-edge),inset 0 0 0 1px #fff9}
+.hk-chat .category-sign:focus-visible{outline:3px solid #126f56;outline-offset:2px}
+.hk-chat .category-sign:active{transform:translateY(2px);box-shadow:0 1px 0 var(--sign-edge)}
+.hk-chat .sign-top{display:flex;align-items:center;justify-content:space-between;gap:3px}
+.hk-chat .sign-icon{font-size:1.18rem;line-height:1.3}
+.hk-chat .sign-count{font-size:.73rem;font-weight:850;font-variant-numeric:tabular-nums;background:#fff8;border-radius:6px;min-width:21px;padding:2px 4px;text-align:center;color:var(--sign-ink)}
+.hk-chat .category-sign[data-theme=all] .sign-count{background:#0003}
+.hk-chat .sign-han{font-family:"PingFang TC","Noto Sans CJK TC",system-ui,sans-serif;font-size:clamp(14px,4.2vw,20px);font-weight:850;line-height:1.24;overflow-wrap:anywhere}
+.hk-chat .sign-ja{font-size:.69rem;font-weight:650;line-height:1.2;overflow-wrap:anywhere}
+.hk-chat .sign-empty:not([aria-pressed=true]){filter:saturate(.35);opacity:.75}
+.hk-chat .market-tools{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:8px}
+.hk-chat .saved-toggle{display:flex;align-items:center;min-height:44px;padding:6px 10px;border:1px solid #d6ccba;border-radius:10px;background:#fffefa;color:#485b51;font-weight:650}
+.hk-chat .market-tools button{background:transparent;color:#386553;border-color:transparent;font-size:.76rem;min-height:44px}
+.hk-chat .market-result{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:7px}
+.hk-chat .market-active{font-size:.75rem;font-weight:700;color:#24664c;background:#e5f3e2;padding:4px 9px;border-radius:10px}
+.hk-chat .market-empty{padding:20px 14px;border:1px dashed #d6c8ad;border-radius:12px;background:#fffefa;text-align:center}
+@media(min-width:520px){.hk-chat .category-signs{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.hk-chat .category-sign{padding:10px;min-height:105px}}
+@media(max-width:350px){.hk-chat .market-browse{padding-inline:8px}.hk-chat .category-signs{gap:6px}.hk-chat .category-sign{padding-inline:5px}.hk-chat .sign-han{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.hk-chat .category-sign:active{transform:none}}

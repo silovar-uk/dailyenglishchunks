@@ -1419,6 +1419,17 @@
       "addedAt": "2026-12-15T08:27:00+09:00",
       "updatedAt": "2026-12-15T08:27:00+09:00",
       "variants": []
+    },
+    {
+      "id": "my-000127",
+      "text": "等我十分鐘",
+      "jyutping": "dang2 ngo5 sap6 fan1 zung1",
+      "meaning": "10分待ってて！",
+      "category": "日常",
+      "note": "等我＝私を待つ、十＝10、分鐘＝分。待ち合わせや準備に少し時間が必要なときに。等我十分鐘呀 と言うと語気を添えられる。Give me ten minutes!",
+      "addedAt": "2026-12-15T09:05:00+09:00",
+      "updatedAt": "2026-12-15T09:05:00+09:00",
+      "variants": []
     }
   ],
   "supplement": {
@@ -1773,6 +1784,10 @@
     "張": {
       "cangjie": "NSMV",
       "source": "https://ecj.hk/zh/character/%E5%BC%B5/"
+    },
+    "十": {
+      "cangjie": "J",
+      "source": "https://www.cangjieworkbook.com/ja/reference/radical/j"
     }
   }
 }

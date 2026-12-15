@@ -518,6 +518,894 @@
           "ja": "ありがとう！やっと休めるよ。"
         }
       ]
+    },
+    {
+      "id": "learn-how-to-say",
+      "title": "広東語でなんて言うの？",
+      "category": "広東語学習",
+      "scene": "お礼の言い方を友達に教えてもらう",
+      "level": 1,
+      "turns": [
+        {
+          "id": "learn-how-to-say-1",
+          "speaker": "A",
+          "han": "廣東話點講呀？",
+          "jyutping": "gwong2 dung1 waa2 dim2 gong2 aa3",
+          "ja": "（ありがとうは）広東語でなんて言うの？"
+        },
+        {
+          "id": "learn-how-to-say-2",
+          "speaker": "B",
+          "han": "多謝呀！",
+          "jyutping": "do1 ze6 aa3",
+          "ja": "多謝だよ！"
+        },
+        {
+          "id": "learn-how-to-say-3",
+          "speaker": "A",
+          "han": "哦，多謝！",
+          "jyutping": "o2 do1 ze6",
+          "ja": "ああ、ありがとう！"
+        },
+        {
+          "id": "learn-how-to-say-4",
+          "speaker": "B",
+          "han": "好勁呀！",
+          "jyutping": "hou2 ging6 aa3",
+          "ja": "すごいね！"
+        }
+      ]
+    },
+    {
+      "id": "learn-repeat",
+      "title": "もう一回言って！",
+      "category": "広東語学習",
+      "scene": "聞き取れなかった言葉を繰り返してもらう",
+      "level": 1,
+      "turns": [
+        {
+          "id": "learn-repeat-1",
+          "speaker": "A",
+          "han": "我唔明呀。",
+          "jyutping": "ngo5 m4 ming4 aa3",
+          "ja": "わからないよ。"
+        },
+        {
+          "id": "learn-repeat-2",
+          "speaker": "B",
+          "han": "唔緊要呀！",
+          "jyutping": "m4 gan2 jiu3 aa3",
+          "ja": "大丈夫だよ！"
+        },
+        {
+          "id": "learn-repeat-3",
+          "speaker": "A",
+          "han": "可唔可以再講一次呀？",
+          "jyutping": "ho2 m4 ho2 ji5 zoi3 gong2 jat1 ci3 aa3",
+          "ja": "もう一回言ってくれる？"
+        },
+        {
+          "id": "learn-repeat-4",
+          "speaker": "B",
+          "han": "得呀，慢慢嚟啦。",
+          "jyutping": "dak1 aa3 maan6 maan6 lai4 laa1",
+          "ja": "いいよ、ゆっくりやろう。"
+        }
+      ]
+    },
+    {
+      "id": "learn-slowly",
+      "title": "もう少しゆっくり話して",
+      "category": "広東語学習",
+      "scene": "速い広東語を聞き取る",
+      "level": 1,
+      "turns": [
+        {
+          "id": "learn-slowly-1",
+          "speaker": "A",
+          "han": "你講得好快呀！",
+          "jyutping": "nei5 gong2 dak1 hou2 faai3 aa3",
+          "ja": "話すのが速いね！"
+        },
+        {
+          "id": "learn-slowly-2",
+          "speaker": "B",
+          "han": "唔好意思呀。",
+          "jyutping": "m4 hou2 ji3 si3 aa3",
+          "ja": "ごめんね。"
+        },
+        {
+          "id": "learn-slowly-3",
+          "speaker": "A",
+          "han": "可唔可以講慢啲呀？",
+          "jyutping": "ho2 m4 ho2 ji5 gong2 maan6 di1 aa3",
+          "ja": "もう少しゆっくり話してくれる？"
+        },
+        {
+          "id": "learn-slowly-4",
+          "speaker": "B",
+          "han": "得呀，冇問題！",
+          "jyutping": "dak1 aa3 mou5 man6 tai4",
+          "ja": "いいよ、問題ないよ！"
+        }
+      ]
+    },
+    {
+      "id": "learn-pronounce",
+      "title": "広東語の言い方、どう？",
+      "category": "広東語学習",
+      "scene": "覚えた広東語を友達に確認する",
+      "level": 1,
+      "turns": [
+        {
+          "id": "learn-pronounce-1",
+          "speaker": "A",
+          "han": "我講得好唔好呀？",
+          "jyutping": "ngo5 gong2 dak1 hou2 m4 hou2 aa3",
+          "ja": "私の言い方、どう？"
+        },
+        {
+          "id": "learn-pronounce-2",
+          "speaker": "B",
+          "han": "好好呀！",
+          "jyutping": "hou2 hou2 aa3",
+          "ja": "すごくいいよ！"
+        },
+        {
+          "id": "learn-pronounce-3",
+          "speaker": "A",
+          "han": "真係呀？好開心呀！",
+          "jyutping": "zan1 hai6 aa3 hou2 hoi1 sam1 aa3",
+          "ja": "本当？うれしい！"
+        },
+        {
+          "id": "learn-pronounce-4",
+          "speaker": "B",
+          "han": "加油呀！",
+          "jyutping": "gaa1 jau4 aa3",
+          "ja": "頑張ってね！"
+        }
+      ]
+    },
+    {
+      "id": "learn-type",
+      "title": "どうやって書くの？",
+      "category": "広東語学習",
+      "scene": "メッセージで書き方を聞く",
+      "level": 1,
+      "turns": [
+        {
+          "id": "learn-type-1",
+          "speaker": "A",
+          "han": "呢個點寫呀？",
+          "jyutping": "ni1 go3 dim2 se2 aa3",
+          "ja": "これ、どう書くの？"
+        },
+        {
+          "id": "learn-type-2",
+          "speaker": "B",
+          "han": "我寫畀你睇。",
+          "jyutping": "ngo5 se2 bei2 nei5 tai2",
+          "ja": "書いて見せるね。"
+        },
+        {
+          "id": "learn-type-3",
+          "speaker": "A",
+          "han": "哦，明啦！多謝你呀！",
+          "jyutping": "o2 ming4 laa1 do1 ze6 nei5 aa3",
+          "ja": "ああ、わかった！ありがとう！"
+        },
+        {
+          "id": "learn-type-4",
+          "speaker": "B",
+          "han": "唔使客氣呀！",
+          "jyutping": "m4 sai2 haak3 hei3 aa3",
+          "ja": "どういたしまして！"
+        }
+      ]
+    },
+    {
+      "id": "learn-progress",
+      "title": "広東語、上達したね",
+      "category": "広東語学習",
+      "scene": "友達に成長を褒めてもらう",
+      "level": 1,
+      "turns": [
+        {
+          "id": "learn-progress-1",
+          "speaker": "A",
+          "han": "你廣東話講得好好呀！",
+          "jyutping": "nei5 gwong2 dung1 waa2 gong2 dak1 hou2 hou2 aa3",
+          "ja": "広東語、すごく上手だね！"
+        },
+        {
+          "id": "learn-progress-2",
+          "speaker": "B",
+          "han": "真係呀？",
+          "jyutping": "zan1 hai6 aa3",
+          "ja": "本当？"
+        },
+        {
+          "id": "learn-progress-3",
+          "speaker": "A",
+          "han": "係呀，好勁呀！",
+          "jyutping": "hai6 aa3 hou2 ging6 aa3",
+          "ja": "うん、すごいよ！"
+        },
+        {
+          "id": "learn-progress-4",
+          "speaker": "B",
+          "han": "我會再學㗎！",
+          "jyutping": "ngo5 wui5 zoi3 hok6 gaa3",
+          "ja": "もっと勉強するね！"
+        }
+      ]
+    },
+    {
+      "id": "chat-cold",
+      "title": "今日は寒いね！",
+      "category": "気遣い",
+      "scene": "寒い日のメッセージ",
+      "level": 1,
+      "turns": [
+        {
+          "id": "chat-cold-1",
+          "speaker": "A",
+          "han": "今日又好凍呀！",
+          "jyutping": "gam1 jat6 jau6 hou2 dung3 aa3",
+          "ja": "今日も寒いね！"
+        },
+        {
+          "id": "chat-cold-2",
+          "speaker": "B",
+          "han": "係呀，對手郁唔到喇。",
+          "jyutping": "hai6 aa3 deoi3 sau2 juk1 m4 dou2 laa3",
+          "ja": "うん、手が動かないよ。"
+        },
+        {
+          "id": "chat-cold-3",
+          "speaker": "A",
+          "han": "保暖呀！飲多啲水呀！",
+          "jyutping": "bou2 nyun5 aa3 jam2 do1 di1 seoi2 aa3",
+          "ja": "暖かくしてね！水も多めに飲んで！"
+        },
+        {
+          "id": "chat-cold-4",
+          "speaker": "B",
+          "han": "好呀，多謝你！",
+          "jyutping": "hou2 aa3 do1 ze6 nei5",
+          "ja": "うん、ありがとう！"
+        }
+      ]
+    },
+    {
+      "id": "chat-weekend",
+      "title": "明日は何するの？",
+      "category": "日常",
+      "scene": "休みの日の予定を聞く",
+      "level": 1,
+      "turns": [
+        {
+          "id": "chat-weekend-1",
+          "speaker": "A",
+          "han": "聽日做咩呀？",
+          "jyutping": "ting1 jat6 zou6 me1 aa3",
+          "ja": "明日は何するの？"
+        },
+        {
+          "id": "chat-weekend-2",
+          "speaker": "B",
+          "han": "我想去行街呀。",
+          "jyutping": "ngo5 soeng2 heoi3 haang4 gaai1 aa3",
+          "ja": "街をぶらぶらしたいな。"
+        },
+        {
+          "id": "chat-weekend-3",
+          "speaker": "A",
+          "han": "去邊度呀？",
+          "jyutping": "heoi3 bin1 dou6 aa3",
+          "ja": "どこに行くの？"
+        },
+        {
+          "id": "chat-weekend-4",
+          "speaker": "B",
+          "han": "仲未諗好呀。",
+          "jyutping": "zung6 mei6 nam2 hou2 aa3",
+          "ja": "まだ決めてないよ。"
+        }
+      ]
+    },
+    {
+      "id": "chat-outing",
+      "title": "今日はどこに行くの？",
+      "category": "日常",
+      "scene": "友達のお出かけの話を聞く",
+      "level": 1,
+      "turns": [
+        {
+          "id": "chat-outing-1",
+          "speaker": "A",
+          "han": "今日想去邊度呀？",
+          "jyutping": "gam1 jat6 soeng2 heoi3 bin1 dou6 aa3",
+          "ja": "今日はどこに行きたい？"
+        },
+        {
+          "id": "chat-outing-2",
+          "speaker": "B",
+          "han": "我想去行街呀！",
+          "jyutping": "ngo5 soeng2 heoi3 haang4 gaai1 aa3",
+          "ja": "街歩きしたいな！"
+        },
+        {
+          "id": "chat-outing-3",
+          "speaker": "A",
+          "han": "好好享受呀！",
+          "jyutping": "hou2 hou2 hoeng2 sau6 aa3",
+          "ja": "楽しんできてね！"
+        },
+        {
+          "id": "chat-outing-4",
+          "speaker": "B",
+          "han": "多謝你呀！",
+          "jyutping": "do1 ze6 nei5 aa3",
+          "ja": "ありがとう！"
+        }
+      ]
+    },
+    {
+      "id": "chat-song",
+      "title": "この曲いいね！",
+      "category": "趣味",
+      "scene": "好きな曲を友達に紹介する",
+      "level": 1,
+      "turns": [
+        {
+          "id": "chat-song-1",
+          "speaker": "A",
+          "han": "呢個好好聽呀！",
+          "jyutping": "ni1 go3 hou2 hou2 teng1 aa3",
+          "ja": "これ、すごくいい曲だよ！"
+        },
+        {
+          "id": "chat-song-2",
+          "speaker": "B",
+          "han": "真係呀？",
+          "jyutping": "zan1 hai6 aa3",
+          "ja": "本当？"
+        },
+        {
+          "id": "chat-song-3",
+          "speaker": "A",
+          "han": "你聽吓啦！",
+          "jyutping": "nei5 teng1 haa5 laa1",
+          "ja": "聴いてみて！"
+        },
+        {
+          "id": "chat-song-4",
+          "speaker": "B",
+          "han": "好呀，遲啲聽吓。",
+          "jyutping": "hou2 aa3 ci4 di1 teng1 haa5",
+          "ja": "うん、あとで聴くね。"
+        }
+      ]
+    },
+    {
+      "id": "chat-books",
+      "title": "本が好きなの？",
+      "category": "趣味",
+      "scene": "共通の趣味について話す",
+      "level": 1,
+      "turns": [
+        {
+          "id": "chat-books-1",
+          "speaker": "A",
+          "han": "你鍾意睇書呀？",
+          "jyutping": "nei5 zung1 ji3 tai2 syu1 aa3",
+          "ja": "本を読むのが好きなの？"
+        },
+        {
+          "id": "chat-books-2",
+          "speaker": "B",
+          "han": "係呀！你呢？",
+          "jyutping": "hai6 aa3 nei5 ne1",
+          "ja": "うん！君は？"
+        },
+        {
+          "id": "chat-books-3",
+          "speaker": "A",
+          "han": "我都鍾意睇書呀。",
+          "jyutping": "ngo5 dou1 zung1 ji3 tai2 syu1 aa3",
+          "ja": "私も本を読むのが好きだよ。"
+        },
+        {
+          "id": "chat-books-4",
+          "speaker": "B",
+          "han": "下次一齊睇書啦！",
+          "jyutping": "haa6 ci3 jat1 cai4 tai2 syu1 laa1",
+          "ja": "今度一緒に本を読もう！"
+        }
+      ]
+    },
+    {
+      "id": "chat-sports",
+      "title": "試合を見に行ったよ",
+      "category": "趣味",
+      "scene": "スポーツ観戦の話をする",
+      "level": 1,
+      "turns": [
+        {
+          "id": "chat-sports-1",
+          "speaker": "A",
+          "han": "我今日去咗睇波。",
+          "jyutping": "ngo5 gam1 jat6 heoi3 zo2 tai2 bo1",
+          "ja": "今日、試合を見に行ったよ。"
+        },
+        {
+          "id": "chat-sports-2",
+          "speaker": "B",
+          "han": "好唔好睇呀？",
+          "jyutping": "hou2 m4 hou2 tai2 aa3",
+          "ja": "面白かった？"
+        },
+        {
+          "id": "chat-sports-3",
+          "speaker": "A",
+          "han": "好好睇呀！",
+          "jyutping": "hou2 hou2 tai2 aa3",
+          "ja": "めっちゃ面白かったよ！"
+        },
+        {
+          "id": "chat-sports-4",
+          "speaker": "B",
+          "han": "下次一齊去啦！",
+          "jyutping": "haa6 ci3 jat1 cai4 heoi3 laa1",
+          "ja": "今度一緒に行こう！"
+        }
+      ]
+    },
+    {
+      "id": "invite-cafe",
+      "title": "今度コーヒー飲もう",
+      "category": "お誘い",
+      "scene": "友達をカフェに誘う",
+      "level": 1,
+      "turns": [
+        {
+          "id": "invite-cafe-1",
+          "speaker": "A",
+          "han": "你鍾意飲咖啡呀？",
+          "jyutping": "nei5 zung1 ji3 jam2 gaa3 fe1 aa3",
+          "ja": "コーヒー好きなの？"
+        },
+        {
+          "id": "invite-cafe-2",
+          "speaker": "B",
+          "han": "係呀，我好鍾意呀！",
+          "jyutping": "hai6 aa3 ngo5 hou2 zung1 ji3 aa3",
+          "ja": "うん、大好き！"
+        },
+        {
+          "id": "invite-cafe-3",
+          "speaker": "A",
+          "han": "下次一齊飲咖啡啦！",
+          "jyutping": "haa6 ci3 jat1 cai4 jam2 gaa3 fe1 laa1",
+          "ja": "今度一緒にコーヒー飲もう！"
+        },
+        {
+          "id": "invite-cafe-4",
+          "speaker": "B",
+          "han": "好呀！",
+          "jyutping": "hou2 aa3",
+          "ja": "いいね！"
+        }
+      ]
+    },
+    {
+      "id": "invite-movie",
+      "title": "映画を見に行こう",
+      "category": "お誘い",
+      "scene": "友達を映画に誘う",
+      "level": 1,
+      "turns": [
+        {
+          "id": "invite-movie-1",
+          "speaker": "A",
+          "han": "聽日一齊睇戲啦！",
+          "jyutping": "ting1 jat6 jat1 cai4 tai2 hei3 laa1",
+          "ja": "明日、一緒に映画見よう！"
+        },
+        {
+          "id": "invite-movie-2",
+          "speaker": "B",
+          "han": "好呀！幾點呀？",
+          "jyutping": "hou2 aa3 gei2 dim2 aa3",
+          "ja": "いいね！何時？"
+        },
+        {
+          "id": "invite-movie-3",
+          "speaker": "A",
+          "han": "六點得唔得呀？",
+          "jyutping": "luk6 dim2 dak1 m4 dak1 aa3",
+          "ja": "6時でいい？"
+        },
+        {
+          "id": "invite-movie-4",
+          "speaker": "B",
+          "han": "得呀，聽日見！",
+          "jyutping": "dak1 aa3 ting1 jat6 gin3",
+          "ja": "いいよ、また明日！"
+        }
+      ]
+    },
+    {
+      "id": "invite-arrival",
+      "title": "もう着いた？",
+      "category": "約束",
+      "scene": "待ち合わせで到着を確認する",
+      "level": 1,
+      "turns": [
+        {
+          "id": "invite-arrival-1",
+          "speaker": "A",
+          "han": "你到咗未呀？",
+          "jyutping": "nei5 dou3 zo2 mei6 aa3",
+          "ja": "もう着いた？"
+        },
+        {
+          "id": "invite-arrival-2",
+          "speaker": "B",
+          "han": "仲未呀，我喺地鐵站。",
+          "jyutping": "zung6 mei6 aa3 ngo5 hai2 dei6 tit3 zaam6",
+          "ja": "まだだよ、地下鉄の駅にいる。"
+        },
+        {
+          "id": "invite-arrival-3",
+          "speaker": "A",
+          "han": "唔使急呀，我等你。",
+          "jyutping": "m4 sai2 gap1 aa3 ngo5 dang2 nei5",
+          "ja": "急がなくていいよ、待ってるね。"
+        },
+        {
+          "id": "invite-arrival-4",
+          "speaker": "B",
+          "han": "多謝你呀！",
+          "jyutping": "do1 ze6 nei5 aa3",
+          "ja": "ありがとう！"
+        }
+      ]
+    },
+    {
+      "id": "invite-goodbye",
+      "title": "今日は楽しかった！",
+      "category": "日常",
+      "scene": "一緒に過ごした後のメッセージ",
+      "level": 1,
+      "turns": [
+        {
+          "id": "invite-goodbye-1",
+          "speaker": "A",
+          "han": "今日好開心呀！",
+          "jyutping": "gam1 jat6 hou2 hoi1 sam1 aa3",
+          "ja": "今日は楽しかった！"
+        },
+        {
+          "id": "invite-goodbye-2",
+          "speaker": "B",
+          "han": "我都係呀！",
+          "jyutping": "ngo5 dou1 hai6 aa3",
+          "ja": "私も！"
+        },
+        {
+          "id": "invite-goodbye-3",
+          "speaker": "A",
+          "han": "時間過得好快呀！",
+          "jyutping": "si4 gaan3 gwo3 dak1 hou2 faai3 aa3",
+          "ja": "時間が経つのが早いね！"
+        },
+        {
+          "id": "invite-goodbye-4",
+          "speaker": "B",
+          "han": "下次再一齊食飯啦！",
+          "jyutping": "haa6 ci3 zoi3 jat1 cai4 sik6 faan6 laa1",
+          "ja": "今度また一緒にご飯食べよう！"
+        }
+      ]
+    },
+    {
+      "id": "food-yuenyeung",
+      "title": "冷たい鴛鴦茶ください",
+      "category": "食事",
+      "scene": "茶餐廳でコーヒー入りミルクティーを注文する",
+      "level": 1,
+      "turns": [
+        {
+          "id": "food-yuenyeung-1",
+          "speaker": "A",
+          "han": "你想飲咩呀？",
+          "jyutping": "nei5 soeng2 jam2 me1 aa3",
+          "ja": "何を飲みたいですか？"
+        },
+        {
+          "id": "food-yuenyeung-2",
+          "speaker": "B",
+          "han": "我想飲鴛鴦呀。",
+          "jyutping": "ngo5 soeng2 jam2 jyun1 joeng1 aa3",
+          "ja": "鴛鴦茶が飲みたいです。"
+        },
+        {
+          "id": "food-yuenyeung-3",
+          "speaker": "A",
+          "han": "熱定凍呀？",
+          "jyutping": "jit6 ding6 dung3 aa3",
+          "ja": "ホットですか、アイスですか？"
+        },
+        {
+          "id": "food-yuenyeung-4",
+          "speaker": "B",
+          "han": "唔該，一杯凍鴛鴦。",
+          "jyutping": "m4 goi1 jat1 bui1 dung3 jyun1 joeng1",
+          "ja": "アイス鴛鴦茶を一杯お願いします。"
+        }
+      ]
+    },
+    {
+      "id": "food-spicy",
+      "title": "辛いもの、大丈夫？",
+      "category": "食事",
+      "scene": "食べ物の好みを確認する",
+      "level": 1,
+      "turns": [
+        {
+          "id": "food-spicy-1",
+          "speaker": "A",
+          "han": "你食唔食得辣呀？",
+          "jyutping": "nei5 sik6 m4 sik6 dak1 laat6 aa3",
+          "ja": "辛いもの食べられる？"
+        },
+        {
+          "id": "food-spicy-2",
+          "speaker": "B",
+          "han": "我唔係好食得辣呀。",
+          "jyutping": "ngo5 m4 hai6 hou2 sik6 dak1 laat6 aa3",
+          "ja": "あんまり辛いものは食べられないよ。"
+        },
+        {
+          "id": "food-spicy-3",
+          "speaker": "A",
+          "han": "咁食魚啦！",
+          "jyutping": "gam2 sik6 jyu4 laa1",
+          "ja": "じゃあ魚を食べよう！"
+        },
+        {
+          "id": "food-spicy-4",
+          "speaker": "B",
+          "han": "好呀！",
+          "jyutping": "hou2 aa3",
+          "ja": "いいね！"
+        }
+      ]
+    },
+    {
+      "id": "food-share",
+      "title": "これ食べてみて！",
+      "category": "食事",
+      "scene": "おいしい料理を友達に勧める",
+      "level": 1,
+      "turns": [
+        {
+          "id": "food-share-1",
+          "speaker": "A",
+          "han": "呢個好好食呀！",
+          "jyutping": "ni1 go3 hou2 hou2 sik6 aa3",
+          "ja": "これ、すごくおいしいよ！"
+        },
+        {
+          "id": "food-share-2",
+          "speaker": "B",
+          "han": "真係呀？",
+          "jyutping": "zan1 hai6 aa3",
+          "ja": "本当？"
+        },
+        {
+          "id": "food-share-3",
+          "speaker": "A",
+          "han": "你試吓啦！",
+          "jyutping": "nei5 si3 haa5 laa1",
+          "ja": "食べてみて！"
+        },
+        {
+          "id": "food-share-4",
+          "speaker": "B",
+          "han": "嘩，真係好好食呀！",
+          "jyutping": "waa1 zan1 hai6 hou2 hou2 sik6 aa3",
+          "ja": "わあ、本当においしい！"
+        }
+      ]
+    },
+    {
+      "id": "food-bill",
+      "title": "お会計お願いします",
+      "category": "食事",
+      "scene": "レストランで支払う",
+      "level": 1,
+      "turns": [
+        {
+          "id": "food-bill-1",
+          "speaker": "A",
+          "han": "唔該，埋單。",
+          "jyutping": "m4 goi1 maai4 daan1",
+          "ja": "すみません、お会計お願いします。"
+        },
+        {
+          "id": "food-bill-2",
+          "speaker": "B",
+          "han": "一百呀。",
+          "jyutping": "jat1 baak3 aa3",
+          "ja": "100香港ドルです。"
+        },
+        {
+          "id": "food-bill-3",
+          "speaker": "A",
+          "han": "可唔可以碌卡呀？",
+          "jyutping": "ho2 m4 ho2 ji5 luk1 kaa1 aa3",
+          "ja": "カードで払えますか？"
+        },
+        {
+          "id": "food-bill-4",
+          "speaker": "B",
+          "han": "得呀，唔該。",
+          "jyutping": "dak1 aa3 m4 goi1",
+          "ja": "はい、大丈夫です。"
+        }
+      ]
+    },
+    {
+      "id": "street-station",
+      "title": "地下鉄の駅はどこ？",
+      "category": "街歩き",
+      "scene": "香港の街で道を聞く",
+      "level": 1,
+      "turns": [
+        {
+          "id": "street-station-1",
+          "speaker": "A",
+          "han": "唔該，地鐵站喺邊度呀？",
+          "jyutping": "m4 goi1 dei6 tit3 zaam6 hai2 bin1 dou6 aa3",
+          "ja": "すみません、地下鉄の駅はどこですか？"
+        },
+        {
+          "id": "street-station-2",
+          "speaker": "B",
+          "han": "喺前邊呀。",
+          "jyutping": "hai2 cin4 bin1 aa3",
+          "ja": "前の方ですよ。"
+        },
+        {
+          "id": "street-station-3",
+          "speaker": "A",
+          "han": "哦，多謝你呀！",
+          "jyutping": "o2 do1 ze6 nei5 aa3",
+          "ja": "ああ、ありがとうございます！"
+        },
+        {
+          "id": "street-station-4",
+          "speaker": "B",
+          "han": "唔使客氣。",
+          "jyutping": "m4 sai2 haak3 hei3",
+          "ja": "どういたしまして。"
+        }
+      ]
+    },
+    {
+      "id": "street-shopping",
+      "title": "これ、いくらですか？",
+      "category": "街歩き",
+      "scene": "市場で買い物をする",
+      "level": 1,
+      "turns": [
+        {
+          "id": "street-shopping-1",
+          "speaker": "A",
+          "han": "唔該，呢個幾多錢呀？",
+          "jyutping": "m4 goi1 ni1 go3 gei2 do1 cin2 aa3",
+          "ja": "すみません、これはいくらですか？"
+        },
+        {
+          "id": "street-shopping-2",
+          "speaker": "B",
+          "han": "一百呀。",
+          "jyutping": "jat1 baak3 aa3",
+          "ja": "100香港ドルです。"
+        },
+        {
+          "id": "street-shopping-3",
+          "speaker": "A",
+          "han": "可唔可以平啲呀？",
+          "jyutping": "ho2 m4 ho2 ji5 peng4 di1 aa3",
+          "ja": "もう少し安くなりますか？"
+        },
+        {
+          "id": "street-shopping-4",
+          "speaker": "B",
+          "han": "呢個平啲呀。",
+          "jyutping": "ni1 go3 peng4 di1 aa3",
+          "ja": "こっちの方が安いですよ。"
+        }
+      ]
+    },
+    {
+      "id": "care-rest",
+      "title": "体が一番大事だよ",
+      "category": "気遣い",
+      "scene": "忙しい友達を気遣う",
+      "level": 1,
+      "turns": [
+        {
+          "id": "care-rest-1",
+          "speaker": "A",
+          "han": "我今日好攰呀。",
+          "jyutping": "ngo5 gam1 jat6 hou2 gui6 aa3",
+          "ja": "今日はすごく疲れたよ。"
+        },
+        {
+          "id": "care-rest-2",
+          "speaker": "B",
+          "han": "唔好太辛苦呀！",
+          "jyutping": "m4 hou2 taai3 san1 fu2 aa3",
+          "ja": "無理しないでね！"
+        },
+        {
+          "id": "care-rest-3",
+          "speaker": "A",
+          "han": "我仲有好多嘢做。",
+          "jyutping": "ngo5 zung6 jau5 hou2 do1 je5 zou6",
+          "ja": "まだやることがたくさんあるんだ。"
+        },
+        {
+          "id": "care-rest-4",
+          "speaker": "B",
+          "han": "身體最緊要呀！",
+          "jyutping": "san1 tai2 zeoi3 gan2 jiu3 aa3",
+          "ja": "体が一番大事だよ！"
+        }
+      ]
+    },
+    {
+      "id": "chat-hong-kong",
+      "title": "香港が恋しい",
+      "category": "日常",
+      "scene": "香港の思い出を話す",
+      "level": 1,
+      "turns": [
+        {
+          "id": "chat-hong-kong-1",
+          "speaker": "A",
+          "han": "我好掛住香港呀。",
+          "jyutping": "ngo5 hou2 gwaa3 zyu6 hoeng1 gong2 aa3",
+          "ja": "香港がすごく恋しいよ。"
+        },
+        {
+          "id": "chat-hong-kong-2",
+          "speaker": "B",
+          "han": "你想去香港呀？",
+          "jyutping": "nei5 soeng2 heoi3 hoeng1 gong2 aa3",
+          "ja": "香港に行きたいの？"
+        },
+        {
+          "id": "chat-hong-kong-3",
+          "speaker": "A",
+          "han": "係呀！我想飲茶呀！",
+          "jyutping": "hai6 aa3 ngo5 soeng2 jam2 caa4 aa3",
+          "ja": "うん！飲茶したい！"
+        },
+        {
+          "id": "chat-hong-kong-4",
+          "speaker": "B",
+          "han": "下次一齊去啦！",
+          "jyutping": "haa6 ci3 jat1 cai4 heoi3 laa1",
+          "ja": "今度一緒に行こう！"
+        }
+      ]
     }
   ],
   "supplement": {

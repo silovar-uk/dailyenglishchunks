@@ -17,6 +17,7 @@
 <div id="turns" aria-label="会話の発言"></div>
 <div class="player"><div class="player-top"><span class="eyebrow">会話プレーヤー</span><span id="position">—</span></div><div class="player-actions"><button id="playAll" class="primary">▶ 会話を再生</button><button id="stop">■ 停止</button><button id="nextTurn" class="primary" hidden>次へ →</button></div></div>
 <button id="complete" class="wide">✓ 練習済みにする</button>
+<button id="randomNext" type="button" class="primary wide" style="margin-top:8px" disabled>🔀 次の会話（ランダム）</button>
 </section>
 <section id="reviewScreen" hidden aria-labelledby="reviewTitle">
 <div class="detail-head"><button id="reviewBack">‹ 一覧へ</button><span id="reviewPosition" class="muted"></span></div>
@@ -26,4 +27,4 @@
 <p id="status" class="status" role="status" aria-live="polite"></p>
 <details class="settings"><summary>音声・再生設定</summary><p id="voiceStatus" class="muted"></p><label>音声候補<select id="voice"><option value="">自動選択</option></select></label><button id="voiceTest">▶ テスト音声</button><div class="filters"><label>再生速度<select id="rate"><option value="0.65">ゆっくり 0.65×</option><option value="0.85">標準 0.85×</option><option value="1">1.0×</option><option value="1.15">1.15×</option></select></label><label>発言間隔<select id="gap"><option value="0">なし</option><option value="0.8">0.8秒</option><option value="2">2秒</option></select></label></div><p class="muted">端末の合成音声を使用します。音声候補の言語・発音はテストでご確認ください。広東語候補がなければ再生しません。</p></details>
 <footer>学習履歴・設定はこのブラウザに保存します。教材の粤拼は <a href="https://jyutping.org/ja/jyutping/">粤拼方式</a>。速成コードは既存倉頡辞書の先頭・末尾から算出します。音声はネイティブ録音ではありません。</footer>
-</main><script src="../data.js"></script><script src="./audio.js?v=1"></script><script src="./review.js?v=1"></script><script src="./app.js?v=3-hk-chat"></script></body></html>
+</main><script src="../data.js"></script><script src="./audio.js?v=1"></script><script src="./review.js?v=1"></script><script src="./app.js?v=4-random-next"></script></body></html>

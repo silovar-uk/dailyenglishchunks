@@ -43,7 +43,52 @@ function playSingle(i){if(activeSingle===i){stop();return}stop("");turnIndex=i;a
 function advance(i,token){if(token!==ticket||!running||!current)return;if(i>=current.turns.length){running=false;turnIndex=-1;updatePlayback();status("会話終了！");return}turnIndex=i;updatePlayback();const t=current.turns[i];if(mode==="reply"&&t.speaker===role){status("あなたの番。声に出して、できたら「次へ」。");return}audio.play(t.han,{rate:prefs.rate,voiceId:prefs.voice},e=>{if(token!==ticket||!running)return;if(e.phase==="ended"){status("次の発言へ…");wait=setTimeout(()=>advance(i+1,token),Math.max(0,Number(prefs.gap)||0)*1000)}else if(e.phase==="error"){running=false;turnIndex=-1;updatePlayback();status(e.message+" 個別再生も試してください。")}else status("発言 "+(i+1)+" を再生中…")})}
 function playAll(){if(running){stop();return}if(!current)return;stop("");running=true;advance(0,ticket)}
 function updateFav(){const yes=current&&prefs.favorites.includes(current.id);$("favorite").textContent=yes?"★ 保存済み":"☆ 保存";$("favorite").setAttribute("aria-pressed",String(!!yes))}
-function list(){const q=norm($("search").value),cat=$("category").value,only=$("onlySaved").checked;const cs=data.filter(c=>(!cat||c.category===cat)&&(!only||prefs.favorites.includes(c.id))&&norm([c.title,c.category,c.scene,...c.turns.flatMap(t=>[t.han,t.jyutping,t.jyutping.replace(/[1-6]/g,""),t.ja])].join(" ")).includes(q));$("count").textContent=cs.length+" 会話";$("list").replaceChildren();for(const c of cs){const b=btn("",()=>open(c.id),"lesson");const icons={"挨拶":"👋","日常":"💬","応援":"🎉","気遣い":"🍵","食事":"🥟","誘い":"🗓️","感情":"😊","買い物":"🛍️"};const copy=el("span","lesson-copy");copy.append(el("span","lesson-title",c.title),el("span","lesson-preview",c.turns[0].han),el("span","muted",c.category+" · "+c.turns.length+"発言"+(prefs.done[c.id]?" · 練習済み":"")));const avatar=el("span","lesson-avatar",icons[c.category]||"💬");avatar.setAttribute("aria-hidden","true");const arrow=el("span","lesson-chevron","›");arrow.setAttribute("aria-hidden","true");b.append(avatar,copy,arrow);$("list").append(b)}if(!cs.length)$("list").append(el("p","muted","該当する会話がありません。"))}
+const categoryMeta={
+ "":["🏮","全街","all"],
+ "広東語学習":["🗣️","學廣東話","jade"],
+ "日常":["💬","傾偈","blue"],
+ "挨拶":["👋","打招呼","gold"],
+ "気遣い":["🍵","關心","jade"],
+ "お誘い":["🗓️","約人","rose"],
+ "約束":["📍","約定","blue"],
+ "趣味":["🎵","興趣","violet"],
+ "食事":["🥟","食嘢","gold"],
+ "街歩き":["🚋","行街","blue"],
+ "応援":["🎉","加油","rose"],
+ "仕事":["💼","返工","violet"]
+};
+const signNodes=new Map();
+function catMeta(cat){return categoryMeta[cat]||["💬",cat,"jade"]}
+function categoryOrder(){const cats=[...new Set(data.map(c=>c.category))];return ["",...Object.keys(categoryMeta).filter(k=>k&&cats.includes(k)),...cats.filter(k=>!Object.hasOwn(categoryMeta,k))]}
+function initCategorySigns(){
+ const group=$("categorySigns");if(!group)return;
+ group.replaceChildren();signNodes.clear();
+ for(const cat of categoryOrder()){
+  const [emoji,han,theme]=catMeta(cat);
+  const b=btn("",()=>{$("category").value=cat;list()},"category-sign");
+  b.dataset.theme=theme;b.setAttribute("aria-pressed","false");
+  const top=el("span","sign-top");const pic=el("span","sign-icon",emoji);pic.setAttribute("aria-hidden","true");
+  const count=el("span","sign-count","0");top.append(pic,count);
+  const title=el("span","sign-han",han);title.lang="yue-Hant-HK";
+  b.append(top,title,el("span","sign-ja",cat||"すべて"));
+  group.append(b);signNodes.set(cat,{b,count});
+ }
+ group.hidden=false;$("category").hidden=true;
+}
+function matchesSearch(c,q){return norm([c.title,c.category,c.scene,...c.turns.flatMap(t=>[t.han,t.jyutping,t.jyutping.replace(/[1-6]/g,""),t.ja])].join(" ")).includes(q)}
+function list(){
+ const q=norm($("search").value).trim(),cat=$("category").value,only=$("onlySaved").checked;
+ const base=data.filter(c=>(!only||prefs.favorites.includes(c.id))&&matchesSearch(c,q));
+ const cs=base.filter(c=>!cat||c.category===cat);
+ const tally=new Map();for(const c of base)tally.set(c.category,(tally.get(c.category)||0)+1);
+ for(const [key,node] of signNodes){const n=key?tally.get(key)||0:base.length;node.count.textContent=String(n);node.b.setAttribute("aria-pressed",String(key===cat));node.b.setAttribute("aria-label",(key||"すべての場面")+"、"+n+"会話");node.b.classList.toggle("sign-empty",n===0)}
+ const active=$("activeCategory");active.textContent=cat||"すべての場面";active.hidden=false;
+ $("clearFilters").hidden=!(cat||q||only);
+ $("count").textContent=cs.length+" / "+data.length+" 会話";$("list").replaceChildren();
+ for(const c of cs){const b=btn("",()=>open(c.id),"lesson");const copy=el("span","lesson-copy");copy.append(el("span","lesson-title",c.title),el("span","lesson-preview",c.turns[0].han),el("span","muted",c.category+" · "+c.turns.length+"発言"+(prefs.done[c.id]?" · 練習済み":"")+(prefs.favorites.includes(c.id)?" · ★ 保存済み":"")));const avatar=el("span","lesson-avatar",catMeta(c.category)[0]);avatar.setAttribute("aria-hidden","true");const arrow=el("span","lesson-chevron","›");arrow.setAttribute("aria-hidden","true");b.append(avatar,copy,arrow);$("list").append(b)}
+ if(!cs.length){const empty=el("div","market-empty");empty.append(el("strong","","該当する会話がありません"),el("p","muted","検索語や保存・カテゴリーの条件を変えてみてね。"),btn("すべての会話に戻る",resetFilters,"primary"));$("list").append(empty)}
+}
+function resetFilters(){$("search").value="";$("category").value="";$("onlySaved").checked=false;list()}
 function open(id,hash=true,nextMode="read"){const c=data.find(x=>x.id===id);if(!c)return;stop("");current=c;mode=nextMode;revealed.clear();prefs.last=id;save();if(hash)history.replaceState(null,"","#"+id);$("home").hidden=true;$("reviewScreen").hidden=true;$("detail").hidden=false;$("title").textContent=c.title;$("scene").textContent=c.category+" · "+c.scene;updateFav();render();if($("randomNext"))$("randomNext").disabled=!data.some(x=>x.id!==current.id);window.scrollTo(0,0)}
 function openRandomConversation(){if(!current)return;const candidates=data.filter(c=>c.id!==current.id);if(!candidates.length)return;const next=candidates[Math.floor(Math.random()*candidates.length)];open(next.id,true,mode)}
 function home(){stop("");current=null;history.replaceState(null,"",location.pathname+location.search);$("home").hidden=false;$("detail").hidden=true;$("reviewScreen").hidden=true;list();reviewSummary();$("resume").hidden=!data.some(c=>c.id===prefs.last);window.scrollTo(0,0)}
@@ -51,7 +96,7 @@ function drawChars(t,panel){const tokens=t.jyutping.split(/\s+/);let j=0;for(con
 function showChar(ch,reading,panel){let box=panel.parentElement.querySelector(".char-detail");if(!box){box=el("div","char-detail");panel.parentElement.append(box)}box.replaceChildren();const d=dict.get(ch),cj=d?.cangjie?.toUpperCase();box.append(el("strong","",ch+"  "+reading+" "+(tone[Number(reading.slice(-1))]||"")),el("p","",cj?"倉頡 "+cj+" ／ 速成 "+(cj.length===1?cj:cj[0]+cj.at(-1)):"速成辞書未登録"));const a=el("a","","粤典で調べる ↗");a.href="https://cantowords.com/dictionary/"+encodeURIComponent(ch);a.target="_blank";a.rel="noopener";box.append(a);if(d?.source&&/^https:\/\//.test(d.source)){const source=el("a","related","倉頡コード出典 ↗");source.href=d.source;source.target="_blank";source.rel="noopener";box.append(source)}const related=personal.filter(p=>p.text.includes(ch)).slice(0,3);for(const p of related){const a=el("a","related",p.text+" — "+p.meaning);a.href="../my/#"+encodeURIComponent(p.id);box.append(a)}}
 function render(){if(!current)return;$("modeRead").setAttribute("aria-pressed",String(mode==="read"));$("modeReply").setAttribute("aria-pressed",String(mode==="reply"));$("roleWrap").hidden=mode!=="reply";$("role").value=role;$("turns").replaceChildren();current.turns.forEach((t,i)=>{const self=t.speaker===role;const row=el("article","turn "+(self?"right":"left"));row.dataset.turn=i;if(!self){const avatar=el("span","chat-avatar","🙂");avatar.setAttribute("aria-hidden","true");row.append(avatar)}const bubble=el("div","bubble");const label=el("div","speaker",mode==="reply"?(self?"あなた":"相手"):(self?"あなた役":"相手役"));bubble.append(label);const hidden=mode==="reply"&&t.speaker===role&&!revealed.has(t.id);if(hidden){bubble.append(el("p","prompt","広東語で返してみよう。"),btn("日本語ヒント",()=>{hint.hidden=!hint.hidden},"subtle"));const hint=el("p","muted",t.ja);hint.hidden=true;bubble.append(hint,btn("返事の例を見る",()=>{revealed.add(t.id);render()},"subtle"))}else{const h=el("div","han",t.han);h.lang="yue-Hant-HK";bubble.append(h);const actions=el("div","actions");const p=btn("▶ 聞く",()=>playSingle(i),"turn-play");p.setAttribute("aria-label",t.han+"を再生");p.setAttribute("aria-pressed","false");actions.append(p,btn("コピー",async()=>{try{await navigator.clipboard.writeText(t.han);status("コピーしました")}catch{status("コピーできません。長押しで選択してください。")}},"subtle"));bubble.append(actions);const learn=el("details","learning-details");learn.append(el("summary","","発音・意味・速成"));if(prefs.jy)learn.append(el("div","jy",t.jyutping));if(prefs.tone)learn.append(el("div","tones",t.jyutping.split(/\s+/).map(x=>tone[Number(x.slice(-1))]).join(" ")));if(prefs.ja)learn.append(el("p","translation",t.ja));const details=el("details","chars");details.append(el("summary","","文字・速成を確認"));const panel=el("div","char-grid");drawChars(t,panel);details.append(panel);learn.append(details);bubble.append(learn);if(mode==="reply"&&t.speaker===role&&i>0){const rating=el("div","turn-rating");const rec=review.record(prefs.review,t.id);rating.append(el("p","muted",rec?"前回："+gradeLabels[rec.lastGrade]+" ／ 次回 "+dueLabel(rec):"自力で返せた？（自己評価）"));const buttons=el("div","review-ratings");for(const result of ["again","hard","good"])buttons.append(btn(gradeLabels[result],()=>{const next=gradeReply(t.id,result);render();status("記録しました。次回："+dueLabel(next));},"grade-"+result));rating.append(buttons);bubble.append(rating)}}row.append(bubble);$("turns").append(row)});updatePlayback()}
 function setMode(m){stop("");mode=m;revealed.clear();render();status(m==="reply"?"役を選び、相手の音声を再生してください。":"会話全体または各発言を聞けます。")}
-$("back").onclick=home;$("search").oninput=list;$("category").onchange=list;$("onlySaved").onchange=list;$("resume").onclick=()=>open(prefs.last);$("recommend").onclick=()=>{const c=data.find(x=>x.id==="tired")||data[0];if(c){open(c.id);playAll()}};
+$("back").onclick=home;$("search").oninput=list;$("category").onchange=list;$("onlySaved").onchange=list;$("clearFilters").onclick=resetFilters;$("resume").onclick=()=>open(prefs.last);$("recommend").onclick=()=>{const c=data.find(x=>x.id==="tired")||data[0];if(c){open(c.id);playAll()}};
 if($("randomNext"))$("randomNext").onclick=openRandomConversation;
 $("playAll").onclick=playAll;$("stop").onclick=()=>stop();$("nextTurn").onclick=()=>{if(running)advance(turnIndex+1,ticket)};
 $("modeRead").onclick=()=>setMode("read");$("modeReply").onclick=()=>setMode("reply");$("role").onchange=e=>{stop("");role=e.target.value;prefs.role=role;save();revealed.clear();render()};
@@ -61,6 +106,6 @@ for(const [id,k] of [["showJa","ja"],["showJy","jy"],["showTone","tone"]]){const
 for(const [id,k] of [["rate","rate"],["gap","gap"]]){const n=$(id);n.value=String(prefs[k]);if(!n.value)n.value=id==="rate"?"0.85":"0.8";n.onchange=()=>{stop("");prefs[k]=Number(n.value);save()}}
 $("voice").onchange=e=>{stop("");prefs.voice=e.target.value;save();refreshVoices()};$("voiceTest").onclick=()=>{stop("");audio.play("你好，今日好開心呀！",{rate:prefs.rate,voiceId:prefs.voice},e=>status(e.phase==="error"?e.message:e.phase==="ended"?"テスト終了":"テスト音声を再生中…"))};
 window.speechSynthesis?.addEventListener?.("voiceschanged",refreshVoices);document.addEventListener("visibilitychange",()=>{if(document.hidden)stop("")});window.addEventListener("pagehide",()=>stop(""));refreshVoices();
-async function init(){try{const r=await fetch("./data/conversations.json");if(!r.ok)throw Error("HTTP "+r.status);const payload=await r.json();data=validate(payload);dict=new Map((window.QUICK_DATA||[]).map(q=>[q.han,q]));try{const p=await fetch("../my/data/phrases.json");if(p.ok){const d=await p.json();personal=Array.isArray(d.phrases)?d.phrases:[];for(const [h,v] of Object.entries(d.supplement||{}))if(!dict.has(h))dict.set(h,v)}}catch{}for(const [h,v] of Object.entries(payload.supplement||{}))if(!dict.has(h))dict.set(h,v);for(const cat of [...new Set(data.map(c=>c.category))])$("category").append(new Option(cat,cat));const id=location.hash.slice(1);if(data.some(c=>c.id===id))open(id,false);else home();reviewSummary();$("recommend").disabled=false;}catch(e){$("list").replaceChildren(el("p","error","教材を読み込めませんでした："+e.message));}}
+async function init(){try{const r=await fetch("./data/conversations.json");if(!r.ok)throw Error("HTTP "+r.status);const payload=await r.json();data=validate(payload);dict=new Map((window.QUICK_DATA||[]).map(q=>[q.han,q]));try{const p=await fetch("../my/data/phrases.json");if(p.ok){const d=await p.json();personal=Array.isArray(d.phrases)?d.phrases:[];for(const [h,v] of Object.entries(d.supplement||{}))if(!dict.has(h))dict.set(h,v)}}catch{}for(const [h,v] of Object.entries(payload.supplement||{}))if(!dict.has(h))dict.set(h,v);for(const cat of [...new Set(data.map(c=>c.category))])$("category").append(new Option(cat,cat));initCategorySigns();const id=location.hash.slice(1);if(data.some(c=>c.id===id))open(id,false);else home();reviewSummary();$("recommend").disabled=false;}catch(e){$("list").replaceChildren(el("p","error","教材を読み込めませんでした："+e.message));}}
 init();
 })();

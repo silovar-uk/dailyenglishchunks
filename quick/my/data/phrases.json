@@ -1430,6 +1430,17 @@
       "addedAt": "2026-12-15T09:05:00+09:00",
       "updatedAt": "2026-12-15T09:05:00+09:00",
       "variants": []
+    },
+    {
+      "id": "my-000128",
+      "text": "優佑優悠又無憂",
+      "jyutping": "jau1 jau6 jau1 jau4 jau6 mou4 jau1",
+      "meaning": "優佑はのんびり、心配事もなく過ごしてるよ！",
+      "category": "日常",
+      "note": "優佑＝名前、優悠＝ゆったり、又＝さらに、無憂＝心配事がない。7音中6音が jau の創作言葉遊び。日常の定型表現ではなく、ネイティブによる自然さの確認は未実施。Yusuke is relaxed and carefree!",
+      "addedAt": "2026-12-15T23:51:00+09:00",
+      "updatedAt": "2026-12-15T23:51:00+09:00",
+      "variants": []
     }
   ],
   "supplement": {
@@ -1788,6 +1799,26 @@
     "十": {
       "cangjie": "J",
       "source": "https://www.cangjieworkbook.com/ja/reference/radical/j"
+    },
+    "優": {
+      "cangjie": "OMBE",
+      "source": "https://www.hkcards.com/cj/cj-char-%E5%84%AA.html"
+    },
+    "佑": {
+      "cangjie": "OKR",
+      "source": "https://www.hkcards.com/cj/cj-char-%E4%BD%91.html"
+    },
+    "悠": {
+      "cangjie": "OKP",
+      "source": "https://www.hkcards.com/cj/cj-char-%E6%82%A0.html"
+    },
+    "無": {
+      "cangjie": "OTF",
+      "source": "https://www.hkcards.com/cj/cj-char-%E7%84%A1.html"
+    },
+    "憂": {
+      "cangjie": "MBPHE",
+      "source": "https://www.hkcards.com/cj/cj-char-%E6%86%82.html"
     }
   }
 }

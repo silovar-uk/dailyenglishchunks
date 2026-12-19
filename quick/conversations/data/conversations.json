@@ -1443,6 +1443,43 @@
           "ja": "ありがとう！"
         }
       ]
+    },
+    {
+      "id": "shop-order-one",
+      "title": "これを1つください！",
+      "category": "街歩き",
+      "scene": "香港のお店で商品を指差し、1つ注文する",
+      "level": 1,
+      "turns": [
+        {
+          "id": "shop-order-one-1",
+          "speaker": "A",
+          "han": "你想要啲咩呀？",
+          "jyutping": "nei5 soeng2 jiu3 di1 me1 aa3",
+          "ja": "何になさいますか？"
+        },
+        {
+          "id": "shop-order-one-2",
+          "speaker": "B",
+          "han": "要一個呢個吖！",
+          "jyutping": "jiu3 jat1 go3 ni1 go3 aa1",
+          "ja": "これを1つください！"
+        },
+        {
+          "id": "shop-order-one-3",
+          "speaker": "A",
+          "han": "仲要唔要其他嘢呀？",
+          "jyutping": "zung6 jiu3 m4 jiu3 kei4 taa1 je5 aa3",
+          "ja": "ほかに何かいりますか？"
+        },
+        {
+          "id": "shop-order-one-4",
+          "speaker": "B",
+          "han": "唔使啦，唔該！",
+          "jyutping": "m4 sai2 laa1 m4 goi1",
+          "ja": "大丈夫です、ありがとう！"
+        }
+      ]
     }
   ],
   "supplement": {

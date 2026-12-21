@@ -1455,6 +1455,32 @@
         "呢個要一個吖",
         "我要呢個"
       ]
+    },
+    {
+      "id": "my-000130",
+      "text": "收工喇",
+      "jyutping": "sau1 gung1 laa3",
+      "meaning": "仕事終わったーー！",
+      "category": "日常",
+      "note": "收工＝仕事を終える・退勤する、喇＝状況の変化を伝える文末助詞。友達に退勤を報告するときの自然な口語。I'm done with work!",
+      "addedAt": "2026-12-21T20:59:35+09:00",
+      "updatedAt": "2026-12-21T20:59:35+09:00",
+      "variants": [
+        "收工喇～～！"
+      ]
+    },
+    {
+      "id": "my-000131",
+      "text": "終於收工喇",
+      "jyutping": "zung1 jyu1 sau1 gung1 laa3",
+      "meaning": "やっと仕事終わったーー！",
+      "category": "日常",
+      "note": "終於＝やっと・ようやく。仕事を終えた解放感を伝える表現。Finally off work!",
+      "addedAt": "2026-12-21T20:59:35+09:00",
+      "updatedAt": "2026-12-21T20:59:35+09:00",
+      "variants": [
+        "終於收工喇～～！"
+      ]
     }
   ],
   "supplement": {

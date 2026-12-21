@@ -1480,6 +1480,43 @@
           "ja": "大丈夫です、ありがとう！"
         }
       ]
+    },
+    {
+      "id": "after-work",
+      "title": "仕事終わったーー！",
+      "category": "日常",
+      "scene": "仕事を終えた友達とメッセージをやり取りする",
+      "level": 1,
+      "turns": [
+        {
+          "id": "after-work-1",
+          "speaker": "A",
+          "han": "收工未呀？",
+          "jyutping": "sau1 gung1 mei6 aa3",
+          "ja": "もう仕事終わった？"
+        },
+        {
+          "id": "after-work-2",
+          "speaker": "B",
+          "han": "終於收工喇！",
+          "jyutping": "zung1 jyu1 sau1 gung1 laa3",
+          "ja": "やっと仕事終わったーー！"
+        },
+        {
+          "id": "after-work-3",
+          "speaker": "A",
+          "han": "辛苦晒！好好休息呀！",
+          "jyutping": "san1 fu2 saai3 hou2 hou2 jau1 sik1 aa3",
+          "ja": "お疲れさま！ゆっくり休んでね！"
+        },
+        {
+          "id": "after-work-4",
+          "speaker": "B",
+          "han": "多謝你呀！",
+          "jyutping": "do1 ze6 nei5 aa3",
+          "ja": "ありがとう！"
+        }
+      ]
     }
   ],
   "supplement": {

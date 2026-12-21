@@ -1,0 +1,25 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>好呀、好啦。｜香港夜行・広東語コラム</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090f22;color:#edf1ff;font:16px/1.85 system-ui,sans-serif}main{max-width:680px;margin:auto;padding:22px 6% 70px;width:100%}@media(min-width:720px){main{padding:30px}}nav,header,article{display:flex;align-items:center;justify-content:space-between;gap:12px}nav,small,footer{font-size:13px;color:#a7b6d5}a,b{color:#68edd9}a{text-underline-offset:4px}header{padding:42px 0 25px}h1{font-size:clamp(25px,5vw,37px);line-height:1.45;margin:8px 0}i{font: bold clamp(32px,7vw,54px)/1.25 serif;display:block;white-space:nowrap}em{font-style:normal;color:#ff93bc}aside{font:bold 23px/1.18 serif;writing-mode:vertical-rl;border:2px solid #ff93bc;color:#ffc4db;border-radius:6px;padding:12px 8px;letter-spacing:5px;box-shadow:0 0 16px #ff548c40;text-shadow:0 0 9px #ff548c}h2{font-size:21px;margin:36px 0 10px}article{background:#141f39;border:1px solid #293958;border-radius:16px;padding:15px 18px;margin:10px 0}strong{font: bold 29px/1.45 serif}small{display:block;letter-spacing:.06em}button{font:inherit;color:#78f5dd;background:#193844;border:1px solid #32736f;border-radius:24px;min-height:46px;padding:6px 16px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#75efd8;color:#092138}summary{cursor:pointer;color:#ffc1d9}details,footer{border-top:1px solid #31405c;padding-top:16px;margin-top:25px}#msg{position:sticky;bottom:8px;background:#253553;border-radius:10px;text-align:center}#msg:not(:empty){padding:8px}p{margin:10px 0}section{border-left:2px solid #ff93bc;padding-left:16px;margin:28px 0}
+</style>
+<main><nav><a href="../">← 香港夜行</a>広東語コラム　01</nav>
+<header><div><small>香港の夜、友だちとごはんへ</small><i lang="zh-HK">好<b>呀</b>、好<em>啦</em>。</i><h1>どっちも「いいよ」？</h1></div><aside lang="zh-HK">廣東話</aside></header>
+<p>「今夜、一緒にごはん行く？」と誘われた。二つの返事を聞いて、どんな表情で言いそうか想像してみよう。</p>
+<div id="first"></div>
+<p>誘われてすぐに乗り気で答えるなら <b>好呀</b>。お店をいくつか見比べて「よし、そこに決めよう」と話をまとめるなら <em>好啦</em> が似合う。</p>
+<details><summary>好啦 だと、嫌そうに聞こえる？</summary><p>何度も頼まれたあとなら「わかったよ、もう」とも聞こえる。でも、相談がまとまった場面なら「よし！」。直前に何を話していたかで、同じ返事の印象が変わる。</p></details>
+<h2>駅で合流。今度は二つの「ラー」</h2>
+<p>先に着いた友だちから「どこ？」とメッセージ。ちょうど改札を出たところなら、こう返せる。</p>
+<div id="arrival"></div>
+<p>友だちを見つけた。お腹もすいたし、そろそろお店へ誘おう。</p><div id="meal"></div>
+<section><b>耳をすませるポイント</b><p>喇（laa3）は中くらいの高さで「今、着いたよ」と変化を知らせる。啦（laa1）は高い声で「行こうよ」と相手を誘う。最後の数字は声の高さや動きを示す声調記号。1も3も平らに伸ばすのが基本。</p><small>チャットでは laa3 も「啦」と書くことがあるよ。</small></section>
+<h2>自分なら、どう返す？</h2><div id="practice"></div>
+<footer>音声は端末の香港広東語の合成音声を使用。声調や感情の表現には端末差があります。日本語訳はこの場面での一例です。<p>参考　<a href="https://cantowords.com/dictionary/啦">粵典「啦」</a>　<a href="https://www.cantonese.com.hk/en/cantonese/sfp/">文末助詞と声調</a>　<a href="https://cantonese.sheik.co.uk/dictionary/characters/1238/">CantoDict</a></p></footer><div id="msg" role="status"></div></main>
+<script src="../speech.js"></script><script>
+const lines=[['好呀','hou2 aa3','いいよ！'],['好啦','hou2 laa1','よし、そうしよう！'],['我到喇','ngo5 dou3 laa3','着いたよ！'],['食飯啦','sik6 faan6 laa1','ごはんにしよう！']];
+const el=id=>document.getElementById(id);
+lines.forEach(([s,j,t],i)=>{el(['first','first','arrival','meal'][i]).insertAdjacentHTML('beforeend','<article><div><strong lang="zh-HK">'+s.slice(0,-1)+'<'+(i%2?'em':'b')+'>'+s.slice(-1)+'</'+(i%2?'em':'b')+'>！</strong><small>'+j+'</small>'+t+'</div><button aria-label="'+s+' の発音" data-i="'+i+'">▶ 聞く</button></article>')});
+document.querySelectorAll('[data-i]').forEach(btn=>btn.onclick=()=>{el('msg').textContent='';if(!window.QuickSpeech||!QuickSpeech.play(lines[btn.dataset.i][0]+'！',e=>{if(['error','unsupported','unavailable'].includes(e.phase))fail()}))fail()});
+function fail(){el('msg').textContent='再生できません。端末の広東語（香港）の音声設定を確認してください。'}
+;[['今度も一緒に行こう、と誘いたい。','下次一齊去','啦','laa1 で次の約束に誘う。'],['今、駅に着いたと知らせたい。','我到','喇','laa3 で状況の変化を伝える。'],['誘いに「いいね！」と即答したい。','好','呀','aa3 で明るく応じる。']].forEach(([q,s,a,r])=>{let d=document.createElement('section');d.innerHTML=q+'<p lang="zh-HK"><strong>'+s+'＿</strong></p><div></div><p role="status"></p>';for(let x of '呀啦喇'){let b=document.createElement('button');b.textContent=x;b.onclick=()=>{d.querySelectorAll('button').forEach(k=>k.setAttribute('aria-pressed',k===b));d.querySelector('strong').textContent=s+x;d.lastChild.textContent=x===a?'正解！ '+r:'この場面のおすすめは「'+a+'」。'+r};d.querySelector('div').append(b,' ')}el('practice').append(d)})
+</script></html>

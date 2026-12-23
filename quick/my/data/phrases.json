@@ -1481,6 +1481,19 @@
       "variants": [
         "終於收工喇～～！"
       ]
+    },
+    {
+      "id": "my-000132",
+      "text": "好期待去哈利波特影城呀",
+      "jyutping": "hou2 kei4 doi6 heoi3 haa1 lei6 bo1 dak6 jing2 sing4 aa3",
+      "meaning": "ハリポタスタジオ楽しみー！",
+      "category": "気持ち",
+      "note": "好期待＝とても楽しみ、去＝行く、哈利波特影城＝ハリー・ポッターのスタジオ、呀＝気持ちを自然に添える文末助詞。遊びに行く前のワクワクした気持ちを伝える。I'm so excited to visit the Harry Potter Studio!",
+      "addedAt": "2026-12-23T10:32:16+09:00",
+      "updatedAt": "2026-12-23T10:32:16+09:00",
+      "variants": [
+        "好期待去哈利波特影城呀～～！"
+      ]
     }
   ],
   "supplement": {
@@ -1859,6 +1872,22 @@
     "憂": {
       "cangjie": "MBPHE",
       "source": "https://www.hkcards.com/cj/cj-char-%E6%86%82.html"
+    },
+    "期": {
+      "cangjie": "TCB",
+      "source": "https://www.hkcards.com/cj/cj-char-%E6%9C%9F.html"
+    },
+    "待": {
+      "cangjie": "HOGDI",
+      "source": "https://www.hkcards.com/cj/cj-char-%E5%BE%85.html"
+    },
+    "影": {
+      "cangjie": "AFHHH",
+      "source": "https://www.hkcards.com/cj/cj-char-%E5%BD%B1.html"
+    },
+    "城": {
+      "cangjie": "GIHS",
+      "source": "https://www.hkcards.com/cj/cj-char-%E5%9F%8E.html"
     }
   }
 }

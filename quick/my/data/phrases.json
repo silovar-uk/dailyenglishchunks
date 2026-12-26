@@ -1507,6 +1507,19 @@
       "variants": [
         "行啦！"
       ]
+    },
+    {
+      "id": "my-000134",
+      "text": "多謝你成日氹我開心",
+      "jyutping": "do1 ze6 nei5 seng4 jat6 tam3 ngo5 hoi1 sam1",
+      "meaning": "いつも楽しませてくれてありがとう！",
+      "category": "感謝",
+      "note": "多謝你＝ありがとう、成日＝いつも、氹我開心＝私を笑顔にしてくれる・喜ばせてくれる。親しい相手に温かい感謝を伝える口語表現。Thank you for always making me smile.",
+      "addedAt": "2026-12-26T11:54:49+09:00",
+      "updatedAt": "2026-12-26T11:54:49+09:00",
+      "variants": [
+        "多謝你成日氹我開心！"
+      ]
     }
   ],
   "supplement": {
@@ -1901,6 +1914,10 @@
     "城": {
       "cangjie": "GIHS",
       "source": "https://www.hkcards.com/cj/cj-char-%E5%9F%8E.html"
+    },
+    "氹": {
+      "cangjie": "NE",
+      "source": "https://www.ccli.gov.hk/doc/cl032006.pdf#page=9"
     }
   }
 }

@@ -1517,6 +1517,80 @@
           "ja": "ありがとう！"
         }
       ]
+    },
+    {
+      "id": "column-sentence-endings-invite",
+      "title": "いいよ！ よし、そうしよう！（好呀・好啦）",
+      "category": "お誘い",
+      "scene": "広東語コラム第1回。友達の食事の誘いに喜んで応じ、お店の相談をまとめる。呀と啦のニュアンスを聞き比べる。",
+      "level": 1,
+      "turns": [
+        {
+          "id": "column-sentence-endings-invite-1",
+          "speaker": "A",
+          "han": "今晚一齊食飯啦！",
+          "jyutping": "gam1 maan5 jat1 cai4 sik6 faan6 laa1",
+          "ja": "今夜、一緒にご飯食べよう！"
+        },
+        {
+          "id": "column-sentence-endings-invite-2",
+          "speaker": "B",
+          "han": "好呀！",
+          "jyutping": "hou2 aa3",
+          "ja": "いいよ！"
+        },
+        {
+          "id": "column-sentence-endings-invite-3",
+          "speaker": "A",
+          "han": "食叉燒飯好唔好呀？",
+          "jyutping": "sik6 caa1 siu1 faan6 hou2 m4 hou2 aa3",
+          "ja": "チャーシューご飯はどう？"
+        },
+        {
+          "id": "column-sentence-endings-invite-4",
+          "speaker": "B",
+          "han": "好啦！",
+          "jyutping": "hou2 laa1",
+          "ja": "よし、そうしよう！"
+        }
+      ]
+    },
+    {
+      "id": "column-sentence-endings-arrival",
+      "title": "着いたよ！ ご飯にしよう！（喇・啦）",
+      "category": "約束",
+      "scene": "広東語コラム第1回。駅で待ち合わせ、到着を知らせてから食事に誘う。喇（laa3）の状況変化と啦（laa1）の誘いを聞き比べる。",
+      "level": 1,
+      "turns": [
+        {
+          "id": "column-sentence-endings-arrival-1",
+          "speaker": "A",
+          "han": "你喺邊度呀？",
+          "jyutping": "nei5 hai2 bin1 dou6 aa3",
+          "ja": "今どこにいるの？"
+        },
+        {
+          "id": "column-sentence-endings-arrival-2",
+          "speaker": "B",
+          "han": "我到喇！",
+          "jyutping": "ngo5 dou3 laa3",
+          "ja": "着いたよ！"
+        },
+        {
+          "id": "column-sentence-endings-arrival-3",
+          "speaker": "A",
+          "han": "食飯啦！",
+          "jyutping": "sik6 faan6 laa1",
+          "ja": "ご飯にしよう！"
+        },
+        {
+          "id": "column-sentence-endings-arrival-4",
+          "speaker": "B",
+          "han": "好呀，我都肚餓喇！",
+          "jyutping": "hou2 aa3 ngo5 dou1 tou5 ngo6 laa3",
+          "ja": "いいね、私もお腹がすいたよ！"
+        }
+      ]
     }
   ],
   "supplement": {

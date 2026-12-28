@@ -1591,6 +1591,43 @@
           "ja": "いいね、私もお腹がすいたよ！"
         }
       ]
+    },
+    {
+      "id": "lesson-books-bookstore",
+      "title": "本を読むのは好き？ 今度一緒に本屋へ！",
+      "category": "趣味",
+      "scene": "12月27日の夜の講義。友達とカフェで趣味について雑談する。",
+      "level": 1,
+      "turns": [
+        {
+          "id": "lesson-books-bookstore-1",
+          "speaker": "A",
+          "han": "你鍾唔鍾意睇書呀？",
+          "jyutping": "nei5 zung1 m4 zung1 ji3 tai2 syu1 aa3",
+          "ja": "本を読むのは好き？"
+        },
+        {
+          "id": "lesson-books-bookstore-2",
+          "speaker": "B",
+          "han": "鍾意呀！你呢？",
+          "jyutping": "zung1 ji3 aa3 nei5 ne1",
+          "ja": "好きだよ！ あなたは？"
+        },
+        {
+          "id": "lesson-books-bookstore-3",
+          "speaker": "A",
+          "han": "我都鍾意呀！",
+          "jyutping": "ngo5 dou1 zung1 ji3 aa3",
+          "ja": "私も好きだよ！"
+        },
+        {
+          "id": "lesson-books-bookstore-4",
+          "speaker": "B",
+          "han": "下次一齊去書店啦！",
+          "jyutping": "haa6 ci3 jat1 cai4 heoi3 syu1 dim3 laa1",
+          "ja": "今度、一緒に本屋に行こうよ！"
+        }
+      ]
     }
   ],
   "supplement": {

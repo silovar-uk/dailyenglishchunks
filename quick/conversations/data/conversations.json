@@ -1628,6 +1628,43 @@
           "ja": "今度、一緒に本屋に行こうよ！"
         }
       ]
+    },
+    {
+      "id": "street-photo-request",
+      "title": "写真を1枚撮ってもらえますか？",
+      "category": "街歩き",
+      "scene": "観光中、近くの人に自分の写真を撮ってもらう。",
+      "level": 1,
+      "turns": [
+        {
+          "id": "street-photo-request-1",
+          "speaker": "A",
+          "han": "可唔可以幫我影張相呀？",
+          "jyutping": "ho2 m4 ho2 ji5 bong1 ngo5 jing2 zoeng1 soeng2 aa3",
+          "ja": "写真を1枚撮ってもらえますか？"
+        },
+        {
+          "id": "street-photo-request-2",
+          "speaker": "B",
+          "han": "好呀！一、二、三！",
+          "jyutping": "hou2 aa3 jat1 ji6 saam1",
+          "ja": "いいですよ！ いち、に、さん！"
+        },
+        {
+          "id": "street-photo-request-3",
+          "speaker": "A",
+          "han": "影得好靚呀，唔該晒！",
+          "jyutping": "jing2 dak1 hou2 leng3 aa3 m4 goi1 saai3",
+          "ja": "すごくきれいに撮れてますね。ありがとうございます！"
+        },
+        {
+          "id": "street-photo-request-4",
+          "speaker": "B",
+          "han": "唔使客氣！",
+          "jyutping": "m4 sai2 haak3 hei3",
+          "ja": "どういたしまして！"
+        }
+      ]
     }
   ],
   "supplement": {

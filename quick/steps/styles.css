@@ -60,7 +60,7 @@ header button{border:0;background:none;font-size:13px;font-weight:700;padding:6p
 /* a word rides its own pitch line */
 .stave{position:relative;background:var(--glass);border:3px solid var(--ink);border-radius:4px;padding:0;width:100%;display:block;overflow:hidden;min-height:0}
 .stave svg{display:block;width:100%;height:auto}
-.stave .ln{stroke:#c3dad2;stroke-width:1}.stave .lv{font-size:9px;fill:#6b857d}
+.stave .ln{stroke:#c3dad2;stroke-width:1}.stave .lv{font-size:13px;font-weight:700;fill:#4c6a61}.stave .tn{font-size:22px;font-weight:900;fill:var(--red)}
 .stave .ch{font-weight:900;fill:var(--ink)}.stave .jy{font-weight:700;fill:var(--deep)}
 .stave .pt{fill:none;stroke:var(--red);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
 .stave [data-k]{cursor:pointer}.stave [data-k].on .ch{fill:var(--red)}
@@ -70,14 +70,14 @@ header button{border:0;background:none;font-size:13px;font-weight:700;padding:6p
 .note{background:#ffffffa6;border-left:6px solid var(--deep);padding:9px 12px;margin:12px 0;font-size:15px}
 .ear{margin-top:18px}.ear h3,.sub{font-size:17px;margin:20px 0 6px}
 .ear .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.ear .two button{padding:4px;height:86px;border-width:3px}.ear .two svg{width:100%;height:100%}.ear .two path{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round}
+.ear .two em{position:absolute;translate:-50% 6px;font:900 16px/1 system-ui;color:var(--red)}.ear .two button{position:relative;padding:4px 4px 22px;height:112px;border-width:3px}.ear .two svg{width:100%;height:100%}.ear .two path{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round}
 .ear .yes{background:#d5f5c6;border-color:#23751f}.ear .no2{opacity:.5}
 .ear p{min-height:1.6em;font-weight:700;font-size:15px;margin-top:6px}
 
 /* syllables: contour, character, reading */
 .syl{display:flex;flex-wrap:wrap;gap:3px 1px;align-items:flex-end}
-.s{display:inline-flex;flex-direction:column;align-items:center;min-width:31px;border-radius:4px;padding:1px 1px 2px}
-.s svg{width:26px;height:20px;overflow:visible}.s path{fill:none;stroke:var(--red);stroke-width:3.4;stroke-linecap:round}
+.s{display:inline-flex;flex-direction:column;align-items:center;min-width:35px;border-radius:4px;padding:1px 1px 2px}
+.s svg{width:34px;height:20px;overflow:visible}.s text{font-size:12px;font-weight:900;fill:var(--red)}.s path{fill:none;stroke:var(--red);stroke-width:3.4;stroke-linecap:round}
 .s b{font-size:27px;line-height:1.15;font-weight:800;white-space:nowrap}.s small{font-size:12px;line-height:1.2;color:var(--deep);font-weight:700}
 .s.core b{border-bottom:4px solid var(--taxi)}
 .s.on{background:var(--taxi)}.s.on b{translate:0 var(--hop,-4px)}
@@ -101,7 +101,7 @@ header button{border:0;background:none;font-size:13px;font-weight:700;padding:6p
 .stairs button{width:100%;text-align:left;border:0;border-radius:0;background:var(--glass);padding:7px 9px;min-height:50px}
 .stairs li:last-child{border-bottom:3px solid var(--ink)}
 .stairs li.on button{background:#fff2bf}
-.stairs .s{min-width:27px}.stairs .s b{font-size:22px}.stairs .s small{font-size:11px}.stairs .s svg{height:16px}
+.stairs .s{min-width:30px}.stairs .s b{font-size:22px}.stairs .s small{font-size:11px}.stairs .s svg{width:30px;height:18px}
 .stairs li:not(.seen) .syl{opacity:.32}
 .full{font-size:17px;font-weight:800;margin:10px 0 0}
 
@@ -111,7 +111,7 @@ header button{border:0;background:none;font-size:13px;font-weight:700;padding:6p
 .turn{display:grid;grid-template-columns:36px 1fr;gap:8px;align-items:start}.turn.b{grid-template-columns:1fr 36px}
 .turn .who{width:36px;height:36px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-weight:900;background:var(--taxi)}.turn.b .who{background:var(--red);color:#fff;order:2}
 .turn .shop{min-height:0}.turn.now .shop{box-shadow:0 0 0 4px var(--taxi)}
-.turn .s{min-width:27px}.turn .s b{font-size:22px}.turn .s small{font-size:11px}.turn .s svg{height:16px}
+.turn .s{min-width:30px}.turn .s b{font-size:22px}.turn .s small{font-size:11px}.turn .s svg{width:30px;height:18px}
 .turn .in{padding-right:11px}.turn .again{position:static;margin-top:6px}
 .turn .nt{font-size:13px;margin-top:5px}
 .turn .gate{flex-direction:column;gap:4px}

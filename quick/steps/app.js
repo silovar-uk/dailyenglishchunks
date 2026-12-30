@@ -16,7 +16,7 @@
 
   /* ---- pitch: Chao levels of the six tones, 5 is highest ---- */
   const TONE = { 1: [5, 5], 2: [2, 5], 3: [3, 3], 4: [2, 1], 5: [2, 3], 6: [2, 2] };
-  const syls = j => j.split(" ").map(s => ({ s, t: TONE[s.slice(-1)], short: /[ptk][1-6]$/.test(s) }));
+  const syls = j => j.split(" ").map(s => ({ s, n: s.slice(-1), t: TONE[s.slice(-1)], short: /[ptk][1-6]$/.test(s) }));
   const span = s => s.short ? .5 : 1;
 
   /* ---- sound ---- */
@@ -61,14 +61,14 @@
   const contour = (s, w, y) => { const a = (1 - span(s) * .86) / 2 * w; return `M${a.toFixed(1)} ${y(s.t[0])}${s.t[0] === s.t[1] ? "" : `L${(a + (w - 2 * a) * .25).toFixed(1)} ${y(s.t[0] + (s.t[1] - s.t[0]) * .1)}`}L${(w - a).toFixed(1)} ${y(s.t[1])}`; };
   function line(item, core = "") {
     const cs = [...item.han], list = syls(item.jyut), hs = hanOf(item.han).join(""), at = core ? hs.indexOf(core) : -1; let k = 0, out = "", lead = "";
-    for (const c of cs) { if (!isHan(c)) { if (/[「『（]/.test(c)) lead = c; else out = out.replace(/<\/b>(?!.*<\/b>)/s, esc(c) + "</b>"); continue; } const s = list[k]; out += `<span class="s${at >= 0 && k >= at && k < at + core.length ? " core" : ""}"><svg viewBox="0 0 26 20" aria-hidden="true"><path d="${contour(s, 26, l => 18 - (l - 1) * 4)}"/></svg><b lang="zh-HK">${lead}${esc(c)}</b><small>${s.s}</small></span>`; lead = ""; k++; }
+    for (const c of cs) { if (!isHan(c)) { if (/[「『（]/.test(c)) lead = c; else out = out.replace(/<\/b>(?!.*<\/b>)/s, esc(c) + "</b>"); continue; } const s = list[k]; out += `<span class="s${at >= 0 && k >= at && k < at + core.length ? " core" : ""}"><svg viewBox="0 0 34 20" aria-hidden="true"><path d="${contour(s, 26, l => 18 - (l - 1) * 4)}"/><text x="27" y="${Math.max(9, 22 - (s.t[1] - 1) * 4)}">${s.n}</text></svg><b lang="zh-HK">${lead}${esc(c)}</b><small>${s.s}</small></span>`; lead = ""; k++; }
     return `<span class="syl">${out}</span>`;
   }
   const cells = e => $$(".s", e);
   function stave(item) {
     const list = syls(item.jyut), cs = hanOf(item.han), W = 360, X = 22, n = list.length, w = (W - X - 8) / n, size = Math.min(76, w * .74), y = l => 196 - (l - 1) * 22;
-    const lines = [1, 2, 3, 4, 5].map(l => `<path class="ln" d="M${X - 4} ${y(l)}H${W - 6}"/><text class="lv" x="6" y="${y(l) + 3}">${l}</text>`).join("");
-    return `<div class="stave"><svg viewBox="0 0 ${W} 232" role="img" aria-label="${esc(item.han)} の声調の高さ。${esc(item.jyut)}">${lines}${list.map((s, i) => `<g data-k="${i}" transform="translate(${X + i * w} 0)"><rect width="${w}" height="232" fill="transparent"/><text class="ch" lang="zh-HK" text-anchor="middle" x="${w / 2}" y="${Math.min(y(s.t[0]), y(s.t[1])) - size * .2}" font-size="${size}">${esc(cs[i])}</text><path class="pt" d="${contour(s, w, y)}"/><text class="jy" text-anchor="middle" x="${w / 2}" y="223" font-size="18">${s.s}</text></g>`).join("")}</svg></div>`;
+    const lines = [1, 2, 3, 4, 5].map(l => `<path class="ln" d="M${X - 4} ${y(l)}H${W - 6}"/>${l === 5 || l === 1 ? `<text class="lv" x="2" y="${y(l) + 4}">${l === 5 ? "高" : "低"}</text>` : ""}`).join("");
+    return `<div class="stave"><svg viewBox="0 0 ${W} 252" role="img" aria-label="${esc(item.han)} の声調の高さ。${esc(item.jyut)}">${lines}${list.map((s, i) => `<g data-k="${i}" transform="translate(${X + i * w} 0)"><rect width="${w}" height="252" fill="transparent"/><text class="ch" lang="zh-HK" text-anchor="middle" x="${w / 2}" y="${Math.min(y(s.t[0]), y(s.t[1])) - size * .2}" font-size="${size}">${esc(cs[i])}</text><path class="pt" d="${contour(s, w, y)}"/><text class="tn" text-anchor="middle" x="${w / 2}" y="${(y(s.t[0]) + y(s.t[1])) / 2 + 27}">${s.n}</text><text class="jy" text-anchor="middle" x="${w / 2}" y="243" font-size="18">${s.s}</text></g>`).join("")}</svg></div>`;
   }
   const shop = (item, i, core, closed, cta = "") => `<div class="shop${closed ? "" : " open"}" data-i="${i}"><div class="in"${closed ? " inert" : ""}>${line(item, core)}<p class="ja">${esc(item.ja)}</p>${item.note ? `<p class="nt">${esc(item.note)}</p>` : ""}<button type="button" class="again" aria-label="もう一度聞く：${esc(item.han)}">▶ 聞く</button></div><button type="button" class="gate"${closed ? "" : " tabindex=-1"}><span>${esc(item.ja)}</span>${cta}</button></div>`;
   function openGate(e) { if (e.classList.contains("open")) return; e.classList.add("open"); const inner = e.querySelector(".in"); inner.inert = false; const g = e.querySelector(".gate"); if (document.activeElement === g) inner.querySelector(".again").focus({ preventScroll: true }); g.tabIndex = -1; se.gate(); }
@@ -89,7 +89,7 @@
   const views = [
     () => {
       const w = cur.word, box = $("floor");
-      box.innerHTML = head("G/F", "一語", "字が立っている高さが、声の高さ。字にさわると一音ずつ鳴る。") + stave(w) + `<p class="mean">${cur.emoji} ${esc(w.ja)}</p><div class="row"><button type="button" class="go" id="say">▶ 声で聞く</button><button type="button" id="mel">♪ メロディだけ</button></div><div class="row"><button type="button" id="echo">3回まねる（聞く→言う）</button></div><p class="note">${esc(cur.tip)}</p><section class="ear"><h3>耳だめし</h3><p id="earMsg">メロディを聞いて、合う形をえらぶ。</p><div class="row"><button type="button" id="earPlay">♪ 問題を鳴らす</button></div><div class="two" id="two"></div></section>` + up(0);
+      box.innerHTML = head("G/F", "一語", "字が立っている高さが、声の高さ。線のそばの数字は声調の番号（1〜6）。字にさわると一音ずつ鳴る。") + stave(w) + `<p class="mean">${cur.emoji} ${esc(w.ja)}</p><div class="row"><button type="button" class="go" id="say">▶ 声で聞く</button><button type="button" id="mel">♪ メロディだけ</button></div><div class="row"><button type="button" id="echo">3回まねる（聞く→言う）</button></div><p class="note">${esc(cur.tip)}</p><section class="ear"><h3>耳だめし</h3><p id="earMsg">メロディを聞いて、合う形をえらぶ。</p><div class="row"><button type="button" id="earPlay">♪ 問題を鳴らす</button></div><div class="two" id="two"></div></section>` + up(0);
       const ks = $$("[data-k]", box), js = w.jyut.split(" "), hs = hanOf(w.han);
       ks.forEach((g, i) => g.onclick = () => { stop(); speak({ han: hs[i], jyut: js[i] }, [g]); });
       $("say").onclick = async () => { stop(); if (await speak(w, ks)) mark("g"); };
@@ -140,7 +140,7 @@
   function ear(js) {
     const SWAP = { 1: [4, 6], 2: [4, 1], 3: [1, 4], 4: [1, 2], 5: [1, 4], 6: [1, 2] }; let answer = null;
     const deal = () => { const k = Math.random() * js.length | 0, to = SWAP[js[k].slice(-1)][Math.random() * 2 | 0], other = js.map((s, i) => i === k ? s.slice(0, -1) + to : s), pair = [js.join(" "), other.join(" ")]; if (Math.random() < .5) pair.reverse(); answer = Math.random() * 2 | 0; const w = 320 / js.length;
-      $("two").innerHTML = pair.map((p, i) => `<button type="button" aria-label="形${i + 1}：声調 ${p.replace(/[a-z]/g, "")}"><svg viewBox="0 0 320 130" preserveAspectRatio="none" aria-hidden="true">${syls(p).map((s, n) => `<g transform="translate(${n * w} 0)"><path vector-effect="non-scaling-stroke" d="${contour(s, w, l => 115 - (l - 1) * 25)}"/></g>`).join("")}</svg></button>`).join(""); $("two").pair = pair; };
+      $("two").innerHTML = pair.map((p, i) => `<button type="button" aria-label="形${i + 1}：声調 ${p.replace(/[a-z]/g, "")}"><svg viewBox="0 0 320 130" preserveAspectRatio="none" aria-hidden="true">${syls(p).map((s, n) => `<g transform="translate(${n * w} 0)"><path vector-effect="non-scaling-stroke" d="${contour(s, w, l => 115 - (l - 1) * 25)}"/></g>`).join("")}</svg>${syls(p).map((s, n) => `<em style="left:${(n + .5) / js.length * 100}%;top:calc(4px + (100% - 26px) * ${(115 - ((s.t[0] + s.t[1]) / 2 - 1) * 25) / 130})">${s.n}</em>`).join("")}</button>`).join(""); $("two").pair = pair; };
     const bs = () => $$("button", $("two")); let open = false;
     const ask = async fresh => { stop(); if (fresh) deal(); open = true; bindTwo(); $("earMsg").textContent = "どっちの形？"; $("earPlay").textContent = "♪ もう一度鳴らす"; await hum($("two").pair[answer]); };
     const bindTwo = () => bs().forEach((b, i) => b.onclick = () => {

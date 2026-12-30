@@ -186,7 +186,7 @@ function searchText(p){return normalize([p.text,p.jyutping,p.jyutping.replace(/[
 async function copy(text,status){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text)}else{const t=el("textarea");t.value=text;document.body.append(t);t.select();const ok=document.execCommand("copy");t.remove();if(!ok)throw Error()}status.textContent="コピーしました"}catch{status.textContent="コピーできませんでした。文字を長押ししてコピーしてください。"}}
 function makeCard(p){
  const card=el("article","phrase");card.id=p.id;
- const top=el("div","top");const labels=el("div");const word=el("h2","word",p.text);word.lang="yue-Hant";labels.append(word,el("div","reading",p.jyutping));top.append(labels);
+ const top=el("div","top");const labels=el("div");const word=el("h2","word",p.text);word.lang="yue-Hant";labels.append(word,QuickTones.wave(p.jyutping,"reading"));top.append(labels);
  const status=el("div","audio-status");status.setAttribute("aria-live","polite");
  const normal=button("▶ 音声","play",()=>play(p.speechText||p.text,.88,normal,status));normal.setAttribute("aria-label",p.text+"を再生・停止");normal.setAttribute("aria-pressed","false");top.append(normal);card.append(top,el("p","meaning",p.meaning));
  const codes=el("div","code-line");codes.setAttribute("aria-label","文字別の速成コードと声調");const syl=tokens(p);

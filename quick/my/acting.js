@@ -100,7 +100,7 @@ function create(ctx){
    const partner=all.get(s.partnerId),dialog=el("details","act-dialog");dialog.append(el("summary","","💬 掛け合い｜相手のセリフから"));
    const line=el("p","act-partner",partner.text);line.lang="yue-Hant";
    const listen=action("▶ 相手の発音","",()=>play(partner.speechText||partner.text,.88,listen,status));listen.setAttribute("aria-pressed","false");
-   dialog.append(line,el("p","muted",partner.meaning),listen);panel.append(dialog);
+   dialog.append(line);if(settings.reading)dialog.append(root.QuickTones.wave(partner.jyutping));dialog.append(el("p","muted",partner.meaning),listen);panel.append(dialog);
   }
   const script=el("section","act-script");script.append(el("div","act-kicker","02 · SAY IT / セリフ"));
   const line=el("div","act-line");line.lang=reveal?"yue-Hant":"ja";
@@ -109,7 +109,7 @@ function create(ctx){
    l.parts.forEach((part,i)=>{
     const chunk=el("span","act-chunk"+(settings.hint&&i===s.emphasis?" act-emphasis":""));
     const han=el("strong","",part);chunk.append(han);
-    if(settings.reading){const length=[...part].length;chunk.append(el("small","",syl.slice(offset,offset+length).join(" ")));offset+=length}
+    if(settings.reading){const length=[...part].length;chunk.append(root.QuickTones.wave(syl.slice(offset,offset+length).join(" "),"","small"));offset+=length}
     line.append(chunk);
    });
   }else line.append(el("strong","",p.meaning));

@@ -101,7 +101,7 @@
     }, ["class"]);
     $("reset")?.addEventListener("click", () => { const s = read("quick-lab-v1").stats; if (s && !Object.keys(s).length) { mem.street = []; save(); people.splice(0).forEach(p => p.b.remove()); count(); } });
     // Each mode tile shows what has grown there.
-    const grown = [["phrases", mem.trams.length, "電車", "本"], ["my/", mem.lanterns.length, "提灯", "個"], ["conversations", dishes(), "料理", "皿"], ["column/", mem.books.length, "読了", "冊"]];
+    const grown = [["phrases", mem.trams.length, "電車", "本"], ["my/", mem.lanterns.length, "提灯", "個"], ["steps/", Object.keys(read("quick-steps-v1").lit || {}).length, "灯り", "室"], ["conversations", dishes(), "料理", "皿"], ["column/", mem.books.length, "読了", "冊"]];
     for (const [k, n, a, u] of grown) if (n) { const t = $$(".learning-mode").find(e => (e.getAttribute("href") || "").includes(k)); if (t) make("small", "tw-badge", t, `${a} ${n}${u}`); }
   }
 

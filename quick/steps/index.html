@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b5f4c"><title>疊聲樓｜一語から会話まで、音で上がる | Quick Lab</title><link rel="stylesheet" href="./styles.css?v=1"></head>
+<body><main id="app">
+<header><a href="../">‹ Quick Lab</a><button type="button" id="se" aria-pressed="true">効果音 ON</button></header>
+
+<section id="home">
+  <div class="roof" aria-hidden="true">
+    <svg viewBox="0 0 390 70" preserveAspectRatio="xMidYMax meet"><g fill="none" stroke="#24423c" stroke-width="2.5" stroke-linecap="round"><path d="M52 70V14M36 20h32M40 29h24M44 38h16"/><path d="M318 70V26M304 31h28M308 39h20"/></g><path fill="#4c7f8f" d="M346 70V44h30v26z"/><path fill="#3b6776" d="M343 40h36v6h-36z"/><path fill="none" stroke="#24423c" stroke-width="1.500" d="M96 36Q170 56 250 34M96 70V32M250 70V30"/><g><path fill="#fff" d="M116 41l22 5-2 21-21-4z"/><path fill="#d3222a" d="M148 47h18l3 20h-24z"/><path fill="#ffcf33" d="M180 46l24-3 2 20-23 3z"/><path fill="#3f8fc4" d="M214 42l16-3 3 24-16 2z"/></g></svg>
+    <span id="roofCat"></span>
+  </div>
+  <div class="building">
+    <div class="sign"><h1 lang="zh-HK">疊聲樓</h1><p>一語から会話まで、音をかさねて上がる</p></div>
+    <div class="lobby">
+      <div class="led" id="homeLed" aria-hidden="true"><span></span></div>
+      <button type="button" id="random" class="call"><b lang="zh-HK">撳lift</b><span>ランダムに1語</span></button>
+    </div>
+    <div class="pick"><h2>部屋をえらぶ</h2><p id="lit"></p>
+      <div id="filter" role="group" aria-label="部屋の表示"><button type="button" data-f="all" aria-pressed="true">すべて</button><button type="button" data-f="dark" aria-pressed="false">まだ暗い</button><button type="button" data-f="lit" aria-pressed="false">灯りがついた</button></div></div>
+    <ul id="rooms"></ul>
+    <p id="empty" hidden></p>
+  </div>
+</section>
+
+<section id="ride" hidden>
+  <div class="cab">
+    <button type="button" id="toHome" aria-label="部屋の一覧へ戻る">‹ 一覧</button>
+    <div class="led" id="led" role="status" aria-live="polite"><i id="arrow"></i><span id="ledText">G</span></div>
+    <button type="button" id="speed" aria-pressed="false">ゆっくり</button>
+  </div>
+  <div class="shaft"><div id="floor" tabindex="-1"></div><div class="doors" aria-hidden="true"><i></i><i></i></div></div>
+  <nav class="panel" aria-label="階をえらぶ" id="panel"></nav>
+</section>
+<p id="toast" role="status" aria-live="polite" hidden></p>
+<footer><details><summary>音声について</summary><p id="voiceState"></p><label>読み上げの声<select id="voice"><option value="">自動</option></select></label><p>声は端末の合成音声で、ネイティブの録音ではありません。「メロディ」は声調の高さだけを鳴らす合成音です。記録はこのブラウザにだけ残ります。</p></details></footer>
+</main>
+<script src="../conversations/audio.js?v=1"></script><script src="./app.js?v=1"></script></body></html>

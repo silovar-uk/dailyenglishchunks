@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "words": [
+    {
+      "id": "milk-tea", "emoji": "🧋", "category": "食べる・飲む",
+      "word": {"han": "奶茶", "jyut": "naai5 caa4", "ja": "ミルクティー"},
+      "tip": "caa4 は低いところから、さらに沈めて終わる。最後まで上げないのがコツ。",
+      "pairs": [
+        {"han": "飲奶茶", "jyut": "jam2 naai5 caa4", "ja": "ミルクティーを飲む"},
+        {"han": "凍奶茶", "jyut": "dung3 naai5 caa4", "ja": "アイスミルクティー"},
+        {"han": "一杯奶茶", "jyut": "jat1 bui1 naai5 caa4", "ja": "ミルクティー1杯"},
+        {"han": "港式奶茶", "jyut": "gong2 sik1 naai5 caa4", "ja": "香港式ミルクティー"}
+      ],
+      "build": {"han": "我想飲奶茶呀！", "jyut": "ngo5 soeng2 jam2 naai5 caa4 aa3", "ja": "ミルクティーが飲みたいな！", "steps": ["奶茶", "飲奶茶", "想飲奶茶", "我想飲奶茶"]},
+      "more": [
+        {"han": "你飲唔飲奶茶呀？", "jyut": "nei5 jam2 m4 jam2 naai5 caa4 aa3", "ja": "ミルクティー、飲む？"},
+        {"han": "呢杯奶茶好滑呀！", "jyut": "ni1 bui1 naai5 caa4 hou2 waat6 aa3", "ja": "このミルクティー、なめらか！"}
+      ],
+      "talk": { "scene": "茶餐廳で注文する", "turns": [
+        {"who": "A", "han": "你想飲咩呀？", "jyut": "nei5 soeng2 jam2 me1 aa3", "ja": "何を飲みますか？"},
+        {"who": "B", "han": "我想飲奶茶呀！", "jyut": "ngo5 soeng2 jam2 naai5 caa4 aa3", "ja": "ミルクティーが飲みたいな！"},
+        {"who": "A", "han": "熱定凍呀？", "jyut": "jit6 ding6 dung3 aa3", "ja": "ホット？ アイス？"},
+        {"who": "B", "han": "凍嘅，唔該！", "jyut": "dung3 ge3 m4 goi1", "ja": "アイスで、お願いします！"}
+      ] }
+    },
+    {
+      "id": "pineapple-bun", "emoji": "🍞", "category": "食べる・飲む",
+      "word": {"han": "菠蘿包", "jyut": "bo1 lo4 baau1", "ja": "パイナップルパン"},
+      "tip": "高い→低い→高い。真ん中の lo4 だけ、すとんと落とす。",
+      "pairs": [
+        {"han": "食菠蘿包", "jyut": "sik6 bo1 lo4 baau1", "ja": "パイナップルパンを食べる"},
+        {"han": "一個菠蘿包", "jyut": "jat1 go3 bo1 lo4 baau1", "ja": "パイナップルパン1個"},
+        {"han": "熱辣辣嘅菠蘿包", "jyut": "jit6 laat6 laat6 ge3 bo1 lo4 baau1", "ja": "熱々のパイナップルパン"}
+      ],
+      "build": {"han": "我要一個菠蘿包，唔該！", "jyut": "ngo5 jiu3 jat1 go3 bo1 lo4 baau1 m4 goi1", "ja": "パイナップルパンを1つください！", "steps": ["菠蘿包", "一個菠蘿包", "要一個菠蘿包", "我要一個菠蘿包"]},
+      "more": [
+        {"han": "啲菠蘿包啱啱出爐呀！", "jyut": "di1 bo1 lo4 baau1 ngaam1 ngaam1 ceot1 lou4 aa3", "ja": "パイナップルパン、焼きたてだよ！"},
+        {"han": "我最鍾意食菠蘿包。", "jyut": "ngo5 zeoi3 zung1 ji3 sik6 bo1 lo4 baau1", "ja": "パイナップルパンが一番好き。"}
+      ],
+      "talk": { "scene": "パン屋さんで", "turns": [
+        {"who": "A", "han": "食咩呀？", "jyut": "sik6 me1 aa3", "ja": "何にする？"},
+        {"who": "B", "han": "我要一個菠蘿包，唔該！", "jyut": "ngo5 jiu3 jat1 go3 bo1 lo4 baau1 m4 goi1", "ja": "パイナップルパンを1つください！"},
+        {"who": "A", "han": "啱啱出爐，好熱㗎！", "jyut": "ngaam1 ngaam1 ceot1 lou4 hou2 jit6 gaa3", "ja": "焼きたてで、熱いよ！"},
+        {"who": "B", "han": "嘩，好香呀！", "jyut": "waa1 hou2 hoeng1 aa3", "ja": "わあ、いい匂い！"}
+      ] }
+    },
+    {
+      "id": "dim-sum", "emoji": "🥟", "category": "食べる・飲む",
+      "word": {"han": "點心", "jyut": "dim2 sam1", "ja": "点心"},
+      "tip": "どちらも m で終わる。最後に唇をきちんと閉じる。",
+      "pairs": [
+        {"han": "食點心", "jyut": "sik6 dim2 sam1", "ja": "点心を食べる"},
+        {"han": "叫點心", "jyut": "giu3 dim2 sam1", "ja": "点心を注文する"},
+        {"han": "蒸點心", "jyut": "zing1 dim2 sam1", "ja": "点心を蒸す"},
+        {"han": "一籠點心", "jyut": "jat1 lung4 dim2 sam1", "ja": "点心ひと蒸籠"}
+      ],
+      "build": {"han": "我哋一齊去食點心啦！", "jyut": "ngo5 dei6 jat1 cai4 heoi3 sik6 dim2 sam1 laa1", "ja": "みんなで点心を食べに行こう！", "steps": ["點心", "食點心", "去食點心", "一齊去食點心", "我哋一齊去食點心"]},
+      "more": [
+        {"han": "呢度啲點心好好食呀！", "jyut": "ni1 dou6 di1 dim2 sam1 hou2 hou2 sik6 aa3", "ja": "ここの点心、すごくおいしい！"},
+        {"han": "你想叫咩點心呀？", "jyut": "nei5 soeng2 giu3 me1 dim2 sam1 aa3", "ja": "どの点心を頼みたい？"}
+      ],
+      "talk": { "scene": "明日の約束", "turns": [
+        {"who": "A", "han": "聽日得唔得閒呀？", "jyut": "ting1 jat6 dak1 m4 dak1 haan4 aa3", "ja": "明日、空いてる？"},
+        {"who": "B", "han": "得閒呀，做咩呀？", "jyut": "dak1 haan4 aa3 zou6 me1 aa3", "ja": "空いてるよ。どうしたの？"},
+        {"who": "A", "han": "我哋一齊去食點心啦！", "jyut": "ngo5 dei6 jat1 cai4 heoi3 sik6 dim2 sam1 laa1", "ja": "一緒に点心を食べに行こう！"},
+        {"who": "B", "han": "好呀！我想食蝦餃！", "jyut": "hou2 aa3 ngo5 soeng2 sik6 haa1 gaau2", "ja": "いいね！ 海老餃子が食べたい！"}
+      ] }
+    },
+    {
+      "id": "iced-lemon-tea", "emoji": "🍋", "category": "食べる・飲む",
+      "word": {"han": "凍檸茶", "jyut": "dung3 ning2 caa4", "ja": "アイスレモンティー"},
+      "tip": "檸 は本来 ning4。「檸茶」と縮めると ning2 に上がる。",
+      "pairs": [
+        {"han": "飲凍檸茶", "jyut": "jam2 dung3 ning2 caa4", "ja": "アイスレモンティーを飲む"},
+        {"han": "一杯凍檸茶", "jyut": "jat1 bui1 dung3 ning2 caa4", "ja": "アイスレモンティー1杯"},
+        {"han": "凍檸茶少甜", "jyut": "dung3 ning2 caa4 siu2 tim4", "ja": "アイスレモンティー、甘さ控えめ"},
+        {"han": "凍檸茶走冰", "jyut": "dung3 ning2 caa4 zau2 bing1", "ja": "アイスレモンティー、氷抜き"}
+      ],
+      "build": {"han": "唔該，要一杯凍檸茶，少甜！", "jyut": "m4 goi1 jiu3 jat1 bui1 dung3 ning2 caa4 siu2 tim4", "ja": "すみません、アイスレモンティーを1つ、甘さ控えめで！", "steps": ["凍檸茶", "一杯凍檸茶", "要一杯凍檸茶", "唔該，要一杯凍檸茶"]},
+      "more": [
+        {"han": "夏天飲凍檸茶最爽！", "jyut": "haa6 tin1 jam2 dung3 ning2 caa4 zeoi3 song2", "ja": "夏に飲むアイスレモンティーは最高！"},
+        {"han": "凍檸茶使唔使加錢呀？", "jyut": "dung3 ning2 caa4 sai2 m4 sai2 gaa1 cin2 aa3", "ja": "アイスレモンティーは追加料金がかかりますか？"}
+      ],
+      "talk": { "scene": "冷たい飲み物は少し高い", "turns": [
+        {"who": "A", "han": "飲咩呀？", "jyut": "jam2 me1 aa3", "ja": "飲み物は？"},
+        {"who": "B", "han": "唔該，要一杯凍檸茶，少甜！", "jyut": "m4 goi1 jiu3 jat1 bui1 dung3 ning2 caa4 siu2 tim4", "ja": "アイスレモンティーを1つ、甘さ控えめで！"},
+        {"who": "A", "han": "凍飲加三蚊喎。", "jyut": "dung3 jam2 gaa1 saam1 man1 wo3", "ja": "冷たいのは3ドル増しだよ。"},
+        {"who": "B", "han": "得呀，冇問題！", "jyut": "dak1 aa3 mou5 man6 tai4", "ja": "いいですよ、大丈夫！"}
+      ] }
+    },
+    {
+      "id": "char-siu-rice", "emoji": "🍚", "category": "食べる・飲む",
+      "word": {"han": "叉燒飯", "jyut": "caa1 siu1 faan6", "ja": "チャーシューご飯"},
+      "tip": "高く平らに2つ続けて、最後だけ低く平らに落とす。",
+      "pairs": [
+        {"han": "食叉燒飯", "jyut": "sik6 caa1 siu1 faan6", "ja": "チャーシューご飯を食べる"},
+        {"han": "一碟叉燒飯", "jyut": "jat1 dip6 caa1 siu1 faan6", "ja": "チャーシューご飯ひと皿"},
+        {"han": "叉燒飯加蛋", "jyut": "caa1 siu1 faan6 gaa1 daan2", "ja": "チャーシューご飯、卵のせ"}
+      ],
+      "build": {"han": "唔該，嚟一碟叉燒飯加蛋！", "jyut": "m4 goi1 lai4 jat1 dip6 caa1 siu1 faan6 gaa1 daan2", "ja": "すみません、チャーシューご飯に卵をのせて1つ！", "steps": ["叉燒飯", "一碟叉燒飯", "嚟一碟叉燒飯", "嚟一碟叉燒飯加蛋"]},
+      "more": [
+        {"han": "呢間嘅叉燒飯好出名㗎。", "jyut": "ni1 gaan1 ge3 caa1 siu1 faan6 hou2 ceot1 meng2 gaa3", "ja": "ここのチャーシューご飯、有名なんだよ。"},
+        {"han": "今晚食叉燒飯好唔好呀？", "jyut": "gam1 maan5 sik6 caa1 siu1 faan6 hou2 m4 hou2 aa3", "ja": "今夜はチャーシューご飯にしない？"}
+      ],
+      "talk": { "scene": "ひとりで食堂へ", "turns": [
+        {"who": "A", "han": "幾位呀？", "jyut": "gei2 wai2 aa3", "ja": "何名さま？"},
+        {"who": "B", "han": "一位。嚟一碟叉燒飯加蛋！", "jyut": "jat1 wai2 lai4 jat1 dip6 caa1 siu1 faan6 gaa1 daan2", "ja": "1人です。チャーシューご飯に卵をのせて1つ！"},
+        {"who": "A", "han": "飲咩呀？", "jyut": "jam2 me1 aa3", "ja": "飲み物は？"},
+        {"who": "B", "han": "熱奶茶，唔該。", "jyut": "jit6 naai5 caa4 m4 goi1", "ja": "ホットミルクティーをお願いします。"}
+      ] }
+    },
+    {
+      "id": "mtr", "emoji": "🚇", "category": "街を歩く",
+      "word": {"han": "地鐵", "jyut": "dei6 tit3", "ja": "地下鉄"},
+      "tip": "tit3 は t の形で舌を止めて終わる。「ト」と言わない。",
+      "pairs": [
+        {"han": "搭地鐵", "jyut": "daap3 dei6 tit3", "ja": "地下鉄に乗る"},
+        {"han": "地鐵站", "jyut": "dei6 tit3 zaam6", "ja": "地下鉄の駅"},
+        {"han": "轉地鐵", "jyut": "zyun3 dei6 tit3", "ja": "地下鉄に乗り換える"}
+      ],
+      "build": {"han": "我哋搭地鐵去中環啦！", "jyut": "ngo5 dei6 daap3 dei6 tit3 heoi3 zung1 waan4 laa1", "ja": "地下鉄で中環（セントラル）に行こう！", "steps": ["地鐵", "搭地鐵", "搭地鐵去中環", "我哋搭地鐵去中環"]},
+      "more": [
+        {"han": "地鐵站喺邊度呀？", "jyut": "dei6 tit3 zaam6 hai2 bin1 dou6 aa3", "ja": "地下鉄の駅はどこですか？"},
+        {"han": "今日地鐵好逼呀！", "jyut": "gam1 jat6 dei6 tit3 hou2 bik1 aa3", "ja": "今日の地下鉄、混んでるね！"}
+      ],
+      "talk": { "scene": "行き方を相談する", "turns": [
+        {"who": "A", "han": "我哋點去中環呀？", "jyut": "ngo5 dei6 dim2 heoi3 zung1 waan4 aa3", "ja": "中環までどうやって行く？"},
+        {"who": "B", "han": "我哋搭地鐵去中環啦！", "jyut": "ngo5 dei6 daap3 dei6 tit3 heoi3 zung1 waan4 laa1", "ja": "地下鉄で中環に行こう！"},
+        {"who": "A", "han": "要坐幾耐呀？", "jyut": "jiu3 co5 gei2 noi6 aa3", "ja": "どのくらい乗るの？"},
+        {"who": "B", "han": "大約十分鐘啦。", "jyut": "daai6 joek3 sap6 fan1 zung1 laa1", "ja": "だいたい10分だよ。"}
+      ] }
+    },
+    {
+      "id": "tram", "emoji": "🚋", "category": "街を歩く",
+      "word": {"han": "電車", "jyut": "din6 ce1", "ja": "トラム（路面電車）"},
+      "tip": "低く平らから、いきなり高く平らへ。段差をはっきりつける。",
+      "pairs": [
+        {"han": "搭電車", "jyut": "daap3 din6 ce1", "ja": "トラムに乗る"},
+        {"han": "電車站", "jyut": "din6 ce1 zaam6", "ja": "トラムの停留所"},
+        {"han": "坐電車上層", "jyut": "co5 din6 ce1 soeng6 cang4", "ja": "トラムの2階席に座る"}
+      ],
+      "build": {"han": "我想搭電車睇街景呀！", "jyut": "ngo5 soeng2 daap3 din6 ce1 tai2 gaai1 ging2 aa3", "ja": "トラムに乗って街を眺めたいな！", "steps": ["電車", "搭電車", "搭電車睇街景", "我想搭電車睇街景"]},
+      "more": [
+        {"han": "香港人叫電車做「叮叮」。", "jyut": "hoeng1 gong2 jan4 giu3 din6 ce1 zou6 ding1 ding1", "ja": "香港の人はトラムを「叮叮」と呼ぶ。"},
+        {"han": "電車好慢，但係好得意！", "jyut": "din6 ce1 hou2 maan6 daan6 hai6 hou2 dak1 ji3", "ja": "トラムは遅いけど、かわいい！"}
+      ],
+      "talk": { "scene": "今日のおでかけ", "turns": [
+        {"who": "A", "han": "今日想去邊度呀？", "jyut": "gam1 jat6 soeng2 heoi3 bin1 dou6 aa3", "ja": "今日はどこに行きたい？"},
+        {"who": "B", "han": "我想搭電車睇街景呀！", "jyut": "ngo5 soeng2 daap3 din6 ce1 tai2 gaai1 ging2 aa3", "ja": "トラムに乗って街を眺めたいな！"},
+        {"who": "A", "han": "好呀，坐上層啦！", "jyut": "hou2 aa3 co5 soeng6 cang4 laa1", "ja": "いいね、2階に座ろう！"},
+        {"who": "B", "han": "好嘢！一齊去！", "jyut": "hou2 je5 jat1 cai4 heoi3", "ja": "やった！ 一緒に行こう！"}
+      ] }
+    },
+    {
+      "id": "the-peak", "emoji": "🌃", "category": "街を歩く",
+      "word": {"han": "山頂", "jyut": "saan1 deng2", "ja": "ピーク（山頂）"},
+      "tip": "deng2 は低めから、語尾をぐっと持ち上げる。",
+      "pairs": [
+        {"han": "上山頂", "jyut": "soeng5 saan1 deng2", "ja": "ピークに上がる"},
+        {"han": "山頂夜景", "jyut": "saan1 deng2 je6 ging2", "ja": "ピークの夜景"},
+        {"han": "山頂纜車", "jyut": "saan1 deng2 laam6 ce1", "ja": "ピークトラム"}
+      ],
+      "build": {"han": "今晚去山頂睇夜景好唔好呀？", "jyut": "gam1 maan5 heoi3 saan1 deng2 tai2 je6 ging2 hou2 m4 hou2 aa3", "ja": "今夜、ピークに夜景を見に行かない？", "steps": ["山頂", "去山頂", "去山頂睇夜景", "今晚去山頂睇夜景"]},
+      "more": [
+        {"han": "山頂好大風呀！", "jyut": "saan1 deng2 hou2 daai6 fung1 aa3", "ja": "ピークは風が強いね！"},
+        {"han": "山頂纜車要排隊呀。", "jyut": "saan1 deng2 laam6 ce1 jiu3 paai4 deoi2 aa3", "ja": "ピークトラムは並ばないといけないよ。"}
+      ],
+      "talk": { "scene": "夜景に誘う", "turns": [
+        {"who": "A", "han": "今晚去山頂睇夜景好唔好呀？", "jyut": "gam1 maan5 heoi3 saan1 deng2 tai2 je6 ging2 hou2 m4 hou2 aa3", "ja": "今夜、ピークに夜景を見に行かない？"},
+        {"who": "B", "han": "好呀！點上去呀？", "jyut": "hou2 aa3 dim2 soeng5 heoi3 aa3", "ja": "いいね！ どうやって上がる？"},
+        {"who": "A", "han": "搭纜車啦！", "jyut": "daap3 laam6 ce1 laa1", "ja": "ケーブルカーに乗ろう！"},
+        {"who": "B", "han": "記得帶褸呀，山頂好凍㗎！", "jyut": "gei3 dak1 daai3 lau1 aa3 saan1 deng2 hou2 dung3 gaa3", "ja": "上着を忘れないでね。山頂は寒いよ！"}
+      ] }
+    },
+    {
+      "id": "umbrella", "emoji": "☂️", "category": "暮らす",
+      "word": {"han": "遮", "jyut": "ze1", "ja": "傘"},
+      "tip": "高く平らにまっすぐ。1階の「借（ze3）」と、高さだけが違う。",
+      "pairs": [
+        {"han": "帶遮", "jyut": "daai3 ze1", "ja": "傘を持っていく"},
+        {"han": "開遮", "jyut": "hoi1 ze1", "ja": "傘をさす"},
+        {"han": "一把遮", "jyut": "jat1 baa2 ze1", "ja": "傘1本"},
+        {"han": "借把遮", "jyut": "ze3 baa2 ze1", "ja": "傘を借りる"}
+      ],
+      "build": {"han": "落雨呀，出門口記得帶遮！", "jyut": "lok6 jyu5 aa3 ceot1 mun4 hau2 gei3 dak1 daai3 ze1", "ja": "雨だよ。出かけるときは傘を忘れずに！", "steps": ["遮", "帶遮", "記得帶遮", "出門口記得帶遮"]},
+      "more": [
+        {"han": "我唔記得帶遮添！", "jyut": "ngo5 m4 gei3 dak1 daai3 ze1 tim1", "ja": "傘を持ってくるの忘れちゃった！"},
+        {"han": "可唔可以借把遮呀？", "jyut": "ho2 m4 ho2 ji5 ze3 baa2 ze1 aa3", "ja": "傘を貸してもらえますか？"}
+      ],
+      "talk": { "scene": "玄関先で", "turns": [
+        {"who": "A", "han": "落雨呀，出門口記得帶遮！", "jyut": "lok6 jyu5 aa3 ceot1 mun4 hau2 gei3 dak1 daai3 ze1", "ja": "雨だよ。出かけるときは傘を忘れずに！"},
+        {"who": "B", "han": "我把遮喺邊呀？", "jyut": "ngo5 baa2 ze1 hai2 bin1 aa3", "ja": "私の傘、どこ？"},
+        {"who": "A", "han": "喺門口嗰度呀。", "jyut": "hai2 mun4 hau2 go2 dou6 aa3", "ja": "玄関のところだよ。"},
+        {"who": "B", "han": "搵到喇，多謝！", "jyut": "wan2 dou2 laa3 do1 ze6", "ja": "あった、ありがとう！"}
+      ] }
+    },
+    {
+      "id": "phone", "emoji": "📱", "category": "暮らす",
+      "word": {"han": "手機", "jyut": "sau2 gei1", "ja": "スマホ"},
+      "tip": "上がった勢いのまま、gei1 を高い位置で保つ。",
+      "pairs": [
+        {"han": "睇手機", "jyut": "tai2 sau2 gei1", "ja": "スマホを見る"},
+        {"han": "手機冇電", "jyut": "sau2 gei1 mou5 din6", "ja": "スマホの充電が切れている"},
+        {"han": "幫手機充電", "jyut": "bong1 sau2 gei1 cung1 din6", "ja": "スマホを充電する"},
+        {"han": "跌咗手機", "jyut": "dit3 zo2 sau2 gei1", "ja": "スマホを落とした・なくした"}
+      ],
+      "build": {"han": "弊喇，我手機冇電喇！", "jyut": "bai6 laa3 ngo5 sau2 gei1 mou5 din6 laa3", "ja": "しまった、スマホの充電が切れた！", "steps": ["手機", "手機冇電", "我手機冇電", "我手機冇電喇"]},
+      "more": [
+        {"han": "唔好成日睇手機啦！", "jyut": "m4 hou2 seng4 jat6 tai2 sau2 gei1 laa1", "ja": "スマホばかり見ないで！"},
+        {"han": "我部手機喺邊呀？", "jyut": "ngo5 bou6 sau2 gei1 hai2 bin1 aa3", "ja": "私のスマホ、どこ？"}
+      ],
+      "talk": { "scene": "充電がない！", "turns": [
+        {"who": "A", "han": "弊喇，我手機冇電喇！", "jyut": "bai6 laa3 ngo5 sau2 gei1 mou5 din6 laa3", "ja": "しまった、スマホの充電が切れた！"},
+        {"who": "B", "han": "我有尿袋，借畀你啦。", "jyut": "ngo5 jau5 niu6 doi2 ze3 bei2 nei5 laa1", "ja": "モバイルバッテリーあるよ、貸してあげる。", "note": "尿袋 はモバイルバッテリーの俗称。もとの意味は「採尿バッグ」。"},
+        {"who": "A", "han": "多謝晒！你真係救星！", "jyut": "do1 ze6 saai3 nei5 zan1 hai6 gau3 sing1", "ja": "本当にありがとう！ 救世主だ！"},
+        {"who": "B", "han": "唔使客氣，記得還呀！", "jyut": "m4 sai2 haak3 hei3 gei3 dak1 waan4 aa3", "ja": "どういたしまして。返してね！"}
+      ] }
+    },
+    {
+      "id": "movie", "emoji": "🎬", "category": "遊ぶ",
+      "word": {"han": "戲", "jyut": "hei3", "ja": "映画"},
+      "tip": "真ん中の高さで平らに。上げも下げもしない。",
+      "pairs": [
+        {"han": "睇戲", "jyut": "tai2 hei3", "ja": "映画を見る"},
+        {"han": "一套戲", "jyut": "jat1 tou3 hei3", "ja": "映画1本"},
+        {"han": "買戲飛", "jyut": "maai5 hei3 fei1", "ja": "映画のチケットを買う"},
+        {"han": "戲院", "jyut": "hei3 jyun2", "ja": "映画館"}
+      ],
+      "build": {"han": "聽日一齊去睇戲啦！", "jyut": "ting1 jat6 jat1 cai4 heoi3 tai2 hei3 laa1", "ja": "明日、一緒に映画を見に行こう！", "steps": ["戲", "睇戲", "去睇戲", "一齊去睇戲", "聽日一齊去睇戲"]},
+      "more": [
+        {"han": "呢套戲好好睇呀！", "jyut": "ni1 tou3 hei3 hou2 hou2 tai2 aa3", "ja": "この映画、すごく面白い！"},
+        {"han": "你鍾意睇咩戲呀？", "jyut": "nei5 zung1 ji3 tai2 me1 hei3 aa3", "ja": "どんな映画が好き？"}
+      ],
+      "talk": { "scene": "映画に誘う", "turns": [
+        {"who": "A", "han": "聽日一齊去睇戲啦！", "jyut": "ting1 jat6 jat1 cai4 heoi3 tai2 hei3 laa1", "ja": "明日、一緒に映画を見に行こう！"},
+        {"who": "B", "han": "好呀！睇邊套呀？", "jyut": "hou2 aa3 tai2 bin1 tou3 aa3", "ja": "いいね！ どれを見る？"},
+        {"who": "A", "han": "新出嗰套港產片呀。", "jyut": "san1 ceot1 go2 tou3 gong2 caan2 pin2 aa3", "ja": "新しく出た香港映画だよ。"},
+        {"who": "B", "han": "得，我買飛！", "jyut": "dak1 ngo5 maai5 fei1", "ja": "了解、チケット買うね！"}
+      ] }
+    },
+    {
+      "id": "song", "emoji": "🎤", "category": "遊ぶ",
+      "word": {"han": "歌", "jyut": "go1", "ja": "歌"},
+      "tip": "高く平らに伸ばす。口を丸く開けて「コー」。",
+      "pairs": [
+        {"han": "聽歌", "jyut": "teng1 go1", "ja": "歌を聴く"},
+        {"han": "唱歌", "jyut": "coeng3 go1", "ja": "歌を歌う"},
+        {"han": "一首歌", "jyut": "jat1 sau2 go1", "ja": "1曲"},
+        {"han": "廣東歌", "jyut": "gwong2 dung1 go1", "ja": "広東語の歌"}
+      ],
+      "build": {"han": "我好鍾意聽呢首歌呀！", "jyut": "ngo5 hou2 zung1 ji3 teng1 ni1 sau2 go1 aa3", "ja": "この歌を聴くの、大好き！", "steps": ["歌", "呢首歌", "聽呢首歌", "鍾意聽呢首歌", "我好鍾意聽呢首歌"]},
+      "more": [
+        {"han": "你識唔識唱廣東歌呀？", "jyut": "nei5 sik1 m4 sik1 coeng3 gwong2 dung1 go1 aa3", "ja": "広東語の歌、歌える？"},
+        {"han": "呢首歌叫咩名呀？", "jyut": "ni1 sau2 go1 giu3 me1 meng2 aa3", "ja": "この歌、なんていう曲？"}
+      ],
+      "talk": { "scene": "流れてきた曲", "turns": [
+        {"who": "A", "han": "我好鍾意聽呢首歌呀！", "jyut": "ngo5 hou2 zung1 ji3 teng1 ni1 sau2 go1 aa3", "ja": "この歌を聴くの、大好き！"},
+        {"who": "B", "han": "邊個唱㗎？", "jyut": "bin1 go3 coeng3 gaa3", "ja": "誰が歌ってるの？"},
+        {"who": "A", "han": "我都唔知，但係好好聽！", "jyut": "ngo5 dou1 m4 zi1 daan6 hai6 hou2 hou2 teng1", "ja": "私も知らないけど、すごくいい！"},
+        {"who": "B", "han": "咁我哋一齊去唱啦！", "jyut": "gam2 ngo5 dei6 jat1 cai4 heoi3 coeng3 laa1", "ja": "じゃあ、一緒に歌いに行こう！"}
+      ] }
+    },
+    {
+      "id": "football", "emoji": "⚽", "category": "遊ぶ",
+      "word": {"han": "波", "jyut": "bo1", "ja": "ボール・球技"},
+      "tip": "高く平らに。「睇波」で、試合（多くはサッカー）を見るという意味。",
+      "pairs": [
+        {"han": "睇波", "jyut": "tai2 bo1", "ja": "試合を見る"},
+        {"han": "踢波", "jyut": "tek3 bo1", "ja": "サッカーをする"},
+        {"han": "入波", "jyut": "jap6 bo1", "ja": "ゴールが決まる"},
+        {"han": "波鞋", "jyut": "bo1 haai4", "ja": "スニーカー"}
+      ],
+      "build": {"han": "今晚去球場睇波啦！", "jyut": "gam1 maan5 heoi3 kau4 coeng4 tai2 bo1 laa1", "ja": "今夜、スタジアムに試合を見に行こう！", "steps": ["波", "睇波", "去球場睇波", "今晚去球場睇波"]},
+      "more": [
+        {"han": "入波喇！入波喇！", "jyut": "jap6 bo1 laa3 jap6 bo1 laa3", "ja": "ゴール！ ゴール！"},
+        {"han": "你鍾意睇波定踢波呀？", "jyut": "nei5 zung1 ji3 tai2 bo1 ding6 tek3 bo1 aa3", "ja": "見るのとプレーするの、どっちが好き？"}
+      ],
+      "talk": { "scene": "今夜は試合だ", "turns": [
+        {"who": "A", "han": "今晚去球場睇波啦！", "jyut": "gam1 maan5 heoi3 kau4 coeng4 tai2 bo1 laa1", "ja": "今夜、スタジアムに試合を見に行こう！"},
+        {"who": "B", "han": "好呀！邊隊對邊隊呀？", "jyut": "hou2 aa3 bin1 deoi6 deoi3 bin1 deoi6 aa3", "ja": "いいね！ どこ対どこ？"},
+        {"who": "A", "han": "紅隊對藍隊呀。", "jyut": "hung4 deoi6 deoi3 laam4 deoi6 aa3", "ja": "赤チーム対青チームだよ。"},
+        {"who": "B", "han": "梗係撐紅隊啦！", "jyut": "gang2 hai6 caang3 hung4 deoi6 laa1", "ja": "もちろん赤を応援でしょ！"}
+      ] }
+    },
+    {
+      "id": "photo", "emoji": "📷", "category": "遊ぶ",
+      "word": {"han": "相", "jyut": "soeng2", "ja": "写真"},
+      "tip": "「影相（jing2 soeng2）」は上がる音が2つ続く。",
+      "pairs": [
+        {"han": "影相", "jyut": "jing2 soeng2", "ja": "写真を撮る"},
+        {"han": "一張相", "jyut": "jat1 zoeng1 soeng2", "ja": "写真1枚"},
+        {"han": "靚相", "jyut": "leng3 soeng2", "ja": "きれいな写真"},
+        {"han": "傳相畀我", "jyut": "cyun4 soeng2 bei2 ngo5", "ja": "写真を私に送る"}
+      ],
+      "build": {"han": "可唔可以幫我影張相呀？", "jyut": "ho2 m4 ho2 ji5 bong1 ngo5 jing2 zoeng1 soeng2 aa3", "ja": "写真を1枚撮ってもらえますか？", "steps": ["相", "影張相", "幫我影張相", "可唔可以幫我影張相"]},
+      "more": [
+        {"han": "呢張相影得好靚呀！", "jyut": "ni1 zoeng1 soeng2 jing2 dak1 hou2 leng3 aa3", "ja": "この写真、すごくきれいに撮れてる！"},
+        {"han": "一陣傳啲相畀我啦！", "jyut": "jat1 zan6 cyun4 di1 soeng2 bei2 ngo5 laa1", "ja": "あとで写真を送ってね！"}
+      ],
+      "talk": { "scene": "旅先で頼む", "turns": [
+        {"who": "A", "han": "唔好意思，可唔可以幫我影張相呀？", "jyut": "m4 hou2 ji3 si1 ho2 m4 ho2 ji5 bong1 ngo5 jing2 zoeng1 soeng2 aa3", "ja": "すみません、写真を1枚撮ってもらえますか？"},
+        {"who": "B", "han": "可以呀！一、二、三！", "jyut": "ho2 ji5 aa3 jat1 ji6 saam1", "ja": "いいですよ！ 1、2、3！"},
+        {"who": "A", "han": "再影多張得唔得呀？", "jyut": "zoi3 jing2 do1 zoeng1 dak1 m4 dak1 aa3", "ja": "もう1枚いいですか？"},
+        {"who": "B", "han": "得！笑下啦！", "jyut": "dak1 siu3 haa5 laa1", "ja": "いいよ！ 笑って！"}
+      ] }
+    },
+    {
+      "id": "cat", "emoji": "🐈", "category": "暮らす",
+      "word": {"han": "貓", "jyut": "maau1", "ja": "猫"},
+      "tip": "高く平らに「マーウ」。長い aa のあと、最後だけ口をすぼめる。",
+      "pairs": [
+        {"han": "一隻貓", "jyut": "jat1 zek3 maau1", "ja": "猫1匹"},
+        {"han": "貓仔", "jyut": "maau1 zai2", "ja": "子猫"},
+        {"han": "養貓", "jyut": "joeng5 maau1", "ja": "猫を飼う"},
+        {"han": "摸貓", "jyut": "mo2 maau1", "ja": "猫をなでる"}
+      ],
+      "build": {"han": "呢隻貓好得意呀！", "jyut": "ni1 zek3 maau1 hou2 dak1 ji3 aa3", "ja": "この猫、かわいい！", "steps": ["貓", "隻貓", "呢隻貓", "呢隻貓好得意"]},
+      "more": [
+        {"han": "我屋企有兩隻貓。", "jyut": "ngo5 uk1 kei2 jau5 loeng5 zek3 maau1", "ja": "うちには猫が2匹いる。"},
+        {"han": "隻貓又瞓咗喇。", "jyut": "zek3 maau1 jau6 fan3 zo2 laa3", "ja": "猫がまた寝ちゃった。"}
+      ],
+      "talk": { "scene": "店先の猫", "turns": [
+        {"who": "A", "han": "呢隻貓好得意呀！", "jyut": "ni1 zek3 maau1 hou2 dak1 ji3 aa3", "ja": "この猫、かわいい！"},
+        {"who": "B", "han": "佢叫「奶茶」呀。", "jyut": "keoi5 giu3 naai5 caa4 aa3", "ja": "「ミルクティー」っていう名前だよ。"},
+        {"who": "A", "han": "我可唔可以摸下佢呀？", "jyut": "ngo5 ho2 m4 ho2 ji5 mo2 haa5 keoi5 aa3", "ja": "ちょっとなでてもいい？"},
+        {"who": "B", "han": "可以呀，佢好乖㗎。", "jyut": "ho2 ji5 aa3 keoi5 hou2 gwaai1 gaa3", "ja": "いいよ、おとなしい子だから。"}
+      ] }
+    },
+    {
+      "id": "friend", "emoji": "🧑‍🤝‍🧑", "category": "暮らす",
+      "word": {"han": "朋友", "jyut": "pang4 jau5", "ja": "友だち"},
+      "tip": "低いところに沈めてから、jau5 で少しだけ起き上がる。",
+      "pairs": [
+        {"han": "好朋友", "jyut": "hou2 pang4 jau5", "ja": "親友・仲のいい友だち"},
+        {"han": "約朋友", "jyut": "joek3 pang4 jau5", "ja": "友だちと約束する"},
+        {"han": "識朋友", "jyut": "sik1 pang4 jau5", "ja": "友だちをつくる"}
+      ],
+      "build": {"han": "我聽日去見朋友呀。", "jyut": "ngo5 ting1 jat6 heoi3 gin3 pang4 jau5 aa3", "ja": "明日、友だちに会いに行くんだ。", "steps": ["朋友", "見朋友", "去見朋友", "聽日去見朋友"]},
+      "more": [
+        {"han": "佢係我最好嘅朋友。", "jyut": "keoi5 hai6 ngo5 zeoi3 hou2 ge3 pang4 jau5", "ja": "あの人は私の一番の友だち。"},
+        {"han": "我想識多啲香港朋友。", "jyut": "ngo5 soeng2 sik1 do1 di1 hoeng1 gong2 pang4 jau5", "ja": "香港の友だちをもっとつくりたい。"}
+      ],
+      "talk": { "scene": "明日の予定", "turns": [
+        {"who": "A", "han": "你聽日做咩呀？", "jyut": "nei5 ting1 jat6 zou6 me1 aa3", "ja": "明日は何するの？"},
+        {"who": "B", "han": "我聽日去見朋友呀。", "jyut": "ngo5 ting1 jat6 heoi3 gin3 pang4 jau5 aa3", "ja": "友だちに会いに行くんだ。"},
+        {"who": "A", "han": "香港嘅朋友呀？", "jyut": "hoeng1 gong2 ge3 pang4 jau5 aa3", "ja": "香港の友だち？"},
+        {"who": "B", "han": "係呀，好耐冇見喇！", "jyut": "hai6 aa3 hou2 noi6 mou5 gin3 laa3", "ja": "そう、すごく久しぶり！"}
+      ] }
+    },
+    {
+      "id": "money", "emoji": "💰", "category": "街を歩く",
+      "word": {"han": "錢", "jyut": "cin2", "ja": "お金"},
+      "tip": "字としては cin4。「お金」の意味で話すときは cin2 に上がる。",
+      "pairs": [
+        {"han": "幾多錢", "jyut": "gei2 do1 cin2", "ja": "いくら"},
+        {"han": "畀錢", "jyut": "bei2 cin2", "ja": "お金を払う"},
+        {"han": "慳錢", "jyut": "haan1 cin2", "ja": "お金を節約する"},
+        {"han": "搵錢", "jyut": "wan2 cin2", "ja": "お金を稼ぐ"}
+      ],
+      "build": {"han": "唔該，呢個幾多錢呀？", "jyut": "m4 goi1 ni1 go3 gei2 do1 cin2 aa3", "ja": "すみません、これはいくらですか？", "steps": ["錢", "幾多錢", "呢個幾多錢", "呢個幾多錢呀？"]},
+      "more": [
+        {"han": "一共幾多錢呀？", "jyut": "jat1 gung6 gei2 do1 cin2 aa3", "ja": "全部でいくらですか？"},
+        {"han": "我冇帶錢呀！", "jyut": "ngo5 mou5 daai3 cin2 aa3", "ja": "お金を持ってきてない！"}
+      ],
+      "talk": { "scene": "市場で値切る", "turns": [
+        {"who": "A", "han": "唔該，呢個幾多錢呀？", "jyut": "m4 goi1 ni1 go3 gei2 do1 cin2 aa3", "ja": "すみません、これはいくらですか？"},
+        {"who": "B", "han": "八十蚊呀。", "jyut": "baat3 sap6 man1 aa3", "ja": "80ドルだよ。"},
+        {"who": "A", "han": "可唔可以平啲呀？", "jyut": "ho2 m4 ho2 ji5 peng4 di1 aa3", "ja": "もう少し安くなりますか？"},
+        {"who": "B", "han": "好啦，七十蚊畀你啦！", "jyut": "hou2 laa1 cat1 sap6 man1 bei2 nei5 laa1", "ja": "わかった、70ドルでいいよ！"}
+      ] }
+    },
+    {
+      "id": "toilet", "emoji": "🚻", "category": "街を歩く",
+      "word": {"han": "廁所", "jyut": "ci3 so2", "ja": "トイレ"},
+      "tip": "真ん中で平らに入り、so2 でぐっと上げる。",
+      "pairs": [
+        {"han": "去廁所", "jyut": "heoi3 ci3 so2", "ja": "トイレに行く"},
+        {"han": "搵廁所", "jyut": "wan2 ci3 so2", "ja": "トイレを探す"},
+        {"han": "公眾廁所", "jyut": "gung1 zung3 ci3 so2", "ja": "公衆トイレ"}
+      ],
+      "build": {"han": "請問廁所喺邊度呀？", "jyut": "cing2 man6 ci3 so2 hai2 bin1 dou6 aa3", "ja": "すみません、トイレはどこですか？", "steps": ["廁所", "廁所喺邊度", "請問廁所喺邊度"]},
+      "more": [
+        {"han": "呢度有冇廁所呀？", "jyut": "ni1 dou6 jau5 mou5 ci3 so2 aa3", "ja": "ここにトイレはありますか？"},
+        {"han": "我想去廁所呀。", "jyut": "ngo5 soeng2 heoi3 ci3 so2 aa3", "ja": "トイレに行きたいです。"}
+      ],
+      "talk": { "scene": "場所を尋ねる", "turns": [
+        {"who": "A", "han": "請問廁所喺邊度呀？", "jyut": "cing2 man6 ci3 so2 hai2 bin1 dou6 aa3", "ja": "すみません、トイレはどこですか？"},
+        {"who": "B", "han": "直行，轉左就到喇。", "jyut": "zik6 haang4 zyun3 zo2 zau6 dou3 laa3", "ja": "まっすぐ行って、左に曲がるとすぐです。"},
+        {"who": "A", "han": "直行，轉左。唔該晒！", "jyut": "zik6 haang4 zyun3 zo2 m4 goi1 saai3", "ja": "まっすぐ行って左ですね。ありがとうございます！"},
+        {"who": "B", "han": "唔使客氣！", "jyut": "m4 sai2 haak3 hei3", "ja": "どういたしまして！"}
+      ] }
+    },
+    {
+      "id": "cantonese", "emoji": "💬", "category": "暮らす",
+      "word": {"han": "廣東話", "jyut": "gwong2 dung1 waa2", "ja": "広東語"},
+      "tip": "話 は本来 waa6。言語名の「〜話」では waa2 に上がる。",
+      "pairs": [
+        {"han": "講廣東話", "jyut": "gong2 gwong2 dung1 waa2", "ja": "広東語を話す"},
+        {"han": "學廣東話", "jyut": "hok6 gwong2 dung1 waa2", "ja": "広東語を学ぶ"},
+        {"han": "識廣東話", "jyut": "sik1 gwong2 dung1 waa2", "ja": "広東語がわかる"},
+        {"han": "廣東話點講", "jyut": "gwong2 dung1 waa2 dim2 gong2", "ja": "広東語でどう言う"}
+      ],
+      "build": {"han": "我學緊廣東話呀！", "jyut": "ngo5 hok6 gan2 gwong2 dung1 waa2 aa3", "ja": "広東語を勉強中なんです！", "steps": ["廣東話", "學緊廣東話", "我學緊廣東話"]},
+      "more": [
+        {"han": "呢個字廣東話點講呀？", "jyut": "ni1 go3 zi6 gwong2 dung1 waa2 dim2 gong2 aa3", "ja": "この字、広東語でどう言うの？"},
+        {"han": "你廣東話講得好好呀！", "jyut": "nei5 gwong2 dung1 waa2 gong2 dak1 hou2 hou2 aa3", "ja": "広東語、とても上手だね！"}
+      ],
+      "talk": { "scene": "話せるようになってきた", "turns": [
+        {"who": "A", "han": "你識唔識講廣東話呀？", "jyut": "nei5 sik1 m4 sik1 gong2 gwong2 dung1 waa2 aa3", "ja": "広東語、話せますか？"},
+        {"who": "B", "han": "識少少，我學緊廣東話呀！", "jyut": "sik1 siu2 siu2 ngo5 hok6 gan2 gwong2 dung1 waa2 aa3", "ja": "少しだけ。勉強中なんです！"},
+        {"who": "A", "han": "好勁呀！學咗幾耐呀？", "jyut": "hou2 ging6 aa3 hok6 zo2 gei2 noi6 aa3", "ja": "すごい！ どのくらい勉強してるの？"},
+        {"who": "B", "han": "三個月喇。", "jyut": "saam1 go3 jyut6 laa3", "ja": "3か月になります。"}
+      ] }
+    },
+    {
+      "id": "time", "emoji": "⏰", "category": "暮らす",
+      "word": {"han": "時間", "jyut": "si4 gaan3", "ja": "時間"},
+      "tip": "si4 を低く沈めてから、gaan3 を真ん中で平らに。",
+      "pairs": [
+        {"han": "有時間", "jyut": "jau5 si4 gaan3", "ja": "時間がある"},
+        {"han": "冇時間", "jyut": "mou5 si4 gaan3", "ja": "時間がない"},
+        {"han": "慳時間", "jyut": "haan1 si4 gaan3", "ja": "時間を節約する"},
+        {"han": "浪費時間", "jyut": "long6 fai3 si4 gaan3", "ja": "時間を無駄にする"}
+      ],
+      "build": {"han": "你聽晚有冇時間呀？", "jyut": "nei5 ting1 maan5 jau5 mou5 si4 gaan3 aa3", "ja": "明日の夜、時間ある？", "steps": ["時間", "有冇時間", "聽晚有冇時間", "你聽晚有冇時間"]},
+      "more": [
+        {"han": "時間過得好快呀！", "jyut": "si4 gaan3 gwo3 dak1 hou2 faai3 aa3", "ja": "時間が経つのは早いね！"},
+        {"han": "唔使急，仲有時間。", "jyut": "m4 sai2 gap1 zung6 jau5 si4 gaan3", "ja": "急がなくていいよ、まだ時間はある。"}
+      ],
+      "talk": { "scene": "予定を合わせる", "turns": [
+        {"who": "A", "han": "你聽晚有冇時間呀？", "jyut": "nei5 ting1 maan5 jau5 mou5 si4 gaan3 aa3", "ja": "明日の夜、時間ある？"},
+        {"who": "B", "han": "聽晚唔得，後日得唔得呀？", "jyut": "ting1 maan5 m4 dak1 hau6 jat6 dak1 m4 dak1 aa3", "ja": "明日の夜はだめ。あさってはどう？"},
+        {"who": "A", "han": "後日得呀！幾點見呀？", "jyut": "hau6 jat6 dak1 aa3 gei2 dim2 gin3 aa3", "ja": "あさってならいいよ！ 何時に会う？"},
+        {"who": "B", "han": "七點，地鐵站見！", "jyut": "cat1 dim2 dei6 tit3 zaam6 gin3", "ja": "7時に、地下鉄の駅で！"}
+      ] }
+    }
+  ]
+}

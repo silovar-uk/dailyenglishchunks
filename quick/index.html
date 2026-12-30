@@ -271,7 +271,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
 @media(prefers-reduced-motion:reduce){#quickFxOverlay:not(.qfx-test) .qfx-card{animation:none}#quickFxOverlay:not(.qfx-test) .qfx-particle{display:none}}
 @media(hover:hover) and (pointer:fine){#inputKeyboard .keyboard button:hover:not(:active){border-color:#9af5f6;background:#30526e;box-shadow:0 0 10px #83ecf233}}
 /* Learning-mode navigation: compact, labeled and touch-friendly. */
-#quickLearningNav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:6px 0 4px}
+#quickLearningNav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:6px 0 4px}
 @media(max-width:520px){#quickLearningNav{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:350px){#quickLearningNav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #quickLearningNav .learning-mode{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:44px;min-width:0;padding:5px 6px;border:1px solid #425c7b;border-radius:9px;background:#15233b;color:#e1edf9;text-align:center;text-decoration:none;line-height:1.25}
@@ -417,13 +417,14 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
 @media(max-width:350px){#quickQuiz #keyboard{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:300px){#quickQuiz #keyboard{grid-template-columns:repeat(4,minmax(0,1fr))}#quickQuiz .slots .slot{width:calc(50% - 4px)}}
 @media(prefers-reduced-motion:reduce){#quickFxOverlay{display:none!important}#quickQuiz *,#quickQuiz *::before,#quickQuiz *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style><link rel="stylesheet" href="./town.css?v=town-01"><script defer src="./town.js?v=town-01" data-place="street"></script></head><body><main>
+</style><link rel="stylesheet" href="./town.css?v=town-01"><script defer src="./town.js?v=town-02" data-place="street"></script></head><body><main>
 <header><a href="../">← Daily English Chunks</a><button type="button" id="quickSfxToggle" aria-label="ゲーム効果音" aria-pressed="true">♪ SE ON</button></header>
 <h1>霓虹漢字 <span class="device-version">NEON HANZI / QUICK LAB</span></h1>
 <nav id="quickLearningNav" aria-label="広東語の学習モード">
   <span class="learning-mode current" aria-current="page"><strong>基礎編</strong><small>単字・字根</small></span>
   <a class="learning-mode" href="./phrases.html" aria-label="練習編：実用105表現の速成入力"><strong>練習編</strong><small>フレーズ入力 ↗</small></a>
   <a class="learning-mode practical" href="./my/" aria-label="実用編：我的廣東話、自分が学んだ表現"><strong>実用編</strong><small lang="yue-Hant">我的廣東話 ↗</small></a>
+  <a class="learning-mode practical" href="./steps/" aria-label="音階編：疊聲樓。一語から会話まで、音で段階的に覚える"><strong>音階編</strong><small>一語から会話へ ↗</small></a>
   <a class="learning-mode practical" href="./conversations/" aria-label="会話編：廣東話對話集"><strong>会話編</strong><small>聞く・返す ↗</small></a>
   <a class="learning-mode practical" href="./column/" aria-label="コラム編：広東語の記事一覧"><strong>コラム編</strong><small>記事一覧 ↗</small></a>
 </nav>

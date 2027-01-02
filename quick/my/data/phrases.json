@@ -1520,6 +1520,16 @@
       "variants": [
         "多謝你成日氹我開心！"
       ]
+    },
+    {
+      "id": "my-000135",
+      "text": "樓梯",
+      "jyutping": "lau4 tai1",
+      "meaning": "階段",
+      "category": "日常",
+      "note": "樓梯＝階段（stairs）。行樓梯＝階段を使う、上樓梯＝階段を上る、落樓梯＝階段を下りる。我哋行樓梯啦！＝階段で行こう！",
+      "addedAt": "2027-01-03T01:10:40+09:00",
+      "updatedAt": "2027-01-03T01:10:40+09:00"
     }
   ],
   "supplement": {
@@ -1918,6 +1928,14 @@
     "氹": {
       "cangjie": "NE",
       "source": "https://www.ccli.gov.hk/doc/cl032006.pdf#page=9"
+    },
+    "樓": {
+      "cangjie": "DLLV",
+      "source": "https://www.hkcards.com/cj/cj-char-%E6%A8%93.html"
+    },
+    "梯": {
+      "cangjie": "DCNH",
+      "source": "https://www.hkcards.com/cj/cj-char-%E6%A2%AF.html"
     }
   }
 }
